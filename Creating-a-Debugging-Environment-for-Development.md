@@ -1,11 +1,11 @@
 
 On this page, I explain how to set up a debugging environment for the FASTEN repository. At the time of this writing, the debugging env. consists of a Maven crawler and the FASTEN server which generates call graphs.
 
-The following guide has three sections:
-* Requirements
-* Installation
-* Usage
-* Development
+The guide has the following sections:
+* [Requirements](#requirements)
+* [Installation](#installation)
+* [Usage](#usage)
+* [Development](#development)
 
 # Requirements
 In order to develop and run the current pipeline of the FASTEN, you need to meet the following requirements:
@@ -58,3 +58,27 @@ The above example extracts 25 Maven coordinates. Please check out the crawler's 
 docker run -it fasten-server-dev -k host.docker.internal:9092
 ```
 Check out this [page](https://github.com/fasten-project/fasten/tree/master/docker#run-docker-images) for running the FASTEN server on a Linux system.
+
+You may want to run the following command to see the generated call graphs:
+```
+kafkacat -b localhost:9092 -t opal_callgraphs
+```
+
+# Development
+If you have made changes to the FASTEN plug-ins and want to see the output of the FASTEN server, follow the below steps:
+1. Build the project again:
+```
+mvn clean install
+```
+2. Remove the previous Docker image:
+```
+docker rmi -f fasten-server-dev
+```
+3. Build the new Docker image:
+```
+cd docker && docker build -t fasten-server-dev -f server/Dockerfile .
+```
+4. Run the FASTEN server:
+```
+docker run -it fasten-server-dev -k host.docker.internal:9092
+```
