@@ -22,7 +22,7 @@ In order to develop and run the current pipeline of the FASTEN, you need to meet
 # Installation
 In order to test the current pipeline, you need to install the Maven crawler and the FASTEN server which are explained as follows:
 ## Maven crawler
-1. First, run the following the command:
+1. First, clone the project:
 ```
 git clone https://github.com/fasten-project/mvn-crawler.git && cd mvn-crawler/mvn_crawler
 ```
@@ -53,7 +53,7 @@ docker run --it maven_crawler --m "https://repo1.maven.org/maven2/" --p "./maven
 ```
 The above example extracts 25 Maven coordinates. Please check out the crawler's [README](https://github.com/fasten-project/mvn-crawler/tree/master/mvn_crawler#docker) file on how to extract Maven coordinates without limitation or how to run it on Linux.
 
-2. To start the FASTEN server (On macOS), run its Docker image as follows:
+2. To start the FASTEN server (on macOS), run its Docker image as follows:
 ```
 docker run -it fasten-server-dev -k host.docker.internal:9092
 ```
