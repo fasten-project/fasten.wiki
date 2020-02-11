@@ -46,10 +46,15 @@ cd docker && docker build -t fasten-server-dev -f server/Dockerfile .
 ```
 
 # Usage
-This section shows how to run generate call graphs using the Maven crawler and the FASTEN server. Please follow the below steps:
+This section shows how to generate call graphs using the Maven crawler and the FASTEN server. To do so, follow the below steps:
 1. Run the Docker image of the crawler to extract Maven coordinates (on macOS):
 ```
 docker run --it maven_crawler --m "https://repo1.maven.org/maven2/" --p "./maven2" --q q_items.txt --c 5 --t maven.packages --h host.docker.internal:9092 --l 25
 ```
 The above example extracts 25 Maven coordinates. Please check out the crawler's [README](https://github.com/fasten-project/mvn-crawler/tree/master/mvn_crawler#docker) file on how to extract Maven coordinates without limitation or how to run it on Linux.
 
+2. To start the FASTEN server (On macOS), run its Docker image as follows:
+```
+docker run -it fasten-server-dev -k host.docker.internal:9092
+```
+Check out this [page](https://github.com/fasten-project/fasten/tree/master/docker#run-docker-images) for running the FASTEN server on a Linux system.
