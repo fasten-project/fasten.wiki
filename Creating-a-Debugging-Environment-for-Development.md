@@ -4,6 +4,7 @@ On this page, I explain how to set up a debugging environment for the FASTEN rep
 The guide has the following sections:
 * [Requirements](#requirements)
 * [Installation](#installation)
+* [Datasets]()
 * [Usage](#usage)
 * [Development](#development)
 
@@ -45,6 +46,9 @@ mvn clean install
 cd docker && docker build -t fasten-server-dev -f server/Dockerfile .
 ```
 
+# Datasets
+Before using the FASTEN server or developing, you should have some input data. Please check out the README file [here](https://github.com/fasten-project/fasten/tree/master/dataset#datasets) for how to load a pre-made dataset. 
+
 # Usage
 This section shows how to generate call graphs using the Maven crawler and the FASTEN server. To do so, follow the below steps:
 1. Run the Docker image of the crawler to extract Maven coordinates (on macOS):
@@ -80,5 +84,6 @@ cd docker && docker build -t fasten-server-dev -f server/Dockerfile .
 ```
 4. Run the FASTEN server:
 ```
-docker run -it fasten-server-dev -k host.docker.internal:9092
+cd docker/server
+java -jar server-0.0.1-SNAPSHOT-with-dependencies.jar -p ../plugins/
 ```
