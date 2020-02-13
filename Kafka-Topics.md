@@ -1,4 +1,4 @@
-This page gives the name of Kafka topics that we use for development and production.
+This page gives the name of Kafka topics and their content description.
 Please note that the name of a Kafka topic for the FASTEN project should start with the prefix `fasten.`.
 
 ## Development topics
