@@ -6,5 +6,5 @@ Please note that the name of a Kafka topic for the FASTEN project should start w
 * `opal_callgraphs`: It contains the generated call graphs in the format of a JSON string.
 
 ## Production
-* `fasten.maven.cords`
-* `fasten.opal.cg`  
+* `fasten.maven.cords`: Same purpose as the `maven.packages` topic.
+* `fasten.opal.cg`: Same purpose as the `opal_callgraphs`topic.
