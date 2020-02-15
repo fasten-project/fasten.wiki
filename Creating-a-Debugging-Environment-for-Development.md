@@ -74,15 +74,7 @@ If you have made changes to the FASTEN plug-ins and want to see the output of th
 ```
 mvn clean install
 ```
-2. Remove the previous Docker image:
-```
-docker rmi -f fasten-server-dev
-```
-3. Build the new Docker image:
-```
-cd docker && docker build -t fasten-server-dev -f server/Dockerfile .
-```
-4. Run the FASTEN server:
+2. Run the FASTEN server:
 ```
 cd docker/server
 java -jar server-0.0.1-SNAPSHOT-with-dependencies.jar -p ../plugins/
