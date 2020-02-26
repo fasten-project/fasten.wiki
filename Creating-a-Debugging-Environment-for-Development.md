@@ -5,6 +5,7 @@ The guide has the following sections:
 * [Requirements](#requirements)
 * [Installation](#installation)
 * [Datasets](#datasets)
+* [Metadata Database Setup](#metadata-database-setup)
 * [Usage](#usage)
 * [Development](#development)
 
@@ -19,6 +20,7 @@ In order to develop and run the current pipeline of the FASTEN, you need to meet
 * [Apache Kafka](https://kafka.apache.org/downloads.html)
 * [Docker](https://docs.docker.com/)
 * [kafkacat utility](https://github.com/edenhill/kafkacat) (**Optional**)
+* [PostgreSQL 12](https://www.postgresql.org/download)
 
 # Installation
 In order to test the current pipeline, you need to install the Maven crawler and the FASTEN server which are explained as follows:
@@ -48,6 +50,26 @@ cd docker && docker build -t fasten-server-dev -f server/Dockerfile .
 
 # Datasets
 Before using the FASTEN server or developing, you should have some input data. Please check out the README file [here](https://github.com/fasten-project/fasten/tree/master/dataset#datasets) for how to load a pre-made dataset. 
+
+# Metadata Database Setup
+In order to use Metadata Plugin which will populate metadata database with records, you need to install PostgreSQL 12+ database with appropriate schema.
+1. Install PostgreSQL 12+ (here are tutorials on how to do it on [macOS](https://www.enterprisedb.com/postgres-tutorials/installation-postgresql-mac-os) and on [Linux](https://computingforgeeks.com/install-postgresql-12-on-ubuntu))
+2. Run the SQL file to create the metadata database schema:
+```
+cd analyzer/metadata-plugin/src/main/resources
+psql -f metadata_db_init.sql
+```
+_You should see `CREATE TABLE` printed 6 times_
+
+3. Enter database connection parameters in the properties file:
+In the same folder `analyzer/metadata-plugin/src/main/resources` run the following command:
+```
+nano postgres.properties
+```
+You will see 3 properties of database connection `dbUrl`, `dbUser` and `dbPass`. 
+Set this to match your database connection parameters. If you use default local database and default user (`postgres`), you only need to change to change password (`dbPass`). 
+Press `Ctrl+X` and `y` to save changes and exit. 
+Now everything should be set up and you can the FASTEN server as described in the [Development](#development).
 
 # Usage
 This section shows how to generate call graphs using the Maven crawler and the FASTEN server. To do so, follow the below steps:
