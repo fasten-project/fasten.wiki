@@ -10,4 +10,13 @@ java  -Xmx64g -Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.port
 ```
 The above command produces a call graph for the Maven coordinate `ai.h2o:sparkling-water-package_2.11:3.26.8-2.4`.
 
-3- You can also run [VisualVM](https://visualvm.github.io/) tool for profiling and monitoring the OPAL plug-in while generating a call graph. Please reach out to me (@mir-am) for helping you setting up remote connection for the VisualVM.
+3- You can also run [VisualVM](https://visualvm.github.io/) tool for profiling and monitoring the OPAL plug-in while generating a call graph. In order to do so, follow the below steps:
+   
+   - First, set up an SSH tunnel with SOCKS:
+```
+ssh -N -v -D 9696 user@hostname
+```
+  replace `user` and `hostname` with your own username and server's address, respectively.
+  - In VisualVM, go to Preferences->Network and select Manual Proxy. Create a SOCKS connection at `localhost` and port `9696`
+  - To connect the VisualVM with a remote machine, go to File->AddRemoteHost. Enter the hostname of the machine and port `9696` in the advanced settings.
+  - By right-clicking on your remote machine, create a JMX connection and enter the JMX port, which is `1233` in this guide.
