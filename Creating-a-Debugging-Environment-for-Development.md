@@ -69,7 +69,7 @@ nano postgres.properties
 You will see 3 properties of database connection `dbUrl`, `dbUser` and `dbPass`. 
 Set this to match your database connection parameters. If you use default local database and default user (`postgres`), you only need to change to change password (`dbPass`). 
 Press `Ctrl+X` and `y` to save changes and exit. 
-Now everything should be set up and you can the FASTEN server as described in the [Development](#development).
+Now everything should be set up and you can run the FASTEN server as described in the [Development](#development).
 
 # Usage
 This section shows how to generate call graphs using the Maven crawler and the FASTEN server. To do so, follow the below steps:
