@@ -5,7 +5,7 @@ We decided to use [PostgreSQL](https://www.postgresql.org/docs/12/release-12.htm
 
 # Schema
 Depicted below is the E/R diagram of the metadata database schema we have devised:
-![FASTEN Metadata Database Schema](https://user-images.githubusercontent.com/8766163/75340706-45a37b00-5893-11ea-8f0b-abfbefdc6982.png)
+![FASTEN Metadata Database Schema](https://user-images.githubusercontent.com/8766163/76076154-922b3c80-5f9e-11ea-9a62-da7537f62e84.png)
 
 # SQL to create database tables
 Here is the SQL code that is used to create all tables described above in the diagram with all required keys and contraints.
@@ -13,46 +13,48 @@ Here is the SQL code that is used to create all tables described above in the di
 CREATE TABLE packages(
 	id		BIGSERIAL PRIMARY KEY,
   	package_name	TEXT NOT NULL,
+  	forge		TEXT NOT NULL,
 	project_name	TEXT,
 	repository	TEXT,
-  	created_at    	TIMESTAMP
+  	created_at   	TIMESTAMP
 );
 
 CREATE TABLE package_versions(
-        id		BIGSERIAL PRIMARY KEY,
-        package_id	BIGINT NOT NULL REFERENCES packages(id),
-        version		TEXT NOT NULL,
-        cg_generator	TEXT NOT NULL,
-        created_at	TIMESTAMP,
-        metadata 	JSONB
+  id		BIGSERIAL PRIMARY KEY,
+  package_id	BIGINT NOT NULL REFERENCES packages(id),
+  version	TEXT NOT NULL,
+  cg_generator	TEXT NOT NULL,
+  created_at	TIMESTAMP,
+  metadata 	JSONB
 );
 
 CREATE TABLE dependencies(
-        package_id      BIGINT NOT NULL REFERENCES package_versions(id),
-        dependency_id   BIGINT NOT NULL REFERENCES package_versions(id),
-        version_range   TEXT NOT NULL
+  package_id       BIGINT NOT NULL REFERENCES package_versions(id),
+  dependency_id    BIGINT NOT NULL REFERENCES packages(id),
+  version_range    TEXT NOT NULL
 );
 
 CREATE TABLE files(
-        id	        BIGSERIAL PRIMARY KEY,
-	package_id      BIGINT NOT NULL REFERENCES package_versions(id),
-	namespaces      TEXT NOT NULL,
-  	sha256          BYTEA,
-  	created_at      TIMESTAMP,
-  	metadata        JSONB
+	id	    BIGSERIAL PRIMARY KEY,
+	package_id  BIGINT NOT NULL REFERENCES package_versions(id),
+	namespaces  TEXT NOT NULL,
+  	sha256      BYTEA,
+  	created_at  TIMESTAMP,
+  	metadata    JSONB
 );
 
 CREATE TABLE callables(
-	id	        BIGSERIAL PRIMARY KEY,
-	file_id	        BIGINT NOT NULL REFERENCES files(id),
-	fasten_uri      TEXT NOT NULL,
-  	created_at      TIMESTAMP,
-	metadata        JSONB
+	id                BIGSERIAL PRIMARY KEY,
+	file_id		  BIGINT REFERENCES files(id),
+	fasten_uri	  TEXT NOT NULL,
+	is_resolved_call  BOOLEAN NOT NULL,
+  	created_at  	  TIMESTAMP,
+	metadata	  JSONB
 );
 
 CREATE TABLE edges(
-	source_id	BIGINT NOT NULL REFERENCES callables(id),
-	target_id	BIGINT NOT NULL REFERENCES callables(id),
-	metadata	JSONB
+	source_id    BIGINT NOT NULL REFERENCES callables(id),
+	target_id    BIGINT NOT NULL REFERENCES callables(id),
+	metadata     JSONB
 );
 ```
