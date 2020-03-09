@@ -5,7 +5,7 @@ We decided to use [PostgreSQL](https://www.postgresql.org/docs/12/release-12.htm
 
 # Schema
 Depicted below is the E/R diagram of the metadata database schema we have devised:
-![FASTEN Metadata Database Schema](https://user-images.githubusercontent.com/8766163/76111990-a3e20380-5fe1-11ea-9c0c-824d4e3c12aa.png)
+![FASTEN Metadata Database Schema](https://user-images.githubusercontent.com/8766163/76222548-04a85080-621b-11ea-835a-77baa4251d0c.png)
 
 # SQL to create database tables
 Here is the SQL code that is used to create all tables described above in the diagram with all required keys and contraints.
@@ -31,7 +31,7 @@ CREATE TABLE package_versions(
 CREATE TABLE dependencies(
   package_id       BIGINT NOT NULL REFERENCES package_versions(id),
   dependency_id    BIGINT NOT NULL REFERENCES packages(id),
-  version_range    TEXT NOT NULL
+  version_range    TEXT[] NOT NULL
 );
 
 CREATE TABLE files(
