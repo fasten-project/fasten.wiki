@@ -1,4 +1,3 @@
-# JSON format for revisions
 We now describe a JSON format for textual, permanent storage of information associated with a revision, such as the product, version, call graph, and so on. In the following list, each item is a JSON key with an associated description. 
 
 ![ExtendedRevisionCallGraph](https://user-images.githubusercontent.com/45048351/76656415-cfc83080-656f-11ea-83b8-3e2ded55b603.png)
