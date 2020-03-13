@@ -1,7 +1,39 @@
 This page describes a JSON format for textual, permanent storage of information associated with a revision, such as the product, version, call graph, etc. In the following list, each item is a JSON key with an associated description. 
-
-![ExtendedRevisionCallGraph](https://user-images.githubusercontent.com/45048351/76656415-cfc83080-656f-11ea-83b8-3e2ded55b603.png)
-Figure 1: A simple example of JSON storage for revisions.
+```json
+{
+  "product": "foo",
+  "forge": "mvn",
+  "generator": "bar",
+  "depset": [
+    [
+      { "product": "a", "forge": "mvn", "constraints": ["[1.2..1.5]", "[2.3..]"] },
+      { "product": "b", "forge": "mvn", "constraints": ["[2.0.1]"] }
+    ]
+  ],
+  "version": "3.10.0.7",
+  "cha": {
+    "/name.space/A": {
+      "methods": {
+        "0": "/name.space/A.A()%2Fjava.lang%2FVoidType",
+        "1": "/name.space/A.g(%2Fjava.lang%2FString)%2Fjava.lang%2FInteger"
+      },
+      "superInterfaces": [ "/java.lang/Serializable" ],
+      "sourceFile": "filename.java",
+      "superClasses": [ "/java.lang/Object" ]
+    }
+  },
+  "graph": {
+    "internalCalls": [ 
+      [ 0, 1 ] 
+    ],
+    "externalCalls": [
+      [ "1", "///thier.package/TheirClass.method()Response", { "invokeinterface": "1" } ]
+    ]
+  },
+  "timestamp": 123
+}
+```
+Code Fragment 1: A simple example of JSON storage for revisions.
 
 
 ## Detailed description
