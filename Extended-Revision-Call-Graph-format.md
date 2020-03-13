@@ -27,7 +27,7 @@ This page describes a JSON format for textual, permanent storage of information 
       [ 0, 1 ] 
     ],
     "externalCalls": [
-      [ "1", "///thier.package/TheirClass.method()Response", { "invokeinterface": "1" } ]
+      [ "1", "///their.package/TheirClass.method()Response", { "invokeinterface": "1" } ]
     ]
   },
   "timestamp": 123
