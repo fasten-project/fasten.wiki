@@ -57,8 +57,10 @@ In order to use Metadata Plugin which will populate metadata database with recor
 2. Run the SQL file to create the metadata database schema:
 ```
 cd analyzer/metadata-plugin/src/main/resources
-psql -f metadata_db_init.sql
+psql -U $username -d $db_name -f metadata_db_init.sql
 ```
+
+Replace `$username` and `$db_name` with your PostgreSQL's username and database name, respectively.
 _You should see `CREATE TABLE` printed 6 times_
 
 3. Enter database connection parameters in the properties file:
