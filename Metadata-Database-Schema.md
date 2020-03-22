@@ -5,7 +5,7 @@ We decided to use [PostgreSQL](https://www.postgresql.org/docs/12/release-12.htm
 
 # Schema
 Depicted below is the E/R diagram of the metadata database schema we have devised:
-![FASTEN Metadata Database Schema](https://user-images.githubusercontent.com/8766163/76222548-04a85080-621b-11ea-835a-77baa4251d0c.png)
+![FASTEN Metadata Database Schema](https://user-images.githubusercontent.com/8766163/77250059-8c438580-6c45-11ea-80f2-5b9a4030fd4c.png)
 
 # SQL to create database tables
 Here is the SQL code that is used to create all tables described above in the diagram with all required keys and contraints.
