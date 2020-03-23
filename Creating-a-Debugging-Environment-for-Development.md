@@ -63,14 +63,6 @@ psql -U $username -d $db_name -f metadata_db_init.sql
 Replace `$username` and `$db_name` with your PostgreSQL's username and database name, respectively.
 _You should see `CREATE TABLE` printed 6 times_
 
-3. Enter database connection parameters in the properties file:
-In the same folder `analyzer/metadata-plugin/src/main/resources` run the following command:
-```
-nano postgres.properties
-```
-You will see 3 properties of database connection `dbUrl`, `dbUser` and `dbPass`. 
-Set this to match your database connection parameters. If you use default local database and default user (`postgres`), you only need to change to change password (`dbPass`). 
-Press `Ctrl+X` and `y` to save changes and exit. 
 Now everything should be set up and you can run the FASTEN server as described in the [Development](#development).
 
 # Usage
