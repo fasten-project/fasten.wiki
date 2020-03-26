@@ -20,18 +20,18 @@ CREATE TABLE packages(
 );
 
 CREATE TABLE package_versions(
-  id		BIGSERIAL PRIMARY KEY,
-  package_id	BIGINT NOT NULL REFERENCES packages(id),
-  version	TEXT NOT NULL,
-  cg_generator	TEXT NOT NULL,
-  created_at	TIMESTAMP,
-  metadata 	JSONB
+        id		BIGSERIAL PRIMARY KEY,
+        package_id	BIGINT NOT NULL REFERENCES packages(id),
+        version         TEXT NOT NULL,
+        cg_generator	TEXT NOT NULL,
+        created_at	TIMESTAMP,
+        metadata 	JSONB
 );
 
 CREATE TABLE dependencies(
-  package_id       BIGINT NOT NULL REFERENCES package_versions(id),
-  dependency_id    BIGINT NOT NULL REFERENCES packages(id),
-  version_range    TEXT[] NOT NULL
+        package_id       BIGINT NOT NULL REFERENCES package_versions(id),
+        dependency_id    BIGINT NOT NULL REFERENCES packages(id),
+        version_range    TEXT[] NOT NULL
 );
 
 CREATE TABLE modules(
