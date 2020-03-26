@@ -5,7 +5,7 @@ We decided to use [PostgreSQL](https://www.postgresql.org/docs/12/release-12.htm
 
 # Schema
 Depicted below is the E/R diagram of the metadata database schema we have devised:
-![FASTEN Metadata Database Schema](https://user-images.githubusercontent.com/8766163/77250059-8c438580-6c45-11ea-80f2-5b9a4030fd4c.png)
+![FASTEN Metadata Database Schema](https://user-images.githubusercontent.com/8766163/77630615-a2a25780-6f4b-11ea-8c70-dc39f5313f29.png)
 
 # SQL to create database tables
 Here is the SQL code that is used to create all tables described above in the diagram with all required keys and contraints.
@@ -34,7 +34,7 @@ CREATE TABLE dependencies(
   version_range    TEXT[] NOT NULL
 );
 
-CREATE TABLE files(
+CREATE TABLE modules(
 	id	    BIGSERIAL PRIMARY KEY,
 	package_id  BIGINT NOT NULL REFERENCES package_versions(id),
 	namespaces  TEXT NOT NULL,
@@ -44,12 +44,12 @@ CREATE TABLE files(
 );
 
 CREATE TABLE callables(
-	id                BIGSERIAL PRIMARY KEY,
-	file_id		  BIGINT REFERENCES files(id),
-	fasten_uri	  TEXT NOT NULL,
-	is_resolved_call  BOOLEAN NOT NULL,
-  	created_at  	  TIMESTAMP,
-	metadata	  JSONB
+	id		    BIGSERIAL PRIMARY KEY,
+	module_id	    BIGINT REFERENCES modules(id),
+	fasten_uri	    TEXT NOT NULL,
+	is_resolved_call    BOOLEAN NOT NULL,
+  	created_at  	    TIMESTAMP,
+	metadata	    JSONB
 );
 
 CREATE TABLE edges(
