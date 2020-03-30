@@ -61,7 +61,7 @@ psql -U $username -d $db_name -f metadata_db_init.sql
 ```
 
 Replace `$username` and `$db_name` with your PostgreSQL's username and database name, respectively.
-_You should see `CREATE TABLE` printed 6 times_
+_You should see `CREATE TABLE`  and `CREATE INDEX` printed 6 times each_
 
 Now everything should be set up and you can run the FASTEN server as described in the [Development](#development).
 
