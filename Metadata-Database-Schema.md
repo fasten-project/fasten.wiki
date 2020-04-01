@@ -7,6 +7,14 @@ We decided to use [PostgreSQL](https://www.postgresql.org/docs/12/release-12.htm
 Depicted below is the E/R diagram of the metadata database schema we have devised:
 ![FASTEN Metadata Database Schema](https://user-images.githubusercontent.com/8766163/77757122-e8851b80-7030-11ea-9398-dbc9d55da9eb.png)
 
+### Explanation
+* The `packages` table contains basic information about the packages/products like name of the package, forge and etc.
+* Each package can have multiple versions, thus the table `package_versions` references `packages` and stores information like version of the package.
+* Each package version can have multiple dependencies to other packages. Therefore table `dependencies` references `package_versions.id` as source package and `packages.id` as dependent package and has a `version_range` which specifies acceptable versions of dependency.
+* Each `package_version` can have multiple modules in them. For some languages these modules can be viewed as classes. Thus the table `modules` references `package_versions` and stores such attributes as namespace of the module, SHA256 hash of the module, timestamp and metadata about the module in form of JSON. Currently, in module's medatada the following attributes are stores: `superClasses`, `superInterfaces` and `sourceFile`.
+* Each module can consist of multiple methods - callables. Therefore, table `callables` stores reference to `modules`, FASTEN URI of the method, boolean value if this callable is resolved/internal and timestamp with metadata. However, reference to `modules` can be `NULL`, because in the graph, there is no information about the module and package of the external call. Thus, when saving the graph, all external callables are inserted in the `callables` table without reference to `modules` and `is_resolved_call` set to _false_.
+* The table `edges` stores the graph's edges. Each edge has source and target which both reference `callables` table allowing to store both internal and external calls. Each edge also stores some metadata about the call (like if the call invokes a virtual method and etc).
+
 # SQL to create database tables
 Here is the SQL code that is used to create all tables described above in the diagram with all required keys and contraints.
 ```sql
