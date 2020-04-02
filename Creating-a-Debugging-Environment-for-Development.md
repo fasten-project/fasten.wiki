@@ -95,3 +95,21 @@ mvn clean install
 cd docker/server
 java -jar server-0.0.1-SNAPSHOT-with-dependencies.jar -p ../plugins/
 ```
+
+## Overriding the default topics of the plug-ins
+A FASTEN plug-in may have a default Kafka topic to consume from. However, it is possible to override the default Kafka topic of a plug-in. To do so, you need to pass a JSON file (say `topics.json`) to the FASTEN server as follows:
+
+```
+java -jar server-0.0.1-SNAPSHOT-with-dependencies.jar -p ../plugins/ -t topics.json
+```
+
+An example of a valid JSON file is shown below:
+
+```
+{
+    "OPAL": "fasten.mvn.pkg",
+    "MetadataDBExtension": "fasten.opal.cg.2"
+}
+```
+
+Note that the keys of the JSON file are the names of the plug-ins, which are pre-defined. However, you can change the values which are the names of Kafka topics.
