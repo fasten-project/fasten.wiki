@@ -1,11 +1,11 @@
 This page describes JSON formats for textual, permanent storage of information associated with a revision, such as the product, version, call graph, etc. Currently, three different languages are supported; C, Java, and Python.
 
-## Table of Contents
+# Table of Contents
 1. [C](#c)
 2. [Java](#java)
 3. [Python](#python)
 
-### C
+## C
 
 _The following format describes C products from the Debian ecosystem._
 
@@ -115,7 +115,63 @@ _The following format describes C products from the Debian ecosystem._
 ```
 Code Fragment 1: A simple example of JSON storage for a C revisions.
 
-### Java
+### Detailed description
+**Forge:** The name of the forge associated with this revision.
+
+**Release:** The name of the Debian release that includes this revision
+(_Debian Specific_).
+
+**Product:**  The name of the product associated with this revision.
+
+**Version:** The version associated with this revision.
+
+**Source:** The source of the related product (_Debian Specific_).
+
+**Architecture:** The architecture associated with this revision.
+
+**Generator:** The name of the call graph generator that created this graph.
+
+**Timestamp:** A timestamp related to this revision, in UNIX time
+(seconds from the Unix epoch).
+
+**depset:** An array of JSON objects representing the 
+[binary dependencies](https://www.debian.org/doc/debian-policy/ch-relationships.html)
+of a revision. The format of a dependency object is described after this list.
+
+**build\_depset:** An array of JSON objects representing the 
+[build dependencies](https://www.debian.org/doc/debian-policy/ch-customized-programs.html#s-arch-spec)
+ of a revision. The format of a dependency object is described after this list.
+
+**undeclared\_depset:** Products related to functions found in the _Graph_
+and are not included in _depset_ or _build depset_. Usually, these products
+are included in 
+[Debian essentials](https://www.debian.org/doc/manuals/debian-faq/pkg-basics.en.html#priority).
+
+**Graph:** An object containing a list of internal and external calls. Each
+internal call is a list of integers that represents a call using the IDs of
+source and target method, both of which belong to the analyzed product.
+IDs are available in the **cha**. Each external call is a list of strings.
+The first string represents the ID of the source method, whereas the second
+string is a Fasten URI of an external callable.
+
+**CHA:** an object with two keys. The first one, called "binaries", contains the executables and the libraries of the revision as keys, and a map containing FASTEN URIs of current revision as keys and type objects as values. A type object is composed of a key **id** (an integer), and a key **files** that is associated with a list of filenames. The second one, called "static\_functions", contains a map with all the static functions of the revision in FASTEN URI format as keys and type objects as values.
+
+**Dependency objects:** Dependency objects are JSON objects that composed the depsets of a revision. This format is designed for Debian dependencies. Each object has:
+
+* Key **product**
+* Key **forge**
+* Key **architecture** which consisting of a list of 
+[Debian architectures](https://www.debian.org/doc/debian-policy/ch-customized-programs.html#s-arch-spec)
+* Key **constraints** that contains a string with the constraint of the version for this dependency in the 
+[maven format](https://docs.oracle.com/middleware/1212/core/MAVEN/maven_version.htm#CJHDEHAB)
+* Key **dependency\_type** that for binary dependencies can take one of the following values; Depends, Recommends, Suggests, Enhances, Pre-Depends.
+Whereas for build dependencies, one of; Build-Depends, Build-Depends-Indep, Build-Depends-Arch, Built-Using.
+* Key **is\_virtual**, which takes a boolean value to declare if a dependency is 
+[virtual](https://www.debian.org/doc/manuals/debian-faq/ch-pkg_basics.en.html#s-virtual) or not.
+* Key **alternatives** that has associated an array of other **dependency** objects if this dependency has [alternatives](https://www.debian.org/doc/debian-policy/ch-relationships.html). 
+Note that the dependency that has a list of alternatives is the highest priority alternative.
+
+## Java
 
 ```json
 {
@@ -154,7 +210,7 @@ Code Fragment 1: A simple example of JSON storage for a C revisions.
 Code Fragment 2: A simple example of JSON storage for a JAVA revisions.
 
 
-## Detailed description
+### Detailed description
 **product** The name of the product associated with this revision.
 
 **forge** The name of the forge associated with this revision.
@@ -176,4 +232,4 @@ Code Fragment 2: A simple example of JSON storage for a JAVA revisions.
 
 **timestamp** A timestamp associated with this revision, in UNIX time (seconds from the Unix epoch).
 
-### Python
+## Python
