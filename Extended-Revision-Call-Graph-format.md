@@ -261,7 +261,7 @@ Code Fragment 2: A simple example of JSON storage for a JAVA revisions.
             }
         }
     },
-    "classHierarchy": {
+    "cha": {
         "1": [4, "//external//external.package.SomeClass"],
         "4": ["//external//external.package.SomeClass"]
     },
@@ -308,7 +308,7 @@ is added to this list and assigned a unique identifier,
 along with the classes and functions defined inside it.
 Note that function URIs are suffixed by *"()"*.
 
-**classHierarchy**: An object describing the
+**cha**: An object describing the
 [Method Resolution Order](https://www.python.org/download/releases/2.3/mro/)
 of each class.
 The unique integer identifiers assigned to each class in the *modules*
