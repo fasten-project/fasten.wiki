@@ -82,10 +82,10 @@ _The following format describes C products from the Debian ecosystem._
   ],
   "graph": {
     "externalCalls": [
-      [0, "//libc6/libc.so/C/printf()"],
-      [0, "//libc6/C/libc.so/fread()"],
-      [1, "//libncursesw6/libncurse.so/C/endwin()"],
-      [1, "//libc6-dev//%2Fusr%2Finclude%2Fx86_64-linux-gnu%2Fsys/stat.h;S_ISREG()"]
+      [0, "//libc6/libc.so;C/printf()"],
+      [0, "//libc6/libc.so;C/fread()"],
+      [1, "//libncursesw6/libncurse.so;C/endwin()"],
+      [1, "//libc6-dev/;%2Fusr%2Finclude%2Fx86_64-linux-gnu%2Fsys/stat.h;S_ISREG()"]
     ],
     "internalCalls": [
       [1, 0]
@@ -94,7 +94,7 @@ _The following format describes C products from the Debian ecosystem._
   "cha": {
     "binaries": {
       "mutt": {
-        "/mutt/C/txt2c()": {
+        "/mutt;C/txt2c()": {
           "id": 0,
           "files": [
             "txt2c.c"
@@ -103,7 +103,7 @@ _The following format describes C products from the Debian ecosystem._
       }
     },
     "static_functions": {
-      "//./addrbook.c;RSORT()": {
+      "/;./addrbook.c;RSORT()": {
         "id": 1,
         "files": [
           "addrbook.c"
