@@ -113,7 +113,7 @@ _The following format describes C products from the Debian ecosystem._
   }
 }
 ```
-Code Fragment 1: A simple example of JSON storage for a C revisions.
+Code Fragment 1: A simple example of JSON storage for C revisions.
 
 ### Detailed description
 **Forge:** The name of the forge associated with this revision.
@@ -277,6 +277,7 @@ Code Fragment 2: A simple example of JSON storage for a JAVA revisions.
     "timestamp": 123
 }
 ```
+Code Fragment 3: A simple example of JSON storage for Python revisions.
 
 **product**: The name of the product associated with this revision.
 
