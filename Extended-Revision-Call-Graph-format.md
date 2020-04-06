@@ -1,4 +1,14 @@
-This page describes a JSON format for textual, permanent storage of information associated with a revision, such as the product, version, call graph, etc. In the following list, each item is a JSON key with an associated description. 
+This page describes JSON formats for textual, permanent storage of information associated with a revision, such as the product, version, call graph, etc. Currently, three different languages are supported; C, Java, and Python.
+
+## Table of Contents
+1. [C](#c)
+2. [Java](#java)
+3. [Python](#python)
+
+### C
+
+### Java
+
 ```json
 {
   "product": "foo",
@@ -57,3 +67,5 @@ Code Fragment 1: A simple example of JSON storage for revisions.
 **graph** An object, containing a list of **internal** and **external** calls. Each internal call is a list of integers that represents a call using the IDs of source and target method, both of which belong to the application scope. The first element of the list is the ID of the source method, and the second one is the target's ID. IDs are available in the **cha**. Each external call is a map containing a pair of elements, representing a call, as a key, and key-value metadata about the call as a value. The tuple keeps the ID of the source method in the left element and the FASTEN URI of the target method in the right element. The metadata per call is stored as a map that keys and values are Strings.
 
 **timestamp** A timestamp associated with this revision, in UNIX time (seconds from the Unix epoch).
+
+### Python
