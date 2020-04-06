@@ -154,7 +154,7 @@ IDs are available in the **cha**. Each external call is a list of strings.
 The first string represents the ID of the source method, whereas the second
 string is a Fasten URI of an external callable.
 
-**CHA:** an object with two keys. The first one, called "binaries", contains the executables and the libraries of the revision as keys, and a map containing FASTEN URIs of current revision as keys and type objects as values. A type object is composed of a key **id** (an integer), and a key **files** that is associated with a list of filenames. The second one, called "static\_functions", contains a map with all the static functions of the revision in FASTEN URI format as keys and type objects as values.
+**CHA:** an object with two keys. The first one, called `"binaries"`, contains the executables and the libraries of the revision as keys, and a map containing FASTEN URIs of current revision as keys and type objects as values. A type object is composed of a key **id** (an integer), and a key **files** that is associated with a list of filenames. The second one, called `"static_functions"`, contains a map with all the static functions of the revision in FASTEN URI format as keys and type objects as values.
 
 **Dependency objects:** Dependency objects are JSON objects that composed the depsets of a revision. This format is designed for Debian dependencies. Each object has:
 
