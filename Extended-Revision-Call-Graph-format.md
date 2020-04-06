@@ -233,3 +233,100 @@ Code Fragment 2: A simple example of JSON storage for a JAVA revisions.
 **timestamp** A timestamp associated with this revision, in UNIX time (seconds from the Unix epoch).
 
 ## Python
+
+```
+{
+    "product": "foo",
+    "forge": "PyPI",
+    "generator": "PyCG",
+    "depset": [
+        {"product": "a", "forge": "PyPI", "constraints": ["[1.2..1.5]","[2.3..]"},
+        {"product": "b", "forge": "PyPI", "constraints": ["[2.0.1]"]}
+    ],
+    "version": "3.10.0.7",
+    "modules": {
+        "/module.name/": {
+            "sourceFile": "module/name.py",
+            "namespaces": {
+                "0": "/module.name/",
+                "1": "/module.name/Cls",
+                "2": "/module.name/Cls.func()"
+            }
+        },
+        "/other.module/": {
+            "sourceFile": "other/module.py",
+            "namespaces": {
+                "3": "/other.module/",
+                "4": "/other.module/Parent"
+            }
+        }
+    },
+    "classHierarchy": {
+        "1": [4, "//external//external.package.SomeClass"],
+        "4": ["//external//external.package.SomeClass"]
+    },
+    "graph": {
+        "internalCalls": [
+            [0, 1],
+            [0, 2]
+        ],
+        "externalCalls": [
+            [2, "//external//external.package.method"]
+        ]
+    },
+    "timestamp": 123
+}
+```
+
+**product**: The name of the product associated with this revision.
+
+**forge**: The name of the forge associated with this revision.
+
+**generator**: The name of the call graph generator that created this graph.
+
+**depset**: An array consisting of JSON objects. Each JSON object
+describes a specific dependency by its *product*, *forge* and
+a *constraints* list.
+The latter, follows the
+[maven](https://docs.oracle.com/middleware/1212/core/MAVEN/maven_version.htm#CJHDEHAB)
+format for describing contraints.
+
+**version**: The version associated with this revision.
+
+**modules**: An object describing modules and
+the namespaces defined inside them.
+The internal URI formats of the module names
+are used as keys while the values are objects
+with the following items:
+- *sourceFile*: The source file location of the
+module relative to the package root.
+- *namespaces*: An object with keys being
+unique identifiers and values being namespaces
+defined inside the module. The module's namespace
+is added to this list and assigned a unique identifier,
+along with the classes and functions defined inside it.
+Note that function URIs are suffixed by *"()"*.
+
+**classHierarchy**: An object describing the
+[Method Resolution Order](https://www.python.org/download/releases/2.3/mro/)
+of each class.
+The unique integer identifiers assigned to each class in the *modules*
+object are used as keys, and the values are an ordered list
+decribing the MRO for that class.
+The MRO list does not contain the class itself.
+For internal predecessors,
+the MRO items are replaced by their respective unique identifier.
+
+**graph**: An object, containg lists of *internal*
+and *external* calls.
+Each call is denoted by a tuple *(source, dest)*
+and describes a call from *source* to *dest*.
+For internal calls, the unique integer identifiers
+assigned to the source and destination
+in the *modules* object are used to describe the call.
+For external calls,
+the unique identifier of the source is used
+and the destination is an external FASTEN URI.
+
+**timestamp**: A timestamp related to this revision,
+in UNIX time (seconds from the Unix epoch).
