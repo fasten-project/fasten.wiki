@@ -7,6 +7,114 @@ This page describes JSON formats for textual, permanent storage of information a
 
 ### C
 
+_The following format describes C products from the Debian ecosystem._
+
+```json
+{
+  "forge": "debian",
+  "release": "bullseye",
+  "product": "mutt",
+  "version": "1.13.2-1",
+  "source": "mutt",
+  "architecture": "amd64",
+  "generator": "cscout",
+  "timestamp": "1576731656",
+  "depset": [
+    {
+      "product": "libncursesw6",
+      "forge": "debian",
+      "architectures": "",
+      "constraints": "[6,)",
+      "dependency_type": "Depends",
+      "is_virtual": false,
+      "alternatives": []
+    },
+    {
+      "product": "libc6",
+      "forge": "debian",
+      "architectures": "",
+      "constraints": "[2.17,)",
+      "dependency_type": "Depends",
+      "is_virtual": true,
+      "alternatives": []
+    },
+    {
+      "product": "default-mta",
+      "forge": "debian",
+      "architectures": "",
+      "constraints": "",
+      "dependency_type": "Suggests",
+      "is_virtual": true,
+      "alternatives": [
+        {
+          "product": "mail-transport-agent",
+          "forge": "debian",
+          "architectures": "",
+          "constraints": "",
+          "dependency_type": "Suggests",
+          "is_virtual": true,
+          "alternatives": []
+        }
+      ]
+    }
+  ],
+  "build_depset": [
+    {
+      "product": "zlib1g-dev",
+      "forge": "debian",
+      "architectures": "",
+      "constraints": "",
+      "dependency_type": "Build-Depends",
+      "is_virtual": false,
+      "alternatives": []
+    }
+  ],
+  "undeclared_depset": [
+    {
+      "forge": "debian",
+      "product": "libc6-dev",
+      "architectures": "",
+      "constraints": "",
+      "dependency_type": "",
+      "is_virtual": false,
+      "alternatives": []
+    }
+  ],
+  "graph": {
+    "externalCalls": [
+      [0, "//libc6/libc.so/C/printf()"],
+      [0, "//libc6/C/libc.so/fread()"],
+      [1, "//libncursesw6/libncurse.so/C/endwin()"],
+      [1, "//libc6-dev//%2Fusr%2Finclude%2Fx86_64-linux-gnu%2Fsys/stat.h;S_ISREG()"]
+    ],
+    "internalCalls": [
+      [1, 0]
+    ]
+  },
+  "cha": {
+    "binaries": {
+      "mutt": {
+        "/mutt/C/txt2c()": {
+          "id": 0,
+          "files": [
+            "txt2c.c"
+          ]
+        },
+      }
+    },
+    "static_functions": {
+      "//./addrbook.c;RSORT()": {
+        "id": 1,
+        "files": [
+          "addrbook.c"
+        ]
+      }
+    }
+  }
+}
+```
+Code Fragment 1: A simple example of JSON storage for a C revisions.
+
 ### Java
 
 ```json
@@ -43,7 +151,7 @@ This page describes JSON formats for textual, permanent storage of information a
   "timestamp": 123
 }
 ```
-Code Fragment 1: A simple example of JSON storage for revisions.
+Code Fragment 2: A simple example of JSON storage for a JAVA revisions.
 
 
 ## Detailed description
