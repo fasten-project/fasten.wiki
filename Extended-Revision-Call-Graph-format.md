@@ -82,9 +82,9 @@ _The following format describes C products from the Debian ecosystem._
   ],
   "graph": {
     "externalCalls": [
-      [0, "//libc6/libc.so;C/printf()"],
-      [0, "//libc6/libc.so;C/fread()"],
-      [1, "//libncursesw6/libncurse.so;C/endwin()"],
+      [0, "///libc.so;C/printf()"],
+      [0, "///libc.so;C/fread()"],
+      [1, "///libncurse.so;C/endwin()"],
       [1, "//libc6-dev/;%2Fusr%2Finclude%2Fx86_64-linux-gnu%2Fsys/stat.h;S_ISREG()"]
     ],
     "internalCalls": [
