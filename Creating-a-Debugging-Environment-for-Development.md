@@ -114,3 +114,15 @@ An example of a valid JSON file is shown below:
 
 - The keys of the JSON file are the names of the plug-ins, which are pre-defined. However, you can change the values which are the names of Kafka topics.
 - Depending on whether a plug-in is a Kafka producer and/or a Kafka consumer, you need to specify a topic for both  `consumer` and `producer` fields or either of them.
+- The `-t` argument also accepts a one-line JSON string. An example: `-t '{"OPAL": {"consumer": "fasten.mvn.pkg", "producer": "fasten.opal.cg.3"}}'`
+
+## Plug-ins with DB connection
+The FASTEN server can load plug-ins with a DB connection like metadata DB. However, you need to pass the DB credentials to the CLI of the FASTEN server as shown below:
+
+```
+java -jar server-0.0.1-SNAPSHOT-with-dependencies.jar -p ../plugins/ -d jdbc:postgresql:$DB_NAME -u $DB_USER -pw $PASSWORD 
+```
+
+- $DB_NAME: The name of a PostgreSQL database
+- $DB_USER: A username
+- $PASSWORD: The password for the given username
