@@ -107,9 +107,10 @@ An example of a valid JSON file is shown below:
 
 ```
 {
-    "OPAL": "fasten.mvn.pkg",
-    "MetadataDBExtension": "fasten.opal.cg.2"
+    "OPAL": {"consumer": "fasten.mvn.pkg", "producer": "fasten.opal.cg.3"},
+    "MetadataDBExtension": {"consumer": "fasten.opal.cg.2"}
 }
 ```
 
-Note that the keys of the JSON file are the names of the plug-ins, which are pre-defined. However, you can change the values which are the names of Kafka topics.
+- The keys of the JSON file are the names of the plug-ins, which are pre-defined. However, you can change the values which are the names of Kafka topics.
+- Depending on whether a plug-in is a Kafka producer and/or a Kafka consumer, you need to specify a topic for both  `consumer` and `producer` fields or either of them.
