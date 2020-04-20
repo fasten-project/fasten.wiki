@@ -1,9 +1,11 @@
-This page describes steps for building and running a Dockerized version of the FASTEN server with a particular FASTEN plug-in.
+This page describes steps for building and running a Dockerized version of the FASTEN server with a particular FASTEN plug-in. In the end, an example of building and running OPAL plug-in is provided.
+
+## Instructions
 
 * First, clone the project into a folder of your interest:
 
 ```
-https://github.com/fasten-project/fasten
+git clone https://github.com/fasten-project/fasten
 ```
 
 * Build the project using Maven:
@@ -54,5 +56,15 @@ docker logs $CONTAINER_ID
 ```
 Replace `$CONTAINER_ID` with the container ID of your own Docker image, which is obtained in the previous step.
 
-
-
+## Example
+This is an example of building and running OPAL plug-in within a Dockerized version of the FASTEN server:
+```
+git clone https://github.com/fasten-project/fasten
+cd fasten && mvn clean install
+docker rmi -f fasten.server.opal
+cd docker
+rm plugins/metadata-plugin-0.0.1-SNAPSHOT-with-dependencies.jar plugins/dummy-analyzer-0.0.1-SNAPSHOT-with-dependencies.jar plugins/javacg-wala-0.0.1-SNAPSHOT-with-dependencies.jar
+docker build -t fasten.server.opal -f server/Dockerfile .
+docker run --user $(id -u):$(id -g) --network="host" -d fasten.server.$NAME -k localhost:30001 -t '{"OPAL":  {"consumer":  "fasten.mvn.pkg", "producer": "fasten.opal.cg.1"}}'
+docker ps -a | grep "fasten.server.opal"
+```
