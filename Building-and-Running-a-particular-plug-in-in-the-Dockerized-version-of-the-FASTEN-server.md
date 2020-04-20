@@ -29,4 +29,30 @@ rm plugins/$PLUGIN_NAMES
 ```
 Replace `$PLUGIN_NAMES` with the names of all the plug-ins except the plug-in that you want to run so that there is only one plug-in inside the folder `docker/plugins`.
 
+Execute the following command inside the `docker` folder to build a Docker image:
+```
+docker build -t fasten.server.$NAME -f server/Dockerfile .
+```
+Replace the `$NAME` with the name of your plug-in. A short and descriptive name is recommended.
+
+* To run the Dockerized version of the FASTEN server with the plug-in of your interest, run the following command:
+```
+docker run --user $(id -u):$(id -g) --network="host" -d fasten.server.$NAME -k localhost:30001
+```
+Replace `fasten.server.$NAME` with the name you specified in the previous step.
+Also, note that if you would like to change the default Kafka topic of the plug-in or pass DB credentials, check out the guide [here](https://github.com/fasten-project/fasten/wiki/Creating-a-Debugging-Environment-for-Development#development).
+
+* To check the status of the Docker container that you have launched, execute the following command:
+```
+docker ps -a | grep "fasten.server.$NAME"
+```
+Again, replace `fasten.server.$NAME` with the name of your Docker image. The command shows the container ID and status of your own Docker image.
+
+* At times, it's needed to check out the logs of the instance of the FASTEN server that you've launched. To do so, run below command:
+```
+docker logs $CONTAINER_ID
+```
+Replace `$CONTAINER_ID` with the container ID of your own Docker image, which is obtained in the previous step.
+
+
 
