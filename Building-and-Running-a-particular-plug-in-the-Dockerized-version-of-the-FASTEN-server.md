@@ -65,6 +65,6 @@ docker rmi -f fasten.server.opal
 cd docker
 rm plugins/metadata-plugin-0.0.1-SNAPSHOT-with-dependencies.jar plugins/dummy-analyzer-0.0.1-SNAPSHOT-with-dependencies.jar plugins/javacg-wala-0.0.1-SNAPSHOT-with-dependencies.jar
 docker build -t fasten.server.opal -f server/Dockerfile .
-docker run --user $(id -u):$(id -g) --network="host" -d fasten.server.$NAME -k localhost:30001 -t '{"OPAL":  {"consumer":  "fasten.mvn.pkg", "producer": "fasten.opal.cg.1"}}'
+docker run --user $(id -u):$(id -g) --network="host" -d fasten.server.opal -k localhost:30001 -t '{"OPAL":  {"consumer":  "fasten.mvn.pkg", "producer": "fasten.opal.cg.1"}}'
 docker ps -a | grep "fasten.server.opal"
 ```
