@@ -16,7 +16,11 @@ This page describes essential and useful commands for Kafka, Docker and Kubernet
   - [Building a Docker image](#building-a-docker-image)
   - [Starting a Docker container](#starting-a-docker-container)
   - [Tagging a Docker image](#tagging-a-docker-image)
-- Kubernetes
+  - [Pushing a Docker image](#pushing-a-docker-image)
+  - [Viewing logs of a Docker container](#viewing-logs-of-a-docker-container)
+  - [Viewing the resource usage of a Docker container](#viewing-the-resource-usage-of-a-docker-container)
+  - [Using Bash inside a Docker container](#using-bash-inside-a-docker-container)
+- [Kubernetes](#kubernetes)
 
 # Kafka
 Before running the below Kafka commands, make sure that you are using the right port for Kafka bootstrap servers or Zookeeper. Here, it is assumed that you are running the commands on the clusters of the FASTEN project.
@@ -97,4 +101,32 @@ This command is useful when you want to publish your Docker image on Dockerhub.
 docker tag image-tag yourhubusername/image-name
 ```
 Replace `image-tag` and `yourhubusername` with the tag of your Docker image and your Dockerhub username, respectively. Use the `docker images` to find the tag.
+
+## Pushing a Docker image
+If you want to publish your docker image on [Dockerhub](https://hub.docker.com/), use the following command:
+```
+docker push yourhubusername/image-name
+```
+Replace the `yourhubusername` and `image-name` with your username on Dockerhub and the name of your Docker image, respectively. Note that you have to tag your docker image before pushing it to the Dockerhub.
+
+## Viewing logs of a Docker container
+```
+docker logs container-id
+```
+Replace the `container-id` with the container ID of your Docker container. Also, you can add `-f` arg to the above command to view the logs in real-time.
+
+## Viewing the resource usage of a Docker container
+```
+docker stats container-id
+```
+Replace the `container-id` with the container ID of your Docker container.
+
+## Using Bash inside a Docker container
+```
+docker exec -it container-id bin/bash
+```
+Replace the `container-id` with the container ID of your Docker container.
+
+# Kubernetes
+
 
