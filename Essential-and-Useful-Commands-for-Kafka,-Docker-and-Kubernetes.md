@@ -10,6 +10,7 @@ This page describes essential and useful commands for Kafka, Docker and Kubernet
   - [Listing Kafka consumer groups](#listing-kafka-consumer-groups)
   - [Checking the status of a consumer group](#checking-the-status-of-a-consumer-group)
   - [Resetting the offsets of a consumer group](#resetting-the-offsets-of-a-consumer-group)
+  - [Viewing the records of a Kafka topic](#viewing-the-records-of-a-kafka-topic)
 - [Docker](#docker)
   - [Listing Docker images](#listing-docker-images)
   - [Listing Running Docker containers](#listing-running-docker-containers)
@@ -79,6 +80,12 @@ Replace the `my-consumer-group` with the name of your consumer group.
 kafka-consumer-groups --bootstrap-server localhost:30001 --group my-consumer-group --reset-offsets --to-earliest --topic my-topic --execute
 ```
 Replace the `my-consumer-group` and `my-topic` with the name of your consumer group and your topic, respectively.
+
+## Viewing the records of a Kafka topic
+```
+kafka-console-consumer --bootstrap-server localhost:30001 --from-beginning --topic topic-name
+```
+Replace the `topic-name` with the name of the topic that you want to view its records.
 
 
 # Docker
@@ -187,6 +194,6 @@ Replace the `pod-name` with the name of your pod. Also, add `-f` to the command 
 ## Viewing resource usage of nodes
 ```
 kubectl top nodes
-``` 
+```
 
 
