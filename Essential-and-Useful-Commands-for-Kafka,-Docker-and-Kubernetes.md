@@ -21,6 +21,15 @@ This page describes essential and useful commands for Kafka, Docker and Kubernet
   - [Viewing the resource usage of a Docker container](#viewing-the-resource-usage-of-a-docker-container)
   - [Using Bash inside a Docker container](#using-bash-inside-a-docker-container)
 - [Kubernetes](#kubernetes)
+  - [Listing pods](#listing-pods)
+  - [Listing nodes](#listing-nodes)
+  - [Listing namespaces](#listing-namespaces)
+  - [Listing deployments](#listing-deployments)
+  - [Viewing info of a node](#viewing-info-of-a-node)
+  - [Creating a deployment](#creating-a-deployment)
+  - [Deleting a deployment](#deleting-a-deployment)
+  - [Viewing logs of a pod](#viewing-logs-of-a-pod)
+  - [Viewing resource usage of nodes](#viewing-resource-usage-of-nodes)
 
 # Kafka
 Before running the below Kafka commands, make sure that you are using the right port for Kafka bootstrap servers or Zookeeper. Here, it is assumed that you are running the commands on the clusters of the FASTEN project.
@@ -128,5 +137,56 @@ docker exec -it container-id bin/bash
 Replace the `container-id` with the container ID of your Docker container.
 
 # Kubernetes
+## Listing pods
+```
+kubectl get pods -n fasten
+```
+This shows pods of the fasten namespace.
+
+## Listing nodes
+```
+kubectl get nodes
+```
+Add `-o wide` to the above command if you want to get more info about the nodes. Also, use `--show-labels` to see the labels of the nodes.
+
+## Listing namespaces
+```
+kubectl get namespaces
+```
+
+## Listing deployments
+```
+kubectl get deployments -n fasten
+```
+This shows all the deployments within the namespace of `fasten.`
+
+## Viewing info of a node
+```
+kubectl describe node node-name
+```
+Replace the `node-name` with the name of your desired node.
+
+## Creating a deployment
+```
+kubectl apply -f deploy-file
+```
+Replace `deploy-file` with your deployment manifest file. See [here](https://github.com/fasten-project/fasten/blob/master/docker/k8s_deploy_one_node.yaml) for an example of deployment manifest.
+
+## Deleting a deployment
+```
+kubectl delete deployment deploy-name
+```
+Replace the `deploy-name` with the name of your deployment.
+
+## Viewing logs of a pod
+```
+kubectl logs pod-name
+```
+Replace the `pod-name` with the name of your pod. Also, add `-f` to the command to see the logs of a pod in real-time.
+
+## Viewing resource usage of nodes
+```
+kubectl top nodes
+``` 
 
 
