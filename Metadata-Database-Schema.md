@@ -5,18 +5,21 @@ We decided to use [PostgreSQL](https://www.postgresql.org/docs/12/release-12.htm
 
 # Schema
 Depicted below is the E/R diagram of the metadata database schema we have devised:
-![FASTEN Metadata Database Schema](https://user-images.githubusercontent.com/8766163/77757122-e8851b80-7030-11ea-9398-dbc9d55da9eb.png)
+![FASTEN Metadata Database Schema](https://user-images.githubusercontent.com/8766163/80379936-7447cd00-88a7-11ea-8d79-bd1e9c402e18.png)
 
 ### Explanation
 * The `packages` table contains basic information about the packages/products like name of the package, forge and etc.
 * Each package can have multiple versions, thus the table `package_versions` references `packages` and stores information like version of the package.
 * Each package version can have multiple dependencies to other packages. Therefore table `dependencies` references `package_versions.id` as source package and `packages.id` as dependent package and has a `version_range` which specifies acceptable versions of dependency.
-* Each `package_version` can have multiple modules in them. For some languages, these modules can be viewed as classes. Thus the table `modules` references `package_versions` and stores such attributes as the namespace of the module, SHA256 hash of the module, timestamp and metadata about the module in form of JSON. Currently, in a module's metadata, the following attributes are stored: `superClasses`, `superInterfaces` and `sourceFile`.
+* Each `package_version` can have multiple modules in them. For some languages, these modules can be viewed as classes. Thus the table `modules` references `package_versions` and stores such attributes as the namespace of the module, SHA256 hash of the module, timestamp and metadata about the module in form of JSON. Currently, in a module's metadata, the following attributes are stored: `superClasses` and `superInterfaces`.
 * Each module can consist of multiple methods - callables. Therefore, table `callables` stores reference to `modules`, FASTEN URI of the method, boolean value if this callable is resolved/internal and timestamp with metadata. However, a reference to `modules` can be `NULL`, because, in the graph, there is no information about the module and package of the external call. Thus, when saving the graph, all external callables are inserted in the `callables` table without reference to `modules` and `is_resolved_call` set to _false_.
 * The table `edges` stores the graph's edges. Each edge has a source and target which both reference `callables` table allowing to store both internal and external calls. Each edge also stores some metadata about the call (like if the call invokes a virtual method and etc).
+* Each module can also contain multiple `files` and one file can contain multiple modules. Therefore this many-to-many relationship is realized by means of `module_contents` table.
+* Each package version also has binary modules for some of the languages. `binary_modules` are very similar to `module`, but they are supposed to store data for binary modules and link to binary files.
+* Similarly to modules, `binary_modules` has many-to-many relationship realized by `binary_module_contents` table.
 
 # SQL to create database tables
-Here is the SQL code that is used to create all tables described above in the diagram with all required keys and constraints.
+Here is the SQL code that is used to create all tables described above in the diagram with all required keys, indexes and constraints.
 ```sql
 CREATE TABLE packages
 (
@@ -49,10 +52,40 @@ CREATE TABLE modules
 (
     id                 BIGSERIAL PRIMARY KEY,
     package_version_id BIGINT NOT NULL REFERENCES package_versions (id),
-    namespaces         TEXT   NOT NULL,
-    sha256             BYTEA,
+    namespace          TEXT   NOT NULL,
     created_at         TIMESTAMP,
     metadata           JSONB
+);
+
+CREATE TABLE files
+(
+    id                 BIGSERIAL PRIMARY KEY,
+    package_version_id BIGINT NOT NULL REFERENCES package_versions (id),
+    path               TEXT   NOT NULL,
+    checksum           BYTEA,
+    created_at         TIMESTAMP,
+    metadata           JSONB
+);
+
+CREATE TABLE module_contents
+(
+    module_id BIGINT NOT NULL REFERENCES modules (id),
+    file_id   BIGINT NOT NULL REFERENCES files (id)
+);
+
+CREATE TABLE binary_modules
+(
+    id                 BIGSERIAL PRIMARY KEY,
+    package_version_id BIGINT NOT NULL REFERENCES package_versions (id),
+    name               TEXT   NOT NULL,
+    created_at         TIMESTAMP,
+    metadata           JSONB
+);
+
+CREATE TABLE binary_module_contents
+(
+    binary_module_id BIGINT NOT NULL REFERENCES binary_modules (id),
+    file_id          BIGINT NOT NULL REFERENCES files (id)
 );
 
 CREATE TABLE callables
@@ -60,7 +93,7 @@ CREATE TABLE callables
     id               BIGSERIAL PRIMARY KEY,
     module_id        BIGINT REFERENCES modules (id),
     fasten_uri       TEXT    NOT NULL,
-    is_resolved_call BOOLEAN NOT NULL,
+    is_internal_call BOOLEAN NOT NULL,
     created_at       TIMESTAMP,
     metadata         JSONB
 );
@@ -69,13 +102,46 @@ CREATE TABLE edges
 (
     source_id BIGINT NOT NULL REFERENCES callables (id),
     target_id BIGINT NOT NULL REFERENCES callables (id),
-    metadata  JSONB
+    metadata  JSONB  NOT NULL
 );
 
-CREATE INDEX packages_compound_index ON packages (package_name, forge);
-CREATE INDEX package_versions_compound_index ON package_versions (package_id, version, cg_generator);
-CREATE INDEX dependencies_compound_index ON dependencies (package_version_id, dependency_id, version_range);
-CREATE INDEX modules_compound_index ON modules (package_version_id, namespaces);
-CREATE INDEX callables_compound_index ON callables (fasten_uri, is_resolved_call);
-CREATE INDEX edges_compound_index ON edges (source_id, target_id);
+CREATE UNIQUE INDEX CONCURRENTLY unique_package_forge ON packages USING btree (package_name, forge);
+ALTER TABLE packages
+    ADD CONSTRAINT unique_package_forge UNIQUE USING INDEX unique_package_forge;
+
+CREATE UNIQUE INDEX CONCURRENTLY unique_package_version_generator ON package_versions USING btree (package_id, version, cg_generator);
+ALTER TABLE package_versions
+    ADD CONSTRAINT unique_package_version_generator UNIQUE USING INDEX unique_package_version_generator;
+
+CREATE UNIQUE INDEX CONCURRENTLY unique_version_dependency_range ON dependencies USING btree (package_version_id, dependency_id, version_range);
+ALTER TABLE dependencies
+    ADD CONSTRAINT unique_version_dependency_range UNIQUE USING INDEX unique_version_dependency_range;
+
+CREATE UNIQUE INDEX CONCURRENTLY unique_version_namespace ON modules USING btree (package_version_id, namespace);
+ALTER TABLE modules
+    ADD CONSTRAINT unique_version_namespace UNIQUE USING INDEX unique_version_namespace;
+
+CREATE UNIQUE INDEX CONCURRENTLY unique_module_file ON module_contents USING btree (module_id, file_id);
+ALTER TABLE module_contents
+    ADD CONSTRAINT unique_module_file UNIQUE USING INDEX unique_module_file;
+
+CREATE UNIQUE INDEX CONCURRENTLY unique_version_name ON binary_modules USING btree (package_version_id, name);
+ALTER TABLE binary_modules
+    ADD CONSTRAINT unique_version_name UNIQUE USING INDEX unique_version_name;
+
+CREATE UNIQUE INDEX CONCURRENTLY unique_binary_module_file ON binary_module_contents USING btree (binary_module_id, file_id);
+ALTER TABLE binary_module_contents
+    ADD CONSTRAINT unique_binary_module_file UNIQUE USING INDEX unique_binary_module_file;
+
+CREATE UNIQUE INDEX CONCURRENTLY unique_version_path ON files USING btree (package_version_id, path);
+ALTER TABLE files
+    ADD CONSTRAINT unique_version_path UNIQUE USING INDEX unique_version_path;
+
+CREATE UNIQUE INDEX CONCURRENTLY unique_uri_call ON callables USING btree (fasten_uri, is_internal_call);
+ALTER TABLE callables
+    ADD CONSTRAINT unique_uri_call UNIQUE USING INDEX unique_uri_call;
+
+CREATE UNIQUE INDEX CONCURRENTLY unique_source_target ON edges USING btree (source_id, target_id);
+ALTER TABLE edges
+    ADD CONSTRAINT unique_source_target UNIQUE USING INDEX unique_source_target;
 ```
