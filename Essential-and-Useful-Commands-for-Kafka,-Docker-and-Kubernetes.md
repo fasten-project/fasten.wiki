@@ -11,6 +11,8 @@ This page describes essential and useful commands for Kafka, Docker and Kubernet
   - [Checking the status of a consumer group](#checking-the-status-of-a-consumer-group)
   - [Resetting the offsets of a consumer group](#resetting-the-offsets-of-a-consumer-group)
   - [Viewing the records of a Kafka topic](#viewing-the-records-of-a-kafka-topic)
+  - [Getting the number of records in a Kafka topic](#getting-the-number-of-records-in-a-kafka-topic)
+  - [Getting the date of the last message in a Kafka topic](#getting-the-date-of-the-last-message-in-a-kafka-topic)
 - [Docker](#docker)
   - [Listing Docker images](#listing-docker-images)
   - [Listing Running Docker containers](#listing-running-docker-containers)
@@ -87,6 +89,18 @@ kafka-console-consumer --bootstrap-server localhost:30001 --from-beginning --top
 ```
 Replace the `topic-name` with the name of the topic that you want to view its records.
 
+## Getting the number of records in a Kafka topic
+```
+kafka-run-class kafka.tools.GetOffsetShell --broker-list localhost:30001 --topic topic-name --time -1 --offsets 1 | awk -F ':' '{sum += $3} END {print sum}'
+```
+Replace the `topic-name` with the name of the topic that you want to get the number of records in.
+
+## Getting the date of the last message in a Kafka topic
+```
+perl -le 'print scalar localtime $ARGV[0]' $(($(kafkacat -C -q -b localhost:30001 -t topic-name -p 0 -o -1 -e -f '%T') / 1000))
+```
+Replace the `topic-name` with the name of the topic that you want to get the info about. By default the following command gets a date of the last message in partition 0, you can change this behavior by changing `-p` flag. 
+_The command works in most of the cases, but can throw an error if the topic is empty and in a couple of other cases_
 
 # Docker
 ## Listing Docker images
