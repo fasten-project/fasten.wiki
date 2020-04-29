@@ -31,6 +31,8 @@ This page describes essential and useful commands for Kafka, Docker and Kubernet
   - [Viewing info of a node](#viewing-info-of-a-node)
   - [Creating a deployment](#creating-a-deployment)
   - [Deleting a deployment](#deleting-a-deployment)
+  - [Scaling a deployment](#scaling-a-deployment)
+  - [Deleting a pod](#deleting-a-pod)
   - [Viewing logs of a pod](#viewing-logs-of-a-pod)
   - [Viewing resource usage of nodes](#viewing-resource-usage-of-nodes)
 
@@ -198,6 +200,18 @@ Replace `deploy-file` with your deployment manifest file. See [here](https://git
 kubectl delete deployment deploy-name
 ```
 Replace the `deploy-name` with the name of your deployment.
+
+## Scaling a deployment
+```
+kubectl scale deploy-name --replicas=10
+```
+Replace the `deploy-name` with the name of your deployment. Note that you can change the value of `--replicas` to either increase or decrease the number of pods of your deployment.
+
+## Deleting a pod
+```
+kubectl delete pod pod-name
+```
+Replace the `pod-name` with the name of the pod that you want to delete.
 
 ## Viewing logs of a pod
 ```
