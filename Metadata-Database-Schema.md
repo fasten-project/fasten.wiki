@@ -176,3 +176,49 @@ INSERT INTO modules (id, package_version_id, namespace)
 VALUES (-1, -1, 'global_external_callables')
 ON CONFLICT DO NOTHING;
 ```
+
+The following need to be executed once on the master to initialise users and databases
+
+```
+-- Create default read/write user and databases
+
+create user fasten with encrypted password PASSWD; -- change me
+
+create database fasten_java ENCODING 'UTF8' LC_COLLATE = 'en_US.UTF-8' LC_CTYPE = 'en_US.UTF-8' TEMPLATE template0;
+create database fasten_rust ENCODING 'UTF8' LC_COLLATE = 'en_US.UTF-8' LC_CTYPE = 'en_US.UTF-8' TEMPLATE template0;
+create database fasten_c ENCODING 'UTF8' LC_COLLATE = 'en_US.UTF-8' LC_CTYPE = 'en_US.UTF-8' TEMPLATE template0;
+create database fasten_python ENCODING 'UTF8' LC_COLLATE = 'en_US.UTF-8' LC_CTYPE = 'en_US.UTF-8' TEMPLATE template0;
+
+grant all privileges on database fasten_java to fasten;
+grant all privileges on database fasten_rust to fasten;
+grant all privileges on database fasten_c to fasten;
+grant all privileges on database fasten_python to fasten;
+-- Create a readonly user for querying
+
+CREATE USER fastenro WITH ENCRYPTED PASSWORD 'fasten';
+
+GRANT CONNECT ON DATABASE fasten_java TO fastenro;
+GRANT CONNECT ON DATABASE fasten_rust TO fastenro;
+GRANT CONNECT ON DATABASE fasten_c TO fastenro;
+GRANT CONNECT ON DATABASE fasten_python TO fastenro;
+
+\c fasten_java
+GRANT USAGE ON SCHEMA public TO fastenro;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO fastenro;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO fastenro;
+
+\c fasten_rust
+GRANT USAGE ON SCHEMA public TO fastenro;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO fastenro;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO fastenro;
+
+\c fasten_c
+GRANT USAGE ON SCHEMA public TO fastenro;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO fastenro;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO fastenro;
+
+\c fasten_python
+GRANT USAGE ON SCHEMA public TO fastenro;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO fastenro;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO fastenro;
+```
