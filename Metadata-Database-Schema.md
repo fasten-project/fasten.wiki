@@ -177,9 +177,9 @@ VALUES (-1, -1, 'global_external_callables')
 ON CONFLICT DO NOTHING;
 ```
 
-The following need to be executed once on the master to initialise users and databases
+The following need to be executed once on the master using the Postgres superuser (usually, `postgres`) to initialise users and databases.
 
-```
+```sql
 -- Create default read/write user and databases
 
 create user fasten with encrypted password PASSWD; -- change me
