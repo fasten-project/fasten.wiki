@@ -12,7 +12,7 @@ Depicted below is the E/R diagram of the metadata database schema we have devise
 * Each package can have multiple versions, thus the table `package_versions` references `packages` and stores information like version of the package.
 * Each package version can have multiple dependencies to other packages. Therefore table `dependencies` references `package_versions.id` as source package and `packages.id` as dependent package and has a `version_range` which specifies acceptable versions of dependency.
 * Each `package_version` can have multiple modules in them. For some languages, these modules can be viewed as classes. Thus the table `modules` references `package_versions` and stores such attributes as the namespace of the module, SHA256 hash of the module, timestamp and metadata about the module in form of JSON. Currently, in a module's metadata, the following attributes are stored: `superClasses` and `superInterfaces`.
-* Each module can consist of multiple methods - callables. Therefore, table `callables` stores reference to `modules`, FASTEN URI of the method, boolean value if this callable is resolved/internal and timestamp with metadata. However, a reference to `modules` can be `NULL`, because, in the graph, there is no information about the module and package of the external call. Thus, when saving the graph, all external callables are inserted in the `callables` table without reference to `modules` and `is_resolved_call` set to _false_.
+* Each module can consist of multiple methods - callables. Therefore, table `callables` stores reference to `modules`, FASTEN URI of the method, boolean value if this callable is resolved/internal and timestamp with metadata. However, for external callables a reference to `modules` is -1 which is default module for all external calls. Thus, when saving the graph, all external callables are inserted in the `callables` table without reference to `modules` and `is_resolved_call` set to _false_.
 * The table `edges` stores the graph's edges. Each edge has a source and target which both reference `callables` table allowing to store both internal and external calls. Each edge also stores some metadata about the call (like if the call invokes a virtual method and etc).
 * Each module can also contain multiple `files` and one file can contain multiple modules. Therefore this many-to-many relationship is realized by means of `module_contents` table.
 * Each package version also has binary modules for some of the languages. `binary_modules` are very similar to `module`, but they are supposed to store data for binary modules and link to binary files.
@@ -91,7 +91,7 @@ CREATE TABLE binary_module_contents
 CREATE TABLE callables
 (
     id               BIGSERIAL PRIMARY KEY,
-    module_id        BIGINT REFERENCES modules (id),
+    module_id        BIGINT  NOT NULL REFERENCES modules (id),
     fasten_uri       TEXT    NOT NULL,
     is_internal_call BOOLEAN NOT NULL,
     created_at       TIMESTAMP,
@@ -161,7 +161,18 @@ CREATE UNIQUE INDEX CONCURRENTLY unique_source_target ON edges USING btree (sour
 ALTER TABLE edges
     ADD CONSTRAINT unique_source_target UNIQUE USING INDEX unique_source_target;
 
-ALTER TABLE callables
-    ADD CONSTRAINT check_module_id CHECK ((module_id IS NULL AND is_internal_call IS false) OR
+    ADD CONSTRAINT check_module_id CHECK ((module_id = -1 AND is_internal_call IS false) OR
                                           (module_id IS NOT NULL AND is_internal_call IS true));
+
+INSERT INTO packages (id, package_name, forge)
+VALUES (-1, 'external_callables_library', 'mvn')
+ON CONFLICT DO NOTHING;
+
+INSERT INTO package_versions (id, package_id, version, cg_generator)
+VALUES (-1, -1, '0.0.1', 'OPAL')
+ON CONFLICT DO NOTHING;
+
+INSERT INTO modules (id, package_version_id, namespace)
+VALUES (-1, -1, 'global_external_callables')
+ON CONFLICT DO NOTHING;
 ```
