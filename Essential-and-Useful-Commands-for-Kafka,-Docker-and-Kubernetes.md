@@ -34,6 +34,7 @@ This page describes essential and useful commands for Kafka, Docker and Kubernet
   - [Scaling a deployment](#scaling-a-deployment)
   - [Deleting a pod](#deleting-a-pod)
   - [Viewing logs of a pod](#viewing-logs-of-a-pod)
+  - [Viewing detailed description of the resources of a pod](#viewing-detailed-description-of-the-resources-of-a-pod)
   - [Viewing resource usage of nodes](#viewing-resource-usage-of-nodes)
 
 # Kafka
@@ -219,9 +220,19 @@ kubectl logs pod-name
 ```
 Replace the `pod-name` with the name of your pod. Also, add `-f` to the command to see the logs of a pod in real-time.
 
+## Viewing detailed description of the resources of a pod
+```
+kubectl describe pod pod-name
+```
+
+Replace the `pod-name` with the name of your pod.
+
 ## Viewing resource usage of nodes
 ```
 kubectl top nodes
 ```
+
+
+
 
 
