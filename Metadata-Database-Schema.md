@@ -177,6 +177,8 @@ VALUES (-1, -1, 'global_external_callables')
 ON CONFLICT DO NOTHING;
 ```
 
+# SQL to initialise users and permissions
+
 The following need to be executed once on the master using the Postgres superuser (usually, `postgres`) to initialise users and databases.
 
 ```sql
