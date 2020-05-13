@@ -24,12 +24,6 @@ Note that the name of all the Docker images of the FASTEN project starts the pre
 docker rmi -f $IMAGE_NAME
 ```
 Replace the `$IMAGE_NAME` with the name of the Docker image of your interest. Note that if you are building a particular plug-in again, you need to remove the plug-in's previous Docker image or give its Docker image a new name in the next step.
-* To build a Dockerized version the FASTEN server with a particular plug-in, run the following commands:
-```
-cd docker
-rm plugins/$PLUGIN_NAMES
-```
-Replace `$PLUGIN_NAMES` with the names of all the plug-ins except the plug-in that you want to run so that there is only one plug-in inside the folder `docker/plugins`.
 
 Execute the following command inside the `docker` folder to build a Docker image:
 ```
@@ -39,9 +33,9 @@ Replace the `$NAME` with the name of your plug-in. A short and descriptive name 
 
 * To run the Dockerized version of the FASTEN server with the plug-in of your interest, run the following command:
 ```
-docker run --user $(id -u):$(id -g) --network="host" -d fasten.server.$NAME -k localhost:30001
+docker run --user $(id -u):$(id -g) --network="host" -d fasten.server.$NAME -pl $PLUGIN
 ```
-Replace `fasten.server.$NAME` with the name you specified in the previous step.
+Replace `fasten.server.$NAME` with the name you specified in the previous step, and $PLUGIN with the name of the plugin you want to run (you can specify multiple plugins by separating them with "," or using `-pl` flag multiple times.
 Also, note that if you would like to change the default Kafka topic of the plug-in or pass DB credentials, check out the guide [here](https://github.com/fasten-project/fasten/wiki/Creating-a-Debugging-Environment-for-Development#development).
 
 * To check the status of the Docker container that you have launched, execute the following command:
@@ -63,8 +57,7 @@ git clone https://github.com/fasten-project/fasten
 cd fasten && mvn clean install
 docker rmi -f fasten.server.opal
 cd docker
-rm plugins/metadata-plugin-0.0.1-SNAPSHOT-with-dependencies.jar plugins/dummy-analyzer-0.0.1-SNAPSHOT-with-dependencies.jar plugins/javacg-wala-0.0.1-SNAPSHOT-with-dependencies.jar
 docker build -t fasten.server.opal -f server/Dockerfile .
-docker run --user $(id -u):$(id -g) --network="host" -d fasten.server.opal -k localhost:30001 -t '{"OPAL":  {"consumer":  "fasten.mvn.pkg", "producer": "fasten.opal.cg.1"}}'
+docker run --user $(id -u):$(id -g) --network="host" -d fasten.server.opal -pl OPAL -kt OPAL=fasten.maven.pkg
 docker ps -a | grep "fasten.server.opal"
 ```
