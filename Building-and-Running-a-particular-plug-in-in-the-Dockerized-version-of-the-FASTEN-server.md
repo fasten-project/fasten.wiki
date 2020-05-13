@@ -58,6 +58,6 @@ cd fasten && mvn clean install
 docker rmi -f fasten.server.opal
 cd docker
 docker build -t fasten.server.opal -f server/Dockerfile .
-docker run --user $(id -u):$(id -g) --network="host" -d fasten.server.opal -pl OPAL -kt OPAL=fasten.maven.pkg
+docker run --user $(id -u):$(id -g) --network="host" -d fasten.server.opal -pl OPAL
 docker ps -a | grep "fasten.server.opal"
 ```
