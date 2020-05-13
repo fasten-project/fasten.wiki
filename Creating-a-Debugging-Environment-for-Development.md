@@ -79,7 +79,7 @@ Check out this [page](https://github.com/fasten-project/fasten/tree/master/docke
 
 You may want to run the following command to see the generated call graphs:
 ```
-kafkacat -b localhost:9092 -t opal_callgraphs
+kafkacat -b localhost:9092 -t fasten.opal.cg
 ```
 
 # Development
@@ -95,32 +95,20 @@ java -jar server-0.0.1-SNAPSHOT-with-dependencies.jar -p ../plugins/
 ```
 
 ## Overriding the default topics of the plug-ins
-A FASTEN plug-in may have a default Kafka topic to consume from. However, it is possible to override the default Kafka topic of a plug-in. To do so, you need to pass a JSON file (say `topics.json`) to the FASTEN server as follows:
+A FASTEN plug-in may have a default Kafka topic to consume from. However, it is possible to override the default Kafka topic of a plug-in. To do so, you need to pass a key-value pairs of plugin name and topic to the FASTEN server as follows:
 
 ```
-java -jar server-0.0.1-SNAPSHOT-with-dependencies.jar -p ../plugins/ -t topics.json
+java -jar server-0.0.1-SNAPSHOT-with-dependencies.jar -p ../plugins/ -kt OPAL=fasten.opal.cg
 ```
-
-An example of a valid JSON file is shown below:
-
-```
-{
-    "OPAL": {"consumer": "fasten.mvn.pkg", "producer": "fasten.opal.cg.3"},
-    "MetadataDBExtension": {"consumer": "fasten.opal.cg.2"}
-}
-```
-
-- The keys of the JSON file are the names of the plug-ins, which are pre-defined. However, you can change the values which are the names of Kafka topics.
-- Depending on whether a plug-in is a Kafka producer and/or a Kafka consumer, you need to specify a topic for both  `consumer` and `producer` fields or either of them.
-- The `-t` argument also accepts a one-line JSON string. An example: `-t '{"OPAL": {"consumer": "fasten.mvn.pkg", "producer": "fasten.opal.cg.3"}}'`
 
 ## Plug-ins with DB connection
 The FASTEN server can load plug-ins with a DB connection like metadata DB. However, you need to pass the DB credentials to the CLI of the FASTEN server as shown below:
 
 ```
-java -jar server-0.0.1-SNAPSHOT-with-dependencies.jar -p ../plugins/ -d jdbc:postgresql:$DB_NAME -u $DB_USER -pw $PASSWORD 
+java -jar server-0.0.1-SNAPSHOT-with-dependencies.jar -p ../plugins/ -d jdbc:postgresql:$DB_NAME -du $DB_USER 
 ```
 
 - $DB_NAME: The name of a PostgreSQL database
 - $DB_USER: A username
-- $PASSWORD: The password for the given username
+
+Database password must be provided through the environmental variable `$FASTEN_DBPASS`
