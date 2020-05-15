@@ -105,8 +105,6 @@ CREATE TABLE edges
     metadata  JSONB  NOT NULL
 );
 
--- Indexes for foreign keys commented out to increase write speed on master.
--- Uncomment them when creating tables on slave to increase read speed with joins.
 -- CREATE INDEX CONCURRENTLY package_versions_package_id ON package_versions USING btree (package_id);
 -- CREATE INDEX CONCURRENTLY dependencies_package_version_id ON dependencies USING btree (package_version_id);
 -- CREATE INDEX CONCURRENTLY dependencies_dependency_id ON dependencies USING btree (dependency_id);
@@ -161,6 +159,7 @@ CREATE UNIQUE INDEX CONCURRENTLY unique_source_target ON edges USING btree (sour
 ALTER TABLE edges
     ADD CONSTRAINT unique_source_target UNIQUE USING INDEX unique_source_target;
 
+ALTER TABLE callables
     ADD CONSTRAINT check_module_id CHECK ((module_id = -1 AND is_internal_call IS false) OR
                                           (module_id IS NOT NULL AND is_internal_call IS true));
 
