@@ -173,6 +173,8 @@ Note that the dependency that has a list of alternatives is the highest priority
 
 ## Java
 
+### Version `1`
+
 ```json
 {
   "product": "foo",
@@ -207,8 +209,7 @@ Note that the dependency that has a list of alternatives is the highest priority
   "timestamp": 123
 }
 ```
-Code Fragment 2: A simple example of JSON storage for a JAVA revisions.
-
+Code Fragment 2: A simple example of version `1` JSON storage for a JAVA revision.
 
 ### Detailed description
 **product** The name of the product associated with this revision.
@@ -231,6 +232,97 @@ Code Fragment 2: A simple example of JSON storage for a JAVA revisions.
 **graph** An object, containing a list of **internal** and **external** calls. Each internal call is a list of integers that represents a call using the IDs of source and target method, both of which belong to the application scope. The first element of the list is the ID of the source method, and the second one is the target's ID. IDs are available in the **cha**. Each external call is a map containing a pair of elements, representing a call, as a key, and key-value metadata about the call as a value. The tuple keeps the ID of the source method in the left element and the FASTEN URI of the target method in the right element. The metadata per call is stored as a map that keys and values are Strings.
 
 **timestamp** A timestamp associated with this revision, in UNIX time (seconds from the Unix epoch).
+
+### Version `2`
+
+```json
+{
+    "product": "SingleSourceToTarget",
+    "forge": "",
+    "generator": "",
+    "depset": [],
+    "version": "",
+    "cha": {
+        "externalTypes": {"/java.lang/Object": {
+            "methods": {"3": {
+                "metadata": {},
+                "uri": "/java.lang/Object.Object()VoidType"
+            }},
+            "superInterfaces": [],
+            "sourceFile": "",
+            "superClasses": []
+        }},
+        "internalTypes": {"/name.space/SingleSourceToTarget": {
+            "methods": {
+                "0": {
+                    "metadata": {
+                        "last": 3,
+                        "access: ": "public",
+                        "first": 3,
+                        "defined": true
+                    },
+                    "uri": "/name.space/SingleSourceToTarget.SingleSourceToTarget()%2Fjava.lang%2FVoidType"
+                },
+                "1": {
+                    "metadata": {
+                        "last": 7,
+                        "access: ": "public",
+                        "first": 6,
+                        "defined": true
+                    },
+                    "uri": "/name.space/SingleSourceToTarget.sourceMethod()%2Fjava.lang%2FVoidType"
+                },
+                "2": {
+                    "metadata": {
+                        "last": 10,
+                        "access: ": "public",
+                        "first": 10,
+                        "defined": true
+                    },
+                    "uri": "/name.space/SingleSourceToTarget.targetMethod()%2Fjava.lang%2FVoidType"
+                }
+            },
+            "superInterfaces": [],
+            "sourceFile": "SingleSourceToTarget.java",
+            "superClasses": ["/java.lang/Object"]
+        }}
+    },
+    "graph": {
+        "internalCalls": [[
+            "1",
+            "2",
+            {"0": "{line=6, type='invokestatic', receiver='/name.space/SingleSourceToTarget'}"}
+        ]],
+        "externalCalls": [[
+            "0",
+            "3",
+            {"1": "{line=3, type='invokespecial', receiver='/java.lang/Object'}"}
+        ]]
+    },
+    "timestamp": 0
+}
+```
+Code Fragment 2: A simple example of version `2` JSON storage for a JAVA revision.
+
+Here we describe the new features added to the RevisionCallGraph version `2`.
+
+**cha** These features are added to the cha of the version `2`:
+  * Types are divided into `internalTypes` and `externalTypes` indicating the classes that are declared in the current revision or libraries of the current revision;
+  * External nodes are indexed the same as internal nodes. This results in a uniform representation of all nodes as opposed to using `//` for external nodes (previous approach). This feature also helps us to capture callbacks from the library revisions;
+  * `metadata` per node is added:
+    - `first` is the first line number of the method;
+    - `last` is the last line number of the method;
+    - `access` indicates the access identifier of the method e.g. `public` or `private`;
+    - `defined` whether the method has a definition or not, i.e. if the method has a body this field is `true` if the method doesn't have a body (interface, abstract) this field is `false`.
+
+**graph** These features are added to the graph of the version `2`
+
+  * External calls use the keys defined in the `cha` instead of URIs, same as internal calls.
+  * Call-site sensitive metadata per edge is added to the graph:
+    - `pc` the PC in which the call-site exists. For each edge, we use the `pc` as a key to a value including `line`, `type`, and `receiver`;
+    - `line` the line number in which the call has happened. Line numbers can not be used as a key for call-site since a line might result in multiple bytecode instructions. However `pc` indicates a single bytecode instruction and can be used as a key;
+    - `type` type of JVM call used in the bytecode instruction e.g. `invokespecial`;
+    - `receiver` the receiver type of the call, i.e the type that is used to call a method.
 
 ## Python
 
