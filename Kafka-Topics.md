@@ -6,6 +6,48 @@ Each FASTEN plugin has 2 Kafka topics it produces - **stdout** and **stderr**. E
 - `fasten.<plugin-name>.out` 
 - `fasten.<plugin-name>.err`
 
+### Messages format
+```json
+{
+    "plugin_name": "MetadataDBExtension",
+    "plugin_version": "0.0.1",
+    "input": {
+        "groupId": "org.slf4j",
+        "artifactId": "slf4j-api",
+        "version": "1.7.29",
+        "date": "1127187840"
+    },
+    "created_at": 234,
+    "payload": {}
+}
+```
+Figure 1. STDOUT message
+
+```json
+{
+    "plugin_name": "OPAL",
+    "plugin_version": "0.0.1",
+    "input": {
+        "groupId": "org.slf4j",
+        "artifactId": "slf4j-api",
+        "version": "1.7.29",
+        "date": "1127187840"
+    },
+    "created_at": 123,
+    "err": {
+        "msg": "error message",
+        "stacktrace": [
+            "java.base/sun.net...",
+            "java.base/sun.net...",
+            "eu.fasten.analyzer..."
+        ],
+        "error": "FileNotFoundException"
+    }
+}
+
+```
+Figure 2. STDERR message.
+
 ## Maven coordinates topics
 FASTEN plugins consume Maven coordinates from Kafka topics with the following names:
 - `fasten.mvn.*`
