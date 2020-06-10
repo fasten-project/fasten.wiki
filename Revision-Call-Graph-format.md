@@ -98,7 +98,13 @@ _The following format describes C products from the Debian ecosystem._
           "id": 0,
           "files": [
             "txt2c.c"
-          ]
+          ],
+          "metadata": {
+            "access": "public",
+            "defined": true,
+            "first": "109",
+            "last": "116"
+          }
         },
       }
     },
@@ -107,7 +113,13 @@ _The following format describes C products from the Debian ecosystem._
         "id": 1,
         "files": [
           "addrbook.c"
-        ]
+        ],
+        "metadata": {
+          "access": "static",
+          "defined": true,
+          "first": "11",
+          "last": "17"
+        }
       }
     }
   }
@@ -154,7 +166,7 @@ IDs are available in the **cha**. Each external call is a list of strings.
 The first string represents the ID of the source method, whereas the second
 string is a Fasten URI of an external callable.
 
-**CHA:** an object with two keys. The first one, called `"binaries"`, contains the executables and the libraries of the revision as keys, and a map containing FASTEN URIs of current revision as keys and type objects as values. A type object is composed of a key **id** (an integer), and a key **files** that is associated with a list of filenames. The second one, called `"static_functions"`, contains a map with all the static functions of the revision in FASTEN URI format as keys and type objects as values.
+**CHA:** an object with three keys. The first one, called `"binaries"`, contains the executables and the libraries of the revision as keys, and a map containing FASTEN URIs of current revision as keys and type objects as values. A type object is composed of a key **id** (an integer), and a key **files** that is associated with a list of filenames. The second one, called `"static_functions"`, contains a map with all the static functions of the revision in FASTEN URI format as keys and type objects as values. The third one, called `"metadata"` and contains extra information about functions. Specifically, it has four keys; (1) access (i.e., public or static), (2) first (i.e., first line number of function), (3) last (i.e., last line number of function), (4) defined (i.e. whether the call graph generator has detect the definition of the function). 
 
 **Dependency objects:** Dependency objects are JSON objects that composed the depsets of a revision. This format is designed for Debian dependencies. Each object has:
 
