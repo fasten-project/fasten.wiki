@@ -47,9 +47,25 @@ kafka-topics --list --zookeeper localhost:30004
 
 ## Creating a Kafka topic
 ```
-kafka-topics --create --zookeeper localhost:30004 --replication-factor 2 --partitions 10 --topic fasten.test
+kafka-topics --create --zookeeper localhost:30004 --replication-factor 2 --partitions 9 --topic fasten.test
 ```
-This creates a Kafka topic the name of `fasten.test` and 10 partitions. Note that the name of a Kafka topic should start with the prefix `fasten.` if you're a FASTEN developer.
+This creates a Kafka topic the name of `fasten.test` and 9 partitions. Note that the name of a Kafka topic should start with the prefix `fasten.` if you're a FASTEN developer.
+
+#### Things to consider
+
+1. The number of partitions dictate how many parallel consumers can read from it.
+For topics that need high parallelism downstream (e.g., call graph generation),
+consider at least 30 partitions.
+
+2. As we run a 3 node cluster, consider making the number of partitions divisible by 3,
+to fully consume cluster resources.
+
+3. Too many partitions will mean that Kafka will spend too much time rebalancing
+consumer groups if a processing node fails. To avoid cascading failures 
+consider increasing the `max.poll.interval.ms` in your consumer group configurations.
+Also, choose the number of partitions wisely.
+
+4. Avoid replication for ephemeral topics, i.e., one-off topics, debug topics etc.
 
 ## Deleting a Kafka topic
 ```
