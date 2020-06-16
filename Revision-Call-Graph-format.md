@@ -338,8 +338,7 @@ Here we describe the new features added to the RevisionCallGraph version `2`.
 
 ## Python
 
-```
-{
+```{
     "product": "foo",
     "forge": "PyPI",
     "generator": "PyCG",
@@ -352,16 +351,46 @@ Here we describe the new features added to the RevisionCallGraph version `2`.
         "/module.name/": {
             "sourceFile": "module/name.py",
             "namespaces": {
-                "0": "/module.name/",
-                "1": "/module.name/Cls",
-                "2": "/module.name/Cls.func()"
+                "0": {
+					"namespace": "/module.name/",
+					"metadata": {
+						"first": 1,
+						"last": 15
+					}
+				},
+                "1": {
+					"namespace": "/module.name/Cls",
+					"metadata": {
+						"first": 4,
+						"last": 8
+					}
+				},
+                "2": {
+					"namespace": "/module.name/Cls.func()",
+					"metadata": {
+						"first": 9,
+						"last": 13
+					}
+				}
             }
         },
         "/other.module/": {
             "sourceFile": "other/module.py",
             "namespaces": {
-                "3": "/other.module/",
-                "4": "/other.module/Parent"
+                "3": {
+					"namespace": "/other.module/",
+					"metadata": {
+						"first": 1,
+						"last": 10
+					}
+				},
+                "4": {
+					"namespace": "/other.module/Parent",
+					"metadata": {
+						"first": 3,
+						"last": 10
+					}
+				}
             }
         }
     },
@@ -406,8 +435,10 @@ with the following items:
 - *sourceFile*: The source file location of the
 module relative to the package root.
 - *namespaces*: An object with keys being
-unique identifiers and values being namespaces
-defined inside the module. The module's namespace
+unique identifiers and values being objects
+describing a namespace and its metadata,
+namely the first and last line of the namespace.
+The module's namespace
 is added to this list and assigned a unique identifier,
 along with the classes and functions defined inside it.
 Note that function URIs are suffixed by *"()"*.
