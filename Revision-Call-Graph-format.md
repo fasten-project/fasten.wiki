@@ -338,7 +338,8 @@ Here we describe the new features added to the RevisionCallGraph version `2`.
 
 ## Python
 
-```{
+```
+
     "product": "foo",
     "forge": "PyPI",
     "generator": "PyCG",
@@ -352,45 +353,45 @@ Here we describe the new features added to the RevisionCallGraph version `2`.
             "sourceFile": "module/name.py",
             "namespaces": {
                 "0": {
-					"namespace": "/module.name/",
-					"metadata": {
-						"first": 1,
-						"last": 15
-					}
-				},
+                    "namespace": "/module.name/",
+                    "metadata": {
+                        "first": 1,
+                        "last": 15
+                    }
+                },
                 "1": {
-					"namespace": "/module.name/Cls",
-					"metadata": {
-						"first": 4,
-						"last": 8
-					}
-				},
+                    "namespace": "/module.name/Cls",
+                    "metadata": {
+                        "first": 4,
+                        "last": 8
+                    }
+                },
                 "2": {
-					"namespace": "/module.name/Cls.func()",
-					"metadata": {
-						"first": 9,
-						"last": 13
-					}
-				}
+                    "namespace": "/module.name/Cls.func()",
+                    "metadata": {
+                        "first": 9,
+                        "last": 13
+                    }
+                }
             }
         },
         "/other.module/": {
             "sourceFile": "other/module.py",
             "namespaces": {
                 "3": {
-					"namespace": "/other.module/",
-					"metadata": {
-						"first": 1,
-						"last": 10
-					}
-				},
+                    "namespace": "/other.module/",
+                    "metadata": {
+                        "first": 1,
+                        "last": 10
+                    }
+                },
                 "4": {
-					"namespace": "/other.module/Parent",
-					"metadata": {
-						"first": 3,
-						"last": 10
-					}
-				}
+                    "namespace": "/other.module/Parent",
+                    "metadata": {
+                        "first": 3,
+                        "last": 10
+                    }
+                }
             }
         }
     },
