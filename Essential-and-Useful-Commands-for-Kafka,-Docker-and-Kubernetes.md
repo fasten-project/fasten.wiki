@@ -221,7 +221,7 @@ Replace the `deploy-name` with the name of your deployment.
 
 ## Scaling a deployment
 ```
-kubectl scale deploy-name --replicas=10
+kubectl scale deployment deploy-name --replicas=10
 ```
 Replace the `deploy-name` with the name of your deployment. Note that you can change the value of `--replicas` to either increase or decrease the number of pods of your deployment.
 
