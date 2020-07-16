@@ -29,6 +29,7 @@ This page describes essential and useful commands for Kafka, Docker and Kubernet
   - [Listing namespaces](#listing-namespaces)
   - [Listing deployments](#listing-deployments)
   - [Viewing info of a node](#viewing-info-of-a-node)
+  - [Making a node unschedulable](#making-a-node-unschedulable)
   - [Creating a deployment](#creating-a-deployment)
   - [Deleting a deployment](#deleting-a-deployment)
   - [Scaling a deployment](#scaling-a-deployment)
@@ -204,6 +205,12 @@ This shows all the deployments within the namespace of `fasten.`
 ## Viewing info of a node
 ```
 kubectl describe node node-name
+```
+Replace the `node-name` with the name of your desired node.
+
+## Making a node unschedulable
+```
+kubectl cordon node-name
 ```
 Replace the `node-name` with the name of your desired node.
 
