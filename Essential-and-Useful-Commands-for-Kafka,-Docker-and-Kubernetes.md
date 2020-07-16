@@ -34,6 +34,7 @@ This page describes essential and useful commands for Kafka, Docker and Kubernet
   - [Deleting a deployment](#deleting-a-deployment)
   - [Scaling a deployment](#scaling-a-deployment)
   - [Deleting a pod](#deleting-a-pod)
+  - [Deleting pods from a specified node](#deleting-pods-from-a-specified-node)
   - [Cleaning evicted pods](#cleaning-evicted-pods)
   - [Viewing logs of a pod](#viewing-logs-of-a-pod)
   - [Viewing detailed description of the resources of a pod](#viewing-detailed-description-of-the-resources-of-a-pod)
@@ -237,6 +238,12 @@ Replace the `deploy-name` with the name of your deployment. Note that you can ch
 kubectl delete pod pod-name
 ```
 Replace the `pod-name` with the name of the pod that you want to delete.
+
+## Deleting pods from a specified node
+```
+kubectl drain node-name
+```
+Replace the `node-name` with the name of your desired node. This kills all the user pods on the specified node.
 
 ## Cleaning evicted pods
 ```
