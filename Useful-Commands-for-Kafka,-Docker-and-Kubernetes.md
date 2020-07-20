@@ -41,16 +41,21 @@ This page describes essential and useful commands for Kafka, Docker and Kubernet
   - [Viewing resource usage of nodes](#viewing-resource-usage-of-nodes)
 
 # Kafka
-Before running the below Kafka commands, make sure that you are using the right port for Kafka bootstrap servers or Zookeeper. Here, it is assumed that you are running the commands on the clusters of the FASTEN project.
+
+## Setting up
+
+The Confluent Kafka distribution v5.4 is setup at `/opt/kafka/bin`. The following commands assume that you have added this path to your `$PATH`. To do that: `export PATH=$PATH:/opt/kafka/bin`
+
+In the default FASTEN installation, Kafka is being served by a dedicated cluster, running both Kafka (port 9092) and Zookeeper (port 2181). The names of the servers are: `delft`, `samos` and `goteborg`. You can point the following commands to any of those servers.
 
 ## Listing all the Kafka topics
 ```
-kafka-topics --list --zookeeper localhost:30004
+kafka-topics --list --zookeeper delft:2181
 ```
 
 ## Creating a Kafka topic
 ```
-kafka-topics --create --zookeeper localhost:30004 --replication-factor 2 --partitions 9 --topic fasten.test
+kafka-topics --create --zookeeper delft:2181 --replication-factor 2 --partitions 9 --topic fasten.test
 ```
 This creates a Kafka topic the name of `fasten.test` and 9 partitions. Note that the name of a Kafka topic should start with the prefix `fasten.` if you're a FASTEN developer.
 
@@ -72,30 +77,30 @@ Also, choose the number of partitions wisely.
 
 ## Deleting a Kafka topic
 ```
-kafka-topics --zookeeper localhost:30004 --delete --topic topic-name
+kafka-topics --zookeeper delft:2181 --delete --topic topic-name
 ```
 Replace `topic-name` with the name of the Kafka topic you want to delete.
 
 ## Info of a Kafka topic
 ```
-kafka-topics --describe --zookeeper localhost:30004 --topic topic-name
+kafka-topics --describe --zookeeper delft:2181 --topic topic-name
 ```
 Replace `topic-name` with the name of the Kafka topic you want to know about its number of partitions, leaders and etc.
 
 ## Altering the number of partitions of a Kafka topic
 ```
-kafka-topics --alter --zookeeper localhost:30004 --topic fasten.test --partitions 20
+kafka-topics --alter --zookeeper delft:2181 --topic fasten.test --partitions 20
 ```
 This increases the number of partitions of the topic `fasten.test` to 20. Change the example topic to your desired Kafka topic as well as the number of partitions.
 
 ## Listing Kafka consumer groups
 ```
-kafka-consumer-groups  --list --bootstrap-server localhost:30001
+kafka-consumer-groups --list --bootstrap-server delft:2181
 ```
 
 ## Checking the status of a consumer group
 ```
-kafka-consumer-groups --bootstrap-server localhost:30001 --group my-consumer-group --describe
+kafka-consumer-groups --bootstrap-server delft:2181 --describe --group my-consumer-group 
 ```
 Replace the `my-consumer-group` with the name of your consumer group.
 
