@@ -252,7 +252,6 @@ Code Fragment 2: A simple example of version `1` JSON storage for a JAVA revisio
     "product": "SingleSourceToTarget",
     "forge": "",
     "generator": "",
-    "depset": [],
     "version": "",
     "cha": {
         "externalTypes": {"/java.lang/Object": {
@@ -297,7 +296,8 @@ Code Fragment 2: A simple example of version `1` JSON storage for a JAVA revisio
             "superInterfaces": [],
             "sourceFile": "SingleSourceToTarget.java",
             "superClasses": ["/java.lang/Object"]
-        }}
+        }},
+        "resolvedTypes": {}
     },
     "graph": {
         "internalCalls": [[
@@ -309,7 +309,8 @@ Code Fragment 2: A simple example of version `1` JSON storage for a JAVA revisio
             "0",
             "3",
             {"1": "{line=3, type='invokespecial', receiver='/java.lang/Object'}"}
-        ]]
+        ]],
+        "resolvedCalls": []
     },
     "timestamp": 0
 }
@@ -319,7 +320,7 @@ Code Fragment 2: A simple example of version `2` JSON storage for a JAVA revisio
 Here we describe the new features added to the RevisionCallGraph version `2`.
 
 **cha** These features are added to the cha of the version `2`:
-  * Types are divided into `internalTypes` and `externalTypes` indicating the classes that are declared in the current revision or libraries of the current revision;
+  * Types are divided into `internalTypes`, `externalTypes` and `resolvedTypes`. Internals and externals indicate the classes that are declared in the current revision or libraries of the current revision, but resolvedTypes are the types that are the result of the stitching algorithm. In the other world, resolvedTypes are the externalTypes that are resolved after the stitching is done;
   * External nodes are indexed the same as internal nodes. This results in a uniform representation of all nodes as opposed to using `//` for external nodes (previous approach). This feature also helps us to capture callbacks from the library revisions;
   * `metadata` per node is added:
     - `first` is the first line number of the method;
