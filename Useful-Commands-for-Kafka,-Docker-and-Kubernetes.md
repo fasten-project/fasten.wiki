@@ -124,10 +124,30 @@ Replace the `topic-name` with the name of the topic that you want to get the num
 
 ## Getting the date of the last message in a Kafka topic
 ```
-perl -le 'print scalar localtime $ARGV[0]' $(($(kafkacat -C -q -b delft:9092 -t topic-name -p 0 -o -1 -e -f '%T') / 1000))
+date +'%Y-%m-%d %H:%M:%S' -d "@$(expr $(kafkacat -C -q -b delft:9092 -t $topic -p 0 -o -1 -e -f '%T') / 1000)"
 ```
 Replace the `topic-name` with the name of the topic that you want to get the info about. By default the following command gets a date of the last message in partition 0, you can change this behavior by changing `-p` flag. 
 _The command works in most of the cases, but can throw an error if the topic is empty and in a couple of other cases_
+
+## Overview of FASTEN-related Kafka topics
+
+You can obtain a high-level overview of FASTEN-related Kafka topics by running the following script. 
+
+```bash
+#!/usr/bin/env bash
+
+echo topic,partitions,records,latest
+for topic in $(kafka-topics --list --zookeeper delft:2181|grep fasten); do
+
+  partitions=$(kafka-topics --describe --zookeeper delft:2181 --topic $topic| grep Replicas|wc -l)
+
+  records=$(kafka-run-class kafka.tools.GetOffsetShell --broker-list delft:9092 --time -1 --offsets 1 --topic $topic  | awk -F ':' '{sum += $3} END {print sum}')
+  
+  latest=$(date +'%Y-%m-%d %H:%M:%S' -d "@$(expr $(kafkacat -C -q -b delft:9092 -t $topic -p 0 -o -1 -e -f '%T') / 1000)")
+
+  echo $topic,$partitions,$records,$latest
+done 2>/dev/null
+```
 
 # Docker
 ## Listing Docker images
