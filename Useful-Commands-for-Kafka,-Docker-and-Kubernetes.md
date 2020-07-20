@@ -95,36 +95,36 @@ This increases the number of partitions of the topic `fasten.test` to 20. Change
 
 ## Listing Kafka consumer groups
 ```
-kafka-consumer-groups --list --bootstrap-server delft:2181
+kafka-consumer-groups --list --bootstrap-server delft:9092
 ```
 
 ## Checking the status of a consumer group
 ```
-kafka-consumer-groups --bootstrap-server delft:2181 --describe --group my-consumer-group 
+kafka-consumer-groups --bootstrap-server delft:9092 --describe --group my-consumer-group 
 ```
 Replace the `my-consumer-group` with the name of your consumer group.
 
 ## Resetting the offsets of a consumer group
 ```
-kafka-consumer-groups --bootstrap-server delft:2181  --reset-offsets --to-earliest --group my-consumer-group --topic my-topic --execute
+kafka-consumer-groups --bootstrap-server delft:9092  --reset-offsets --to-earliest --group my-consumer-group --topic my-topic --execute
 ```
 Replace the `my-consumer-group` and `my-topic` with the name of your consumer group and your topic, respectively.
 
 ## Viewing the records of a Kafka topic
 ```
-kafka-console-consumer --bootstrap-server delft:2181 --from-beginning --topic topic-name
+kafka-console-consumer --bootstrap-server delft:9092 --from-beginning --topic topic-name
 ```
 Replace the `topic-name` with the name of the topic that you want to view its records.
 
 ## Getting the number of records in a Kafka topic
 ```
-kafka-run-class kafka.tools.GetOffsetShell --broker-list delft:2181 --time -1 --offsets 1 --topic topic-name  | awk -F ':' '{sum += $3} END {print sum}'
+kafka-run-class kafka.tools.GetOffsetShell --broker-list delft:9092 --time -1 --offsets 1 --topic topic-name  | awk -F ':' '{sum += $3} END {print sum}'
 ```
 Replace the `topic-name` with the name of the topic that you want to get the number of records in.
 
 ## Getting the date of the last message in a Kafka topic
 ```
-perl -le 'print scalar localtime $ARGV[0]' $(($(kafkacat -C -q -b delft:2181 -t topic-name -p 0 -o -1 -e -f '%T') / 1000))
+perl -le 'print scalar localtime $ARGV[0]' $(($(kafkacat -C -q -b delft:9092 -t topic-name -p 0 -o -1 -e -f '%T') / 1000))
 ```
 Replace the `topic-name` with the name of the topic that you want to get the info about. By default the following command gets a date of the last message in partition 0, you can change this behavior by changing `-p` flag. 
 _The command works in most of the cases, but can throw an error if the topic is empty and in a couple of other cases_
