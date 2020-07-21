@@ -1,4 +1,10 @@
-This page contains information about the organisation of the FASTEN Kafka cluster.
+- [General information](#general-information)
+- [Topics](#input-topics)
+    - [`fasten.mvn.full.rnd`](#fastenmvnfullrnd)
+    - [`fasten.mvn.pkg`](#fastenmvnpkg)
+    - [`fasten.OPALV3.*`](#fastenopalv3)
+
+This page contains information about the organisation of the FASTEN Kafka cluster and the formats of the messages that we write to it.
 
 ## General information
 
@@ -14,6 +20,7 @@ This page contains information about the organisation of the FASTEN Kafka cluste
 * Too many partitions will mean that Kafka will spend too much time rebalancing consumer groups if a processing node fails. To avoid cascading failures consider increasing the `max.poll.interval.ms` in your consumer group configurations. Also, choose the number of partitions wisely.
 
 * Avoid replication for ephemeral topics, i.e., one-off topics, debug topics etc.
+***
 
 ## Input topics
 
@@ -44,7 +51,7 @@ Contains information about Maven artefact co-ordinates, collected by the [FASTEN
   "url": "https://repo1.maven.org/[...]/worldpay-client-common-0.0.15.pom" // URL of the POM file
 }
 ```
-
+***
 
 ## Plugin topics
 
