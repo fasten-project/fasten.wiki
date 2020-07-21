@@ -1,8 +1,17 @@
-This page gives the name of Kafka topics and their content description.
-Please note that the name of a Kafka topic for the FASTEN project should start with the prefix `fasten.`.
+This page contains information about the organisation of the FASTEN Kafka cluster.
+
+## General information
+
+* Kafka runs on a 3 node cluster, consisting of machines `delft`, `samos` and `goteborg`, on port `9092`. Any client can connect on any of the machines. Zookeeper (a requirement for Kafka) runs on the same machines on port `2181`.
+* Kafka is configured with 2-way replication: each topic partition is replicated on 2 random machines.
+* All FASTEN topics are prefixed with `fasten.*`. Do not touch other topics on the same cluster.
+
+## Input topics
+
+
 
 ## Plugin topics
-Each FASTEN plugin has 2 Kafka topics it produces - **stdout** and **stderr**. Every records that is processed successfully is added to the payload of the message and is written to **stdout** Kafka topic. If a plugin encounters an error from which it can not recover, all the information about the error is written to **stderr** topic. Following are the names of **stdout** and **stderr** topics:
+Each FASTEN plugin produces 2 Kafka topics - **stdout** and **stderr**. Every record that is processed successfully is added to the payload of the message and is written to **stdout** Kafka topic. If a plugin encounters an error from which it can not recover, all the information about the error is written to **stderr** topic. Following are the names of **stdout** and **stderr** topics:
 - `fasten.<plugin-name>.out` 
 - `fasten.<plugin-name>.err`
 
