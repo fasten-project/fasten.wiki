@@ -22,6 +22,7 @@ Processing in FASTEN is triggered by new data arriving on a Kafka topic. The inp
 #### `fasten.mvn.full.rnd`
 
 Contains information about Maven artefact co-ordinates, collected by the [libraries.io](https://libraries.io) project, version [1.6.0](https://zenodo.org/record/3626071).
+
 ```javascript
 {
   "groupId": "org.glassfish.jersey.ext.rx",   // Maven group id
@@ -78,4 +79,81 @@ The `input` field contains a copy of the input message that lead to the particul
     "err": {...}
 }
 
+```
+
+#### `fasten.OPALV3.*`
+
+**Input:** `fasten.mvn.full.rnd` or `fasten.mvn.pkg`
+
+**Description:** The OPAL v3 plug-in consumes Maven co-ordinates and produces call graphs using the [OPAL](https://www.opal-project.de) call graph generator.
+
+Example output message (`payload` truncated. Full format description is available [here](https://github.com/fasten-project/fasten/wiki/Revision-Call-Graph-format))
+
+```json
+{
+  "input":{
+    "date":1476224484,
+    "groupId":"com.twitter",
+    "artifactId":"inject-core_2.11",
+    "version":"2.5.0"
+  },
+  "plugin_version":"0.0.1",
+  "payload":{
+    "product":"com.twitter:inject-core_2.11",
+    "nodes":478,
+    "forge":"mvn",
+    "generator":"OPAL",
+    "version":"2.5.0",
+    "cha":{
+      "externalTypes":{
+        "/com.google.inject/AbstractModule":{
+          "methods":{
+            "444":{
+              "metadata":{},
+              "uri":"/com.google.inject/AbstractModule.install(Module)%2Fjava.lang%2FVoidType"
+            }
+          },
+          "superInterfaces":[],
+          "sourceFile":"",
+          "superClasses":[]
+        }
+      }
+    }
+  },
+  "created_at": 1594820036478,
+  "plugin_name": "OPALV3"
+}
+```
+
+Example error message
+```json
+{
+  "input":{
+    "date":1411660344,
+    "groupId":"org.commonjava.aprox",
+    "artifactId":"aprox-db",
+    "version":"0.16.0"
+  },
+  "plugin_version":"0.0.1",
+  "err":{
+    "msg":"https://repo.maven.apache.org/maven2/org/commonjava/aprox/aprox-db/0.16.0/aprox-db-0.16.0.jar",
+    "stacktrace":[
+      "java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1915)",
+      "java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1515)",
+      "java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:250)",
+      "java.base/java.net.URL.openStream(URL.java:1140)",
+      "eu.fasten.analyzer.javacgopalv3.data.MavenCoordinate$MavenResolver.httpGetToFile(MavenCoordinate.java:192)",
+      "eu.fasten.analyzer.javacgopalv3.data.MavenCoordinate$MavenResolver.downloadJar(MavenCoordinate.java:172)",
+      "eu.fasten.analyzer.javacgopalv3.data.PartialCallGraph.createExtendedRevisionCallGraph(PartialCallGraph.java:98)",
+      "eu.fasten.analyzer.javacgopalv3.OPALV3Plugin$OPALV3.generateCallGraph(OPALV3Plugin.java:105)",
+      "eu.fasten.analyzer.javacgopalv3.OPALV3Plugin$OPALV3.consume(OPALV3Plugin.java:67)",
+      "eu.fasten.server.plugins.kafka.FastenKafkaPlugin.handleConsuming(FastenKafkaPlugin.java:153)",
+      "eu.fasten.server.plugins.kafka.FastenKafkaPlugin.run(FastenKafkaPlugin.java:105)",
+      "java.base/java.lang.Thread.run(Thread.java:834)"
+    ],
+    "error":"FileNotFoundException"
+  },
+  "created_at":1594818677,
+  "plugin_name":"OPALV3"
+}
 ```
