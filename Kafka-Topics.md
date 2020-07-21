@@ -4,6 +4,7 @@ This page contains information about the organisation of the FASTEN Kafka cluste
 
 * Kafka runs on a 3 node cluster, consisting of machines `delft`, `samos` and `goteborg`, on port `9092`. Any client can connect on any of the machines. Zookeeper (a requirement for Kafka) runs on the same machines on port `2181`.
 * Kafka is configured with 2-way replication: each topic partition is replicated on 2 random machines.
+* All contents in the FASTEN Kafka Topics is formatted in JSON.
 * All FASTEN topics are prefixed with `fasten.*`. Do not touch other topics on the same cluster.
 
 #### Things to consider when creating topics
@@ -45,52 +46,36 @@ Contains information about Maven artefact co-ordinates, collected by the [FASTEN
 
 
 ## Plugin topics
-Each FASTEN plugin produces 2 Kafka topics - **stdout** and **stderr**. Every record that is processed successfully is added to the payload of the message and is written to **stdout** Kafka topic. If a plugin encounters an error from which it can not recover, all the information about the error is written to **stderr** topic. Following are the names of **stdout** and **stderr** topics:
-- `fasten.<plugin-name>.out` 
-- `fasten.<plugin-name>.err`
 
-### Messages format
+FASTEN plug-ins process data from input topics (👆) or other plug-ins and produce 2 outputs:
+
+- `fasten.<plugin-name>.out`: Normal output
+- `fasten.<plugin-name>.err`: Output in case an error occurred
+
+To enable plug-ins to efficiently exchange information, all plug-ins use specific message formats (👇) for their `.out` and `.err` topics, respectively. The actual plug-in output or error message must be contained in the `payload` field. 
+
+The `input` field contains a copy of the input message that lead to the particular output. This is to help debugging and enable traceability across the production chain. As input messages can be very big (e.g., callgraphs), the processing plug-in must judiciously shave the contents of the `input` field with the goal of minimising the size of the total message, while not loosing any traceability information.
+
+#### Generic output message format
 ```json
 {
-    "plugin_name": "MetadataDBExtension",
+    "plugin_name": "PluginName", 
     "plugin_version": "0.0.1",
-    "input": {
-        "groupId": "org.slf4j",
-        "artifactId": "slf4j-api",
-        "version": "1.7.29",
-        "date": "1127187840"
-    },
-    "created_at": 234,
-    "payload": {}
+    "input": {...},
+    "created_at": 234,            // Epoch timestamp of message creation
+    "payload": {...}
 }
 ```
-Figure 1. STDOUT message
+
+#### Generic error message format
 
 ```json
 {
-    "plugin_name": "OPAL",
+    "plugin_name": "PluginName",
     "plugin_version": "0.0.1",
-    "input": {
-        "groupId": "org.slf4j",
-        "artifactId": "slf4j-api",
-        "version": "1.7.29",
-        "date": "1127187840"
-    },
-    "created_at": 123,
-    "err": {
-        "msg": "error message",
-        "stacktrace": [
-            "java.base/sun.net...",
-            "java.base/sun.net...",
-            "eu.fasten.analyzer..."
-        ],
-        "error": "FileNotFoundException"
-    }
+    "input": {...},
+    "created_at": 123,        // Epoch timestamp of message creation
+    "err": {...}
 }
 
 ```
-Figure 2. STDERR message.
-
-## Maven coordinates topics
-FASTEN plugins consume Maven coordinates from Kafka topics with the following names:
-- `fasten.mvn.*`
