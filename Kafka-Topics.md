@@ -20,18 +20,29 @@ Processing in FASTEN is triggered by new data arriving on a Kafka topic. The inp
 
 #### `fasten.mvn.full.rnd`
 
-Contains information about Maven artefact co-ordinates, collected by the [libraries.io](https://libraries.io) project, version [1.6.0](https://zenodo.org/record/3626071). 
-
-Example message
-
-```
+Contains information about Maven artefact co-ordinates, collected by the [libraries.io](https://libraries.io) project, version [1.6.0](https://zenodo.org/record/3626071).
+```javascript
 {
-  'groupId': 'org.glassfish.jersey.ext.rx',   # Maven group id
-  'artifactId': 'jersey-rx-client-rxjava2',   # Maven artifact id
-  'version': '2.26-b07',                      # Version
-  'date': 1498824450                          # Publication date (on Maven)
+  "groupId": "org.glassfish.jersey.ext.rx",   // Maven group id
+  "artifactId": "jersey-rx-client-rxjava2",   // Maven artifact id
+  "version": "2.26-b07",                      // Version
+  "date": 1498824450                          // Publication timestamp (on Maven)
 }
 ```
+
+#### `fasten.mvn.pkg`
+Contains information about Maven artefact co-ordinates, collected by the [FASTEN Maven crawler](https://github.com/fasten-project/mvn-crawler)
+
+```javascript
+{
+  "groupId": "com.worldpay.api.client",    // Maven group id
+  "artifactId": "worldpay-client-common",  // Maven artifact id
+  "version": "0.0.5",                      // Version
+  "date": 1446840840,                      // Publication timestamp (on Maven)
+  "url": "https://repo1.maven.org/[...]/worldpay-client-common-0.0.15.pom" // URL of the POM file
+}
+```
+
 
 ## Plugin topics
 Each FASTEN plugin produces 2 Kafka topics - **stdout** and **stderr**. Every record that is processed successfully is added to the payload of the message and is written to **stdout** Kafka topic. If a plugin encounters an error from which it can not recover, all the information about the error is written to **stderr** topic. Following are the names of **stdout** and **stderr** topics:
