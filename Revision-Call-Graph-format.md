@@ -250,25 +250,29 @@ Code Fragment 2: A simple example of version `1` JSON storage for a JAVA revisio
 ```json
 {
     "product": "SingleSourceToTarget",
+    "nodes": 4,
     "forge": "",
     "generator": "",
     "version": "",
     "cha": {
         "externalTypes": {"/java.lang/Object": {
+            "access": "",
             "methods": {"3": {
                 "metadata": {},
                 "uri": "/java.lang/Object.Object()VoidType"
             }},
+            "final": false,
             "superInterfaces": [],
             "sourceFile": "",
             "superClasses": []
         }},
         "internalTypes": {"/name.space/SingleSourceToTarget": {
+            "access": "public",
             "methods": {
                 "0": {
                     "metadata": {
+                        "access": "public",
                         "last": 3,
-                        "access: ": "public",
                         "first": 3,
                         "defined": true
                     },
@@ -276,8 +280,8 @@ Code Fragment 2: A simple example of version `1` JSON storage for a JAVA revisio
                 },
                 "1": {
                     "metadata": {
+                        "access": "public",
                         "last": 7,
-                        "access: ": "public",
                         "first": 6,
                         "defined": true
                     },
@@ -285,14 +289,15 @@ Code Fragment 2: A simple example of version `1` JSON storage for a JAVA revisio
                 },
                 "2": {
                     "metadata": {
+                        "access": "public",
                         "last": 10,
-                        "access: ": "public",
                         "first": 10,
                         "defined": true
                     },
                     "uri": "/name.space/SingleSourceToTarget.targetMethod()%2Fjava.lang%2FVoidType"
                 }
             },
+            "final": false,
             "superInterfaces": [],
             "sourceFile": "SingleSourceToTarget.java",
             "superClasses": ["/java.lang/Object"]
@@ -303,12 +308,20 @@ Code Fragment 2: A simple example of version `1` JSON storage for a JAVA revisio
         "internalCalls": [[
             "1",
             "2",
-            {"0": "{line=6, type='invokestatic', receiver='/name.space/SingleSourceToTarget'}"}
+            {"0": {
+                "receiver": "/name.space/SingleSourceToTarget",
+                "line": 6,
+                "type": "invokestatic"
+            }}
         ]],
         "externalCalls": [[
             "0",
             "3",
-            {"1": "{line=3, type='invokespecial', receiver='/java.lang/Object'}"}
+            {"1": {
+                "receiver": "/java.lang/Object",
+                "line": 3,
+                "type": "invokespecial"
+            }}
         ]],
         "resolvedCalls": []
     },
@@ -327,6 +340,9 @@ Here we describe the new features added to the RevisionCallGraph version `2`.
     - `last` is the last line number of the method;
     - `access` indicates the access identifier of the method e.g. `public` or `private`;
     - `defined` whether the method has a definition or not, i.e. if the method has a body this field is `true` if the method doesn't have a body (interface, abstract) this field is `false`.
+  * `metadata` per type is extended:
+    - `access` the access modifier of the type which can be `public` or `packagePrivate`;
+    - `final` is a boolean that indicates if a class is final or not.
 
 **graph** These features are added to the graph of the version `2`
 
