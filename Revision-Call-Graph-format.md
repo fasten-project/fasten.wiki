@@ -330,7 +330,7 @@ Code Fragment 2: A simple example of version `1` JSON storage for a JAVA revisio
 ```
 Code Fragment 2: A simple example of version `2` JSON storage for a JAVA revision.
 
-Here we describe the new features added to the RevisionCallGraph version `2`.
+In this version, we add a `node` field that shows the total number of nodes in this RevisionCallGraph. We describe other new features added as follows:
 
 **cha** These features are added to the cha of the version `2`:
   * Types are divided into `internalTypes`, `externalTypes` and `resolvedTypes`. Internals and externals indicate the classes that are declared in the current revision or libraries of the current revision, but resolvedTypes are the types that are the result of the stitching algorithm. In the other world, resolvedTypes are the externalTypes that are resolved after the stitching is done;
