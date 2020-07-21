@@ -62,7 +62,7 @@ The `input` field contains a copy of the input message that lead to the particul
     "plugin_name": "PluginName", 
     "plugin_version": "0.0.1",
     "input": {...},
-    "created_at": 234,            // Epoch timestamp of message creation
+    "created_at": 234, 
     "payload": {...}
 }
 ```
@@ -74,7 +74,7 @@ The `input` field contains a copy of the input message that lead to the particul
     "plugin_name": "PluginName",
     "plugin_version": "0.0.1",
     "input": {...},
-    "created_at": 123,        // Epoch timestamp of message creation
+    "created_at": 123,
     "err": {...}
 }
 
