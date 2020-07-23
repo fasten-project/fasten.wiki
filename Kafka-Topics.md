@@ -2,9 +2,9 @@
 - [Topics](#input-topics)
     - [`fasten.mvn.full.rnd`](#fastenmvnfullrnd)
     - [`fasten.mvn.pkg`](#fastenmvnpkg)
-    - [`fasten.POMAnalyzer.*](#fastenpomanalyzer)
+    - [`fasten.POMAnalyzer.*`](#fastenpomanalyzer)
     - [`fasten.OPALV3.*`](#fastenopalv3)
-    - [`fasten.RepoCLoner.*](#fastenrepocloner)
+    - [`fasten.RepoCLoner.*`](#fastenrepocloner)
 
 This page contains information about the organisation of the FASTEN Kafka cluster and the formats of the messages that we write to it.
 
