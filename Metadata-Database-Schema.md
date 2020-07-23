@@ -5,21 +5,99 @@ We decided to use [PostgreSQL](https://www.postgresql.org/docs/12/release-12.htm
 
 # Schema
 Depicted below is the E/R diagram of the metadata database schema we have devised:
-![FASTEN Metadata Database Schema](https://user-images.githubusercontent.com/8766163/80379936-7447cd00-88a7-11ea-8d79-bd1e9c402e18.png)
+![FASTEN Metadata Database Schema](https://user-images.githubusercontent.com/8766163/88288635-bd6bb980-ccfc-11ea-8ce8-0f47734e6c81.png)
 
 ### Explanation
-* The `packages` table contains basic information about the packages/products like name of the package, forge and etc.
+* The `packages` table contains basic information about the packages/products like the name of the package, forge, repository URL and etc.
 * Each package can have multiple versions, thus the table `package_versions` references `packages` and stores information like version of the package.
-* Each package version can have multiple dependencies to other packages. Therefore table `dependencies` references `package_versions.id` as source package and `packages.id` as dependent package and has a `version_range` which specifies acceptable versions of dependency.
-* Each `package_version` can have multiple modules in them. For some languages, these modules can be viewed as classes. Thus the table `modules` references `package_versions` and stores such attributes as the namespace of the module, SHA256 hash of the module, timestamp and metadata about the module in form of JSON. Currently, in a module's metadata, the following attributes are stored: `superClasses` and `superInterfaces`.
-* Each module can consist of multiple methods - callables. Therefore, table `callables` stores reference to `modules`, FASTEN URI of the method, boolean value if this callable is resolved/internal and timestamp with metadata. However, for external callables a reference to `modules` is -1 which is default module for all external callables. Thus, when saving the graph, all external callables are inserted in the `callables` table without reference to `modules` and `is_resolved_call` set to _false_.
+* Each package version can have multiple dependencies to other packages. Therefore table `dependencies` references `package_versions.id` as source package and `packages.id` as a dependent package and has a `version_range` which specifies acceptable versions of dependency.
+* Each `package_version` can have multiple modules in them. For some languages, these modules can be viewed as classes. Thus the table `modules` references `package_versions` and stores such attributes as the namespace of the module, SHA256 hash of the module, timestamp, and metadata about the module in form of JSON. Currently, in a module's metadata, the following attributes are stored: `superClasses` and `superInterfaces`.
+* Each module can consist of multiple methods - callables. Therefore, table `callables` stores reference to `modules`, FASTEN URI of the method, boolean value if this callable is resolved/internal and timestamp with metadata. However, for external callable, a reference to `modules` is -1 which is a default module for all external callables. Thus, when saving the graph, all external callables are inserted in the `callables` table without reference to `modules` and `is_resolved_call` set to _false_.
 * The table `edges` stores the graph's edges. Each edge has a source and target which both reference `callables` table allowing to store both internal and external calls. Each edge also stores some metadata about the call (like if the call invokes a virtual method and etc).
 * Each module can also contain multiple `files` and one file can contain multiple modules. Therefore this many-to-many relationship is realized by means of `module_contents` table.
 * Each package version also has binary modules for some of the languages. `binary_modules` are very similar to `module`, but they are supposed to store data for binary modules and link to binary files.
-* Similarly to modules, `binary_modules` has many-to-many relationship realized by `binary_module_contents` table.
+* Similarly to modules, `binary_modules` has many-to-many relationship realized by the `binary_module_contents` table.
+
+#### Additional metadata
+**From POM Analyzer**
+POM Analyzer extracts a list of dependencies of an artifact, dependencyManagement of that artifact, repository URL, and commit tag of they are present. 
+Each dependency is put into the `dependencies` table with detailed metadata. Here is an example of dependency's metadata:
+```json
+{
+   "type":"",
+   "scope":"compile",
+   "groupId":"com.yahoo.athenz",
+   "optional":false,
+   "artifactId":"athenz-zms-java-client",
+   "classifier":"",
+   "exclusions":[
+      {
+         "groupId":"org.slf4j",
+         "artifactId":"slf4j-api"
+      },
+      {
+         "groupId":"org.glassfish.jersey.core",
+         "artifactId":"jersey-client"
+      },
+      {
+         "groupId":"org.glassfish.jersey.media",
+         "artifactId":"jersey-media-json-jackson"
+      },
+      {
+         "groupId":"com.fasterxml.jackson.core",
+         "artifactId":"jackson-core"
+      },
+      {
+         "groupId":"com.fasterxml.jackson.core",
+         "artifactId":"jackson-databind"
+      },
+      {
+         "groupId":"com.fasterxml.jackson.core",
+         "artifactId":"jackson-annotations"
+      }
+   ],
+   "versionConstraints":[
+      {
+         "lowerBound":"1.7.28",
+         "upperBound":"1.7.28",
+         "isLowerHardRequirement":false,
+         "isUpperHardRequirement":false
+      }
+   ]
+}
+```
+The `dependencyManagement` information is put into the `package_versions.metadata` along with commit tag (a tag in the repository which should signify certain version). Here is an example of a package version's metadata:
+```json
+{
+   "commitTag":"2.5.0",
+   "dependencyManagement":{
+      "dependencies":[
+         {
+            "type":"",
+            "scope":"",
+            "groupId":"com.yahoo.elide",
+            "optional":false,
+            "artifactId":"elide-core",
+            "classifier":"",
+            "exclusions":[
+
+            ],
+            "versionConstraints":[
+               {
+                  "lowerBound":"2.5.0",
+                  "upperBound":"2.5.0",
+                  "isLowerHardRequirement":false,
+                  "isUpperHardRequirement":false
+               }
+            ]
+         }
+      ]
+   }
+}
+```
 
 # SQL to create database tables
-Here is the SQL code that is used to create all tables described above in the diagram with all required keys, indexes and constraints.
+Here is the SQL code that is used to create all tables described above in the diagram with all required keys, indexes, and constraints.
 ```sql
 CREATE TABLE packages
 (
@@ -45,7 +123,8 @@ CREATE TABLE dependencies
 (
     package_version_id BIGINT NOT NULL REFERENCES package_versions (id),
     dependency_id      BIGINT NOT NULL REFERENCES packages (id),
-    version_range      TEXT[] NOT NULL
+    version_range      TEXT[] NOT NULL,
+    metadata           JSONB
 );
 
 CREATE TABLE modules
