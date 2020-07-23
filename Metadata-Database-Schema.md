@@ -18,7 +18,7 @@ Depicted below is the E/R diagram of the metadata database schema we have devise
 * Each package version also has binary modules for some of the languages. `binary_modules` are very similar to `module`, but they are supposed to store data for binary modules and link to binary files.
 * Similarly to modules, `binary_modules` has many-to-many relationship realized by the `binary_module_contents` table.
 
-#### Additional metadata
+### Additional metadata
 **From POM Analyzer**
 
 POM Analyzer extracts a list of dependencies of an artifact, dependencyManagement of that artifact, repository URL, and commit tag of they are present. 
