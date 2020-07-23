@@ -352,13 +352,6 @@ Example output message (truncated)
                ]
             },
             ...
-            {
-               "product":"org.springframework.boot.spring-boot-starter-cloud-connectors",
-               "forge":"mvn",
-               "constraints":[
-                  "[*]"
-               ]
-            }
          ]
       ],
       "version":"1.1.0",
@@ -366,9 +359,7 @@ Example output message (truncated)
          "/io.github.jlike.domain.util/JSR310DateConverters$LocalDateTimeToDateConverter":{
             "methods":{
                "245":"/io.github.jlike.domain.util/JSR310DateConverters$LocalDateTimeToDateConverter.%3Cinit%3E()%2Fjava.lang%2FVoidType",
-               "246":"/io.github.jlike.domain.util/JSR310DateConverters$LocalDateTimeToDateConverter.JSR310DateConverters$LocalDateTimeToDateConverter()%2Fjava.lang%2FVoidType",
-               "247":"/io.github.jlike.domain.util/JSR310DateConverters$LocalDateTimeToDateConverter.convert(%2Fjava.lang%2FObject)%2Fjava.lang%2FObject",
-               "248":"/io.github.jlike.domain.util/JSR310DateConverters$LocalDateTimeToDateConverter.convert(%2Fjava.time%2FLocalDateTime)%2Fjava.util%2FDate"
+               ...
             },
             "superInterfaces":[
                "/org.springframework.core.convert.converter/Converter"
@@ -401,13 +392,6 @@ Example output message (truncated)
                }
             ],
             ...
-            [
-               "223",
-               "///java.lang/Integer.valueOf(IntegerType)Integer",
-               {
-                  "invokestatic":"1"
-               }
-            ]
          ]
       },
       "timestamp":1489597878
@@ -457,13 +441,7 @@ Example error message (truncated)
                ]
             },
             ...
-            {
-               "product":"org.mockito.mockito-core",
-               "forge":"mvn",
-               "constraints":[
-                  "[*]"
-               ]
-            }
+            
          ]
       ],
       "version":"1.1.0",
@@ -485,13 +463,7 @@ Example error message (truncated)
          "/com.yammer.tenacity.core.bundle/TenacityBundleBuilder":{
             "methods":{
                "110":"/com.yammer.tenacity.core.bundle/TenacityBundleBuilder.TenacityBundleBuilder()%2Fjava.lang%2FVoidType",
-               "111":"/com.yammer.tenacity.core.bundle/TenacityBundleBuilder.addExceptionMapper(%2Fjavax.ws.rs.ext%2FExceptionMapper)TenacityBundleBuilder",
-               "112":"/com.yammer.tenacity.core.bundle/TenacityBundleBuilder.build()TenacityConfiguredBundle",
-               "113":"/com.yammer.tenacity.core.bundle/TenacityBundleBuilder.commandExecutionHook(%2Fcom.netflix.hystrix.strategy.executionhook%2FHystrixCommandExecutionHook)TenacityBundleBuilder",
-               "114":"/com.yammer.tenacity.core.bundle/TenacityBundleBuilder.configurationFactory(TenacityBundleConfigurationFactory)TenacityBundleBuilder",
-               "115":"/com.yammer.tenacity.core.bundle/TenacityBundleBuilder.mapAllHystrixRuntimeExceptionsTo(%2Fjava.lang%2FIntegerType)TenacityBundleBuilder",
-               "116":"/com.yammer.tenacity.core.bundle/TenacityBundleBuilder.newBuilder()TenacityBundleBuilder",
-               "117":"/com.yammer.tenacity.core.bundle/TenacityBundleBuilder.usingAdminPort()TenacityBundleBuilder",
+               ...
                "118":"/com.yammer.tenacity.core.bundle/TenacityBundleBuilder.withCircuitBreakerHealthCheck()TenacityBundleBuilder"
             },
             "superInterfaces":[
@@ -565,83 +537,6 @@ Example error message (truncated)
    },
    "created_at":1595254102,
    "plugin_name":"MetadataDBExtension"
-}
-```
-
-#### `fasten.OPALV3.*`
-
-**Input:** `fasten.mvn.full.rnd` or `fasten.mvn.pkg`
-
-**Description:** The OPAL v3 plug-in consumes Maven co-ordinates and produces call graphs using the [OPAL](https://www.opal-project.de) call graph generator.
-
-Example output message (`payload` truncated. Full format description is available [here](https://github.com/fasten-project/fasten/wiki/Revision-Call-Graph-format))
-
-```json
-{
-  "input":{
-    "date":1476224484,
-    "groupId":"com.twitter",
-    "artifactId":"inject-core_2.11",
-    "version":"2.5.0"
-  },
-  "plugin_version":"0.0.1",
-  "payload":{
-    "product":"com.twitter:inject-core_2.11",
-    "nodes":478,
-    "forge":"mvn",
-    "generator":"OPAL",
-    "version":"2.5.0",
-    "cha":{
-      "externalTypes":{
-        "/com.google.inject/AbstractModule":{
-          "methods":{
-            "444":{
-              "metadata":{},
-              "uri":"/com.google.inject/AbstractModule.install(Module)%2Fjava.lang%2FVoidType"
-            }
-          },
-          "superInterfaces":[],
-          "sourceFile":"",
-          "superClasses":[]
-        }
-      }
-    }
-  },
-  "created_at": 1594820036478,
-  "plugin_name": "OPALV3"
-}
-```
-
-Example error message
-```json
-{
-  "input":{
-    "date":1411660344,
-    "groupId":"org.commonjava.aprox",
-    "artifactId":"aprox-db",
-    "version":"0.16.0"
-  },
-  "plugin_version":"0.0.1",
-  "err":{
-    "msg":"https://repo.maven.apache.org/maven2/org/commonjava/aprox/aprox-db/0.16.0/aprox-db-0.16.0.jar",
-    "stacktrace":[
-      "java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1915)",
-      "java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1515)",
-      "java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:250)",
-      "java.base/java.net.URL.openStream(URL.java:1140)",
-      "eu.fasten.analyzer.javacgopalv3.data.MavenCoordinate$MavenResolver.httpGetToFile(MavenCoordinate.java:192)",
-      "eu.fasten.analyzer.javacgopalv3.data.MavenCoordinate$MavenResolver.downloadJar(MavenCoordinate.java:172)",
-      "eu.fasten.analyzer.javacgopalv3.data.PartialCallGraph.createExtendedRevisionCallGraph(PartialCallGraph.java:98)",
-      "eu.fasten.analyzer.javacgopalv3.OPALV3Plugin$OPALV3.generateCallGraph(OPALV3Plugin.java:105)",
-      "eu.fasten.analyzer.javacgopalv3.OPALV3Plugin$OPALV3.consume(OPALV3Plugin.java:67)",
-      "eu.fasten.server.plugins.kafka.FastenKafkaPlugin.handleConsuming(FastenKafkaPlugin.java:153)",
-      "eu.fasten.server.plugins.kafka.FastenKafkaPlugin.run(FastenKafkaPlugin.java:105)",
-      "java.base/java.lang.Thread.run(Thread.java:834)"
-    ],
-    "error":"FileNotFoundException"
-  },
-  "created_at":1594818677,
-  "plugin_name":"OPALV3"
 }
 ```
 
