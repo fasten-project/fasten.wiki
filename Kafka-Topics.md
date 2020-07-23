@@ -105,7 +105,7 @@ Example output message:
   },
   "plugin_version":"0.0.1",
   "payload":{
-        "artifactId": "junit",
+    "artifactId": "junit",
     "groupId": "junit",
     "version": "4.12",
     "dependendencyData": {
@@ -258,5 +258,68 @@ Example error message
   },
   "created_at":1594818677,
   "plugin_name":"OPALV3"
+}
+```
+
+#### `fasten.RepoCloner.*`
+
+**Input:** `fasten.POMAnalyzer.out`
+
+**Description:** Repo Cloner plug-in consumes a repository URL, clones the repo to the provided directory building directory hierarchy, and produces the path to directory with the repository.
+
+Example output message (truncated because `dependencyData` is not relevant, only `repoUrl` is needed)
+
+```json
+{
+  "input":{
+    "artifactId": "junit",
+    "groupId": "junit",
+    "version": "4.12",
+    "dependendencyData": {
+      ...
+    },
+    "repoUrl": "http://github.com/junit-team/junit/tree/master",
+    "commitTag": ""
+  },
+  "plugin_version":"0.0.1",
+  "payload":{
+    "artifactId": "junit",
+    "groupId": "junit",
+    "version": "4.12",
+    "repoPath": "/j/junit/junit"
+  }
+  "created_at": 1594820036478,
+  "plugin_name": "RepoCloner"
+}
+```
+
+Example error message
+```json
+{
+   "input":{
+      "payload":{
+         "repoUrl":"git@github.com:knowm/XChart.git",
+         "groupId":"org.knowm.xchart",
+         "artifactId":"xchart-parent"
+      }
+   },
+   "plugin_version":"0.0.1",
+   "err":{
+      "msg":"git@github.com:knowm/XChart.git: remote hung up unexpectedly",
+      "stacktrace":[
+         "org.eclipse.jgit.api.FetchCommand.call(FetchCommand.java:222)",
+         "org.eclipse.jgit.api.CloneCommand.fetch(CloneCommand.java:292)",
+         "org.eclipse.jgit.api.CloneCommand.call(CloneCommand.java:176)",
+         "eu.fasten.analyzer.repoclonerplugin.utils.GitCloner.cloneRepo(GitCloner.java:58)",
+         "eu.fasten.analyzer.repoclonerplugin.RepoClonerPlugin$RepoCloner.cloneRepo(RepoClonerPlugin.java:146)",
+         "eu.fasten.analyzer.repoclonerplugin.RepoClonerPlugin$RepoCloner.consume(RepoClonerPlugin.java:126)",
+         "eu.fasten.server.plugins.kafka.FastenKafkaPlugin.handleConsuming(FastenKafkaPlugin.java:153)",
+         "eu.fasten.server.plugins.kafka.FastenKafkaPlugin.run(FastenKafkaPlugin.java:105)",
+         "java.base/java.lang.Thread.run(Thread.java:834)"
+      ],
+      "error":"TransportException"
+   },
+   "created_at":1595502407,
+   "plugin_name":"RepoCloner"
 }
 ```
