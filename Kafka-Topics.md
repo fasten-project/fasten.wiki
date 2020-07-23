@@ -88,7 +88,7 @@ The `input` field contains a copy of the input message that lead to the particul
 
 ```
 
-#### `fasten.POMAnalyzer.out`
+#### `fasten.POMAnalyzer.*`
 
 **Input:** `fasten.mvn.full.rnd` or `fasten.mvn.pkg`
 
@@ -137,6 +137,50 @@ Example output message:
   },
   "created_at": 1594820036478,
   "plugin_name": "POMAnalyzer"
+}
+```
+
+Example error message
+
+```json
+{
+   "input":{
+      "date":"1569806220",
+      "groupId":"com.yahoo.vespa",
+      "artifactId":"bundle-plugin",
+      "version":"7.112.6",
+      "url":"https://repo1.maven.org/maven2/com/yahoo/vespa/bundle-plugin/7.112.6/bundle-plugin-7.112.6.pom"
+   },
+   "plugin_version":"0.0.1",
+   "err":{
+      "msg":"SQL [insert into \"public\".\"packages\" (\"package_name\", \"forge\", \"project_name\", \"repository\", \"created_at\") values (?, ?, ?, ?, cast(? as timestamp)) on conflict on constraint \"unique_package_forge\" do update set \"project_name\" = \"excluded\".\"project_name\", \"repository\" = \"excluded\".\"repository\", \"created_at\" = \"excluded\".\"created_at\" returning \"public\".\"packages\".\"id\"]; ERROR: deadlock detected\n  Detail: Process 30868 waits for ShareLock on transaction 2399178; blocked by process 67968.\nProcess 67968 waits for ExclusiveLock on tuple (645,172) of relation 24015 of database 24012; blocked by process 65504.\nProcess 65504 waits for ShareLock on transaction 2399170; blocked by process 30868.\n  Hint: See server log for query details.\n  Where: while inserting index tuple (837,70) in relation \"packages\"",
+      "stacktrace":[
+         "org.jooq_3.12.3.POSTGRES.debug(Unknown Source)",
+         "org.jooq.impl.Tools.translate(Tools.java:2717)",
+         "org.jooq.impl.DefaultExecuteContext.sqlException(DefaultExecuteContext.java:755)",
+         "org.jooq.impl.AbstractQuery.execute(AbstractQuery.java:382)",
+         "org.jooq.impl.InsertImpl.fetchOne(InsertImpl.java:1059)",
+         "eu.fasten.core.data.metadatadb.MetadataDao.insertPackage(MetadataDao.java:80)",
+         "eu.fasten.analyzer.pomanalyzer.POMAnalyzerPlugin$POMAnalyzer.saveToDatabase(POMAnalyzerPlugin.java:167)",
+         "eu.fasten.analyzer.pomanalyzer.POMAnalyzerPlugin$POMAnalyzer.lambda$consume$0(POMAnalyzerPlugin.java:116)",
+         "org.jooq.impl.DefaultDSLContext$3.run(DefaultDSLContext.java:608)",
+         "org.jooq.impl.DefaultDSLContext$3.run(DefaultDSLContext.java:605)",
+         "org.jooq.impl.DefaultDSLContext.lambda$transactionResult0$0(DefaultDSLContext.java:536)",
+         "org.jooq.impl.Tools$12$1.block(Tools.java:4843)",
+         "java.base/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3128)",
+         "org.jooq.impl.Tools$12.get(Tools.java:4840)",
+         "org.jooq.impl.DefaultDSLContext.transactionResult0(DefaultDSLContext.java:588)",
+         "org.jooq.impl.DefaultDSLContext.transactionResult(DefaultDSLContext.java:505)",
+         "org.jooq.impl.DefaultDSLContext.transaction(DefaultDSLContext.java:605)",
+         "eu.fasten.analyzer.pomanalyzer.POMAnalyzerPlugin$POMAnalyzer.consume(POMAnalyzerPlugin.java:112)",
+         "eu.fasten.server.plugins.kafka.FastenKafkaPlugin.handleConsuming(FastenKafkaPlugin.java:153)",
+         "eu.fasten.server.plugins.kafka.FastenKafkaPlugin.run(FastenKafkaPlugin.java:105)",
+         "java.base/java.lang.Thread.run(Thread.java:834)"
+      ],
+      "error":"DataAccessException"
+   },
+   "created_at":1595238867,
+   "plugin_name":"POMAnalyzer"
 }
 ```
 
