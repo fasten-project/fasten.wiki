@@ -5,6 +5,7 @@
     - [`fasten.POMAnalyzer.*`](#fastenpomanalyzer)
     - [`fasten.OPALV3.*`](#fastenopalv3)
     - [`fasten.RepoCLoner.*`](#fastenrepocloner)
+    - [`fasten.MetadataDBExtension.*`](#fastenmetadatadbextension)
 
 This page contains information about the organisation of the FASTEN Kafka cluster and the formats of the messages that we write to it.
 
@@ -323,5 +324,245 @@ Example error message
    },
    "created_at":1595502407,
    "plugin_name":"RepoCloner"
+}
+```
+
+#### `fasten.MetadataDBEXtension.*`
+
+**Input:** `fasten.OPAL.out` or `fasten.OPALV3.out`
+
+**Description:** Metadata plug-in consumes (Extended-) RevisionCallgraph-formatted JSON objects from Kafka topic and populates a [metadata database](https://github.com/fasten-project/fasten/wiki/Metadata-Database-Schema) with consumed data and produces a [GID Graph](https://github.com/fasten-project/fasten/wiki/GID-Graph-format) to `fasten.MetadataDBExtension.out` topic.
+
+Example output message (truncated)
+
+```json
+{
+   "input":{
+      "product":"io.github.jlike.jlike",
+      "forge":"mvn",
+      "generator":"OPAL",
+      "depset":[
+         [
+            {
+               "product":"com.fasterxml.jackson.datatype.jackson-datatype-hibernate5",
+               "forge":"mvn",
+               "constraints":[
+                  "[*]"
+               ]
+            },
+            ...
+            {
+               "product":"org.springframework.boot.spring-boot-starter-cloud-connectors",
+               "forge":"mvn",
+               "constraints":[
+                  "[*]"
+               ]
+            }
+         ]
+      ],
+      "version":"1.1.0",
+      "cha":{
+         "/io.github.jlike.domain.util/JSR310DateConverters$LocalDateTimeToDateConverter":{
+            "methods":{
+               "245":"/io.github.jlike.domain.util/JSR310DateConverters$LocalDateTimeToDateConverter.%3Cinit%3E()%2Fjava.lang%2FVoidType",
+               "246":"/io.github.jlike.domain.util/JSR310DateConverters$LocalDateTimeToDateConverter.JSR310DateConverters$LocalDateTimeToDateConverter()%2Fjava.lang%2FVoidType",
+               "247":"/io.github.jlike.domain.util/JSR310DateConverters$LocalDateTimeToDateConverter.convert(%2Fjava.lang%2FObject)%2Fjava.lang%2FObject",
+               "248":"/io.github.jlike.domain.util/JSR310DateConverters$LocalDateTimeToDateConverter.convert(%2Fjava.time%2FLocalDateTime)%2Fjava.util%2FDate"
+            },
+            "superInterfaces":[
+               "/org.springframework.core.convert.converter/Converter"
+            ],
+            "sourceFile":"JSR310DateConverters.java",
+            "superClasses":[
+               "/java.lang/Object"
+            ]
+         },
+         ...
+      },
+      "graph":{
+         "internalCalls":[
+            [
+               270,
+               142
+            ],
+            ...
+            [
+               34,
+               31
+            ]
+         ],
+         "externalCalls":[
+            [
+               "161",
+               "///java.lang/Object.Object()VoidType",
+               {
+                  "invokespecial":"1"
+               }
+            ],
+            ...
+            [
+               "223",
+               "///java.lang/Integer.valueOf(IntegerType)Integer",
+               {
+                  "invokestatic":"1"
+               }
+            ]
+         ]
+      },
+      "timestamp":1489597878
+   },
+   "plugin_version":"0.0.1",
+   "payload":{
+      "product":"io.github.jlike.jlike",
+      "nodes":[
+         340250637,
+         ...
+         17826
+      ],
+      "edges":[
+         [
+            340250534,
+            340250531
+         ],
+         ...
+         [
+            340250491,
+            17826
+         ]
+      ],
+      "index":198949,
+      "version":"1.1.0",
+      "numInternalNodes":286
+   },
+   "created_at":1595254611308,
+   "plugin_name":"MetadataDBExtension"
+}
+```
+
+Example error message (truncated)
+```json
+{
+   "input":{
+      "product":"com.yammer.tenacity.tenacity-core",
+      "forge":"mvn",
+      "generator":"OPAL",
+      "depset":[
+         [
+            {
+               "product":"io.dropwizard.dropwizard-core",
+               "forge":"mvn",
+               "constraints":[
+                  "[*]"
+               ]
+            },
+            ...
+            {
+               "product":"org.mockito.mockito-core",
+               "forge":"mvn",
+               "constraints":[
+                  "[*]"
+               ]
+            }
+         ]
+      ],
+      "version":"1.1.0",
+      "cha":{
+         "/com.yammer.tenacity.core.core/TenacityPredicates":{
+            "methods":{
+               "232":"/com.yammer.tenacity.core.core/TenacityPredicates.TenacityPredicates()%2Fjava.lang%2FVoidType",
+               "233":"/com.yammer.tenacity.core.core/TenacityPredicates.isEqualTo(%2Fcom.yammer.tenacity.core.properties%2FTenacityPropertyKey)%2Fcom.google.common.base%2FPredicate"
+            },
+            "superInterfaces":[
+
+            ],
+            "sourceFile":"TenacityPredicates.java",
+            "superClasses":[
+               "/java.lang/Object"
+            ]
+         },
+         ...
+         "/com.yammer.tenacity.core.bundle/TenacityBundleBuilder":{
+            "methods":{
+               "110":"/com.yammer.tenacity.core.bundle/TenacityBundleBuilder.TenacityBundleBuilder()%2Fjava.lang%2FVoidType",
+               "111":"/com.yammer.tenacity.core.bundle/TenacityBundleBuilder.addExceptionMapper(%2Fjavax.ws.rs.ext%2FExceptionMapper)TenacityBundleBuilder",
+               "112":"/com.yammer.tenacity.core.bundle/TenacityBundleBuilder.build()TenacityConfiguredBundle",
+               "113":"/com.yammer.tenacity.core.bundle/TenacityBundleBuilder.commandExecutionHook(%2Fcom.netflix.hystrix.strategy.executionhook%2FHystrixCommandExecutionHook)TenacityBundleBuilder",
+               "114":"/com.yammer.tenacity.core.bundle/TenacityBundleBuilder.configurationFactory(TenacityBundleConfigurationFactory)TenacityBundleBuilder",
+               "115":"/com.yammer.tenacity.core.bundle/TenacityBundleBuilder.mapAllHystrixRuntimeExceptionsTo(%2Fjava.lang%2FIntegerType)TenacityBundleBuilder",
+               "116":"/com.yammer.tenacity.core.bundle/TenacityBundleBuilder.newBuilder()TenacityBundleBuilder",
+               "117":"/com.yammer.tenacity.core.bundle/TenacityBundleBuilder.usingAdminPort()TenacityBundleBuilder",
+               "118":"/com.yammer.tenacity.core.bundle/TenacityBundleBuilder.withCircuitBreakerHealthCheck()TenacityBundleBuilder"
+            },
+            "superInterfaces":[
+
+            ],
+            "sourceFile":"TenacityBundleBuilder.java",
+            "superClasses":[
+               "/java.lang/Object"
+            ]
+         }
+      },
+      "graph":{
+         "internalCalls":[
+            [
+               274,
+               273
+            ],
+            ...
+            [
+               364,
+               42
+            ]
+         ],
+         "externalCalls":[
+            [
+               "0",
+               "///com.netflix.hystrix.exception/HystrixRuntimeException$FailureType.ordinal()%2Fjava.lang%2FIntegerType",
+               {
+                  "invokevirtual":"6"
+               }
+            ],
+            ...
+            [
+               "181",
+               "///com.google.common.base/Optional.fromNullable(%2Fjava.lang%2FObject)Optional",
+               {
+                  "invokestatic":"1"
+               }
+            ]
+         ]
+      },
+      "timestamp":1490125728
+   },
+   "plugin_version":"0.0.1",
+   "err":{
+      "msg":"SQL [insert into \"public\".\"callables\" (\"module_id\", \"fasten_uri\", \"is_internal_call\", \"created_at\", \"metadata\") values (?, ?, ?, cast(? as timestamp), cast(? as jsonb)) on conflict on constraint \"unique_uri_call\" do update set \"module_id\" = \"excluded\".\"module_id\", \"created_at\" = \"excluded\".\"created_at\", \"metadata\" = \"public\".\"callables\".\"metadata\" || \"excluded\".\"metadata\" returning \"public\".\"callables\".\"id\"]; ERROR: deadlock detected\n  Detail: Process 66386 waits for ShareLock on transaction 2403435; blocked by process 68351.\nProcess 68351 waits for ShareLock on transaction 2403434; blocked by process 66386.\n  Hint: See server log for query details.\n  Where: while inserting index tuple (3425223,15) in relation \"callables\"",
+      "stacktrace":[
+         "org.jooq_3.12.3.POSTGRES.debug(Unknown Source)",
+         "org.jooq.impl.Tools.translate(Tools.java:2717)",
+         "org.jooq.impl.DefaultExecuteContext.sqlException(DefaultExecuteContext.java:755)",
+         "org.jooq.impl.AbstractQuery.execute(AbstractQuery.java:382)",
+         "org.jooq.impl.InsertImpl.fetchOne(InsertImpl.java:1059)",
+         "eu.fasten.analyzer.metadataplugin.db.MetadataDao.insertCallable(MetadataDao.java:481)",
+         "eu.fasten.analyzer.metadataplugin.MetadataDatabasePlugin$MetadataDBExtension.saveToDatabase(MetadataDatabasePlugin.java:251)",
+         "eu.fasten.analyzer.metadataplugin.MetadataDatabasePlugin$MetadataDBExtension.lambda$consume$0(MetadataDatabasePlugin.java:136)",
+         "org.jooq.impl.DefaultDSLContext$3.run(DefaultDSLContext.java:608)",
+         "org.jooq.impl.DefaultDSLContext$3.run(DefaultDSLContext.java:605)",
+         "org.jooq.impl.DefaultDSLContext.lambda$transactionResult0$0(DefaultDSLContext.java:536)",
+         "org.jooq.impl.Tools$12$1.block(Tools.java:4843)",
+         "java.base/java.util.concurrent.ForkJoinPool.managedBlock(ForkJoinPool.java:3128)",
+         "org.jooq.impl.Tools$12.get(Tools.java:4840)",
+         "org.jooq.impl.DefaultDSLContext.transactionResult0(DefaultDSLContext.java:588)",
+         "org.jooq.impl.DefaultDSLContext.transactionResult(DefaultDSLContext.java:505)",
+         "org.jooq.impl.DefaultDSLContext.transaction(DefaultDSLContext.java:605)",
+         "eu.fasten.analyzer.metadataplugin.MetadataDatabasePlugin$MetadataDBExtension.consume(MetadataDatabasePlugin.java:132)",
+         "eu.fasten.server.plugins.kafka.FastenKafkaPlugin.handleConsuming(FastenKafkaPlugin.java:153)",
+         "eu.fasten.server.plugins.kafka.FastenKafkaPlugin.run(FastenKafkaPlugin.java:105)",
+         "java.base/java.lang.Thread.run(Thread.java:834)"
+      ],
+      "error":"DataAccessException"
+   },
+   "created_at":1595254102,
+   "plugin_name":"MetadataDBExtension"
 }
 ```
