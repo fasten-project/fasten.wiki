@@ -287,7 +287,7 @@ Example output message (truncated because `dependencyData` is not relevant, only
     "groupId": "junit",
     "version": "4.12",
     "repoPath": "/j/junit/junit"
-  }
+  },
   "created_at": 1594820036478,
   "plugin_name": "RepoCloner"
 }
