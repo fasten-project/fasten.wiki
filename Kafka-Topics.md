@@ -6,6 +6,7 @@
     - [`fasten.OPALV3.*`](#fastenopalv3)
     - [`fasten.RepoCLoner.*`](#fastenrepocloner)
     - [`fasten.MetadataDBExtension.*`](#fastenmetadatadbextension)
+    - [`fasten.GraphDBExtension.*`](#fastengraphdbextension)
 
 This page contains information about the organisation of the FASTEN Kafka cluster and the formats of the messages that we write to it.
 
@@ -564,5 +565,121 @@ Example error message (truncated)
    },
    "created_at":1595254102,
    "plugin_name":"MetadataDBExtension"
+}
+```
+
+#### `fasten.OPALV3.*`
+
+**Input:** `fasten.mvn.full.rnd` or `fasten.mvn.pkg`
+
+**Description:** The OPAL v3 plug-in consumes Maven co-ordinates and produces call graphs using the [OPAL](https://www.opal-project.de) call graph generator.
+
+Example output message (`payload` truncated. Full format description is available [here](https://github.com/fasten-project/fasten/wiki/Revision-Call-Graph-format))
+
+```json
+{
+  "input":{
+    "date":1476224484,
+    "groupId":"com.twitter",
+    "artifactId":"inject-core_2.11",
+    "version":"2.5.0"
+  },
+  "plugin_version":"0.0.1",
+  "payload":{
+    "product":"com.twitter:inject-core_2.11",
+    "nodes":478,
+    "forge":"mvn",
+    "generator":"OPAL",
+    "version":"2.5.0",
+    "cha":{
+      "externalTypes":{
+        "/com.google.inject/AbstractModule":{
+          "methods":{
+            "444":{
+              "metadata":{},
+              "uri":"/com.google.inject/AbstractModule.install(Module)%2Fjava.lang%2FVoidType"
+            }
+          },
+          "superInterfaces":[],
+          "sourceFile":"",
+          "superClasses":[]
+        }
+      }
+    }
+  },
+  "created_at": 1594820036478,
+  "plugin_name": "OPALV3"
+}
+```
+
+Example error message
+```json
+{
+  "input":{
+    "date":1411660344,
+    "groupId":"org.commonjava.aprox",
+    "artifactId":"aprox-db",
+    "version":"0.16.0"
+  },
+  "plugin_version":"0.0.1",
+  "err":{
+    "msg":"https://repo.maven.apache.org/maven2/org/commonjava/aprox/aprox-db/0.16.0/aprox-db-0.16.0.jar",
+    "stacktrace":[
+      "java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1915)",
+      "java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1515)",
+      "java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:250)",
+      "java.base/java.net.URL.openStream(URL.java:1140)",
+      "eu.fasten.analyzer.javacgopalv3.data.MavenCoordinate$MavenResolver.httpGetToFile(MavenCoordinate.java:192)",
+      "eu.fasten.analyzer.javacgopalv3.data.MavenCoordinate$MavenResolver.downloadJar(MavenCoordinate.java:172)",
+      "eu.fasten.analyzer.javacgopalv3.data.PartialCallGraph.createExtendedRevisionCallGraph(PartialCallGraph.java:98)",
+      "eu.fasten.analyzer.javacgopalv3.OPALV3Plugin$OPALV3.generateCallGraph(OPALV3Plugin.java:105)",
+      "eu.fasten.analyzer.javacgopalv3.OPALV3Plugin$OPALV3.consume(OPALV3Plugin.java:67)",
+      "eu.fasten.server.plugins.kafka.FastenKafkaPlugin.handleConsuming(FastenKafkaPlugin.java:153)",
+      "eu.fasten.server.plugins.kafka.FastenKafkaPlugin.run(FastenKafkaPlugin.java:105)",
+      "java.base/java.lang.Thread.run(Thread.java:834)"
+    ],
+    "error":"FileNotFoundException"
+  },
+  "created_at":1594818677,
+  "plugin_name":"OPALV3"
+}
+```
+
+#### `fasten.GraphDBExtension.*`
+
+**Input:** `fasten.MetadataDBExtension.out`
+
+**Description:** Graph plug-in consumes a [GID Graph](https://github.com/fasten-project/fasten/wiki/GID-Graph-format) produced by the metadata plugin and populates graph database (RocksDB) with consumed data.
+
+Example output message (truncated)
+
+```json
+{
+   "input":{
+      "product":"org.wso2.carbon.apimgt.org.wso2.carbon.apimgt.api",
+      "nodes":[
+         317953184,
+         ...
+         25223
+      ],
+      "edges":[
+         [
+            317953063,
+            317952568
+         ],
+         ...
+         [
+            317951606,
+            25223
+         ]
+      ],
+      "index":184323,
+      "version":"6.5.213",
+      "numInternalNodes":1699
+   },
+   "plugin_version":"0.0.1",
+   "payload":"",
+   "created_at":1594921676150,
+   "plugin_name":"GraphDBExtension"
 }
 ```
