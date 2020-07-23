@@ -20,6 +20,7 @@ Depicted below is the E/R diagram of the metadata database schema we have devise
 
 #### Additional metadata
 **From POM Analyzer**
+
 POM Analyzer extracts a list of dependencies of an artifact, dependencyManagement of that artifact, repository URL, and commit tag of they are present. 
 Each dependency is put into the `dependencies` table with detailed metadata. Here is an example of dependency's metadata:
 ```json
@@ -95,6 +96,40 @@ The `dependencyManagement` information is put into the `package_versions.metadat
    }
 }
 ```
+**From Metadata Plugin**
+
+Metadata plugin inserts metadata produced by call graph generator and inserts this metadata into the `callables`, `edges` and `modules` tables.
+Here is an example of module's metadata:
+```json
+{
+    "access": "public",
+    "final": false,
+    "superInterfaces": [],
+    "superClasses": ["/java.lang/Object"]
+}
+```
+
+Here is an example of callable's metadata:
+```json
+{
+    "access": "public",
+    "last": 3,
+    "first": 3,
+    "defined": true
+}
+```
+
+Here is an example of edge's metadata:
+```json
+{
+    "pc": 0,
+    "receiver": "/name.space/SingleSourceToTarget",
+    "line": 6,
+    "type": "invokestatic"
+}
+```
+More detailed information about this metadata can be found [here](https://github.com/fasten-project/fasten/wiki/Revision-Call-Graph-format#version-2)
+
 
 # SQL to create database tables
 Here is the SQL code that is used to create all tables described above in the diagram with all required keys, indexes, and constraints.
