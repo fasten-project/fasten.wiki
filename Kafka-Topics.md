@@ -97,7 +97,7 @@ The `input` field contains a copy of the input message that lead to the particul
 
 **Input:** `fasten.mvn.full.rnd` or `fasten.mvn.pkg`
 
-**Description:** The POM Analyzer plug-in consumes Maven co-ordinates, analyzes its `pom.xml` file, extracts from it all the relevant information (`dependencies`, `dependencyManagement`, repository URL and commit tag), saves this information in the [Metadata database](https://github.com/fasten-project/fasten/wiki/Metadata-Database-Schema) and produces it to the Kafka topic (`fasten.POMAnalyzer.out`).
+**Description:** The POM Analyzer plug-in consumes Maven co-ordinates, analyzes its `pom.xml` file, extracts from it all the relevant information (`dependencies`, `dependencyManagement`, repository URL, commit tag and Maven sources link), saves this information in the [Metadata database](https://github.com/fasten-project/fasten/wiki/Metadata-Database-Schema) and produces it to the Kafka topic (`fasten.POMAnalyzer.out`).
 
 Example output message:
 
@@ -138,7 +138,8 @@ Example output message:
       ]
     },
     "repoUrl": "http://github.com/junit-team/junit/tree/master",
-    "commitTag": ""
+    "commitTag": "",
+    "sourcesUrl": "https://repo.maven.apache.org/maven2/junit/junit/4.12/junit-4.12-sources.jar"
   },
   "created_at": 1594820036478,
   "plugin_name": "POMAnalyzer"
