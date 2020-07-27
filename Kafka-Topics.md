@@ -139,7 +139,9 @@ Example output message:
     },
     "repoUrl": "http://github.com/junit-team/junit/tree/master",
     "commitTag": "",
-    "sourcesUrl": "https://repo.maven.apache.org/maven2/junit/junit/4.12/junit-4.12-sources.jar"
+    "sourcesUrl": "https://repo.maven.apache.org/maven2/junit/junit/4.12/junit-4.12-sources.jar",
+    "packagingType": "jar",
+    "date": 1594820036478
   },
   "created_at": 1594820036478,
   "plugin_name": "POMAnalyzer"
