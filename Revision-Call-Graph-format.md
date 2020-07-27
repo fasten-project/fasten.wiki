@@ -372,22 +372,19 @@ In this version, we add a `node` field that shows the total number of nodes in t
                 "0": {
                     "namespace": "/module.name/",
                     "metadata": {
-                        "first": 1,
-                        "last": 15
+                        "first": 1
                     }
                 },
                 "1": {
                     "namespace": "/module.name/Cls",
                     "metadata": {
-                        "first": 4,
-                        "last": 8
+                        "first": 4
                     }
                 },
                 "2": {
                     "namespace": "/module.name/Cls.func()",
                     "metadata": {
-                        "first": 9,
-                        "last": 13
+                        "first": 9
                     }
                 }
             }
@@ -398,15 +395,13 @@ In this version, we add a `node` field that shows the total number of nodes in t
                 "3": {
                     "namespace": "/other.module/",
                     "metadata": {
-                        "first": 1,
-                        "last": 10
+                        "first": 1
                     }
                 },
                 "4": {
                     "namespace": "/other.module/Parent",
                     "metadata": {
-                        "first": 3,
-                        "last": 10
+                        "first": 3
                     }
                 }
             }
