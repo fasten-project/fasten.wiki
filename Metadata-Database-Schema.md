@@ -67,11 +67,12 @@ Each dependency is put into the `dependencies` table with detailed metadata. Her
    ]
 }
 ```
-The `dependencyManagement` information is put into the `package_versions.metadata` along with commit tag (a tag in the repository which should signify certain version) and link to Maven sources JAR file. Here is an example of a package version's metadata:
+The `dependencyManagement` information is put into the `package_versions.metadata` along with commit tag (a tag in the repository which should signify certain version), link to Maven sources JAR file, and packaging type of the artifact. Here is an example of a package version's metadata:
 ```json
 {
    "commitTag":"2.5.0",
-   "sourcesUrl":"https://repo.maven.apache.org/maven2/junit/junit/4.12/junit-4.12-sources.jar"
+   "sourcesUrl":"https://repo.maven.apache.org/maven2/junit/junit/4.12/junit-4.12-sources.jar",
+   "packagingType":"jar",
    "dependencyManagement":{
       "dependencies":[
          {
