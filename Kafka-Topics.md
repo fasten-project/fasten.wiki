@@ -582,3 +582,107 @@ Example output message (truncated)
    "plugin_name":"GraphDBExtension"
 }
 ```
+
+#### `fasten.pypi_filter.*`
+
+**Input:** `cf_pypi_releases`
+
+**Description:** Consumes PyPI packaging information and produces unique package-version tuples along with metadata.
+
+Example output message (truncated)
+
+```json
+{
+  "product": "static-frame",
+  "version": "0.1.2",
+  "version_timestamp": 1525912010,
+  "requires_dist": [
+    {
+      "forge": "PyPI",
+      "product": "numpy",
+      "constraints": [
+        "[1.16.5..]"
+      ]
+    },
+    ...
+  ]
+}
+```
+
+#### `fasten.pycg.*`
+
+**Input:** `fasten.pypi_filter.out`
+
+**Description:** Consumes package-version tuples along with metadata,
+downloads their source code and generates their call graphs using PyCG.
+
+Example output message (truncated)
+
+```json
+{
+  "payload": {
+    "product": "static-frame",
+    "forge": "PyPI",
+    "generator": "PyCG",
+    "depset": [
+        ...
+    ],
+    "version": "0.2.2",
+    "timestamp": "1548267898",
+    "modules": {
+      "/static_frame/": {
+        "sourceFile": "static_frame/__init__.py",
+        "namespaces": {
+          "0": {
+            "namespace": "/static_frame/",
+            "metadata": {
+              "first": 1,
+              "last": 49
+            }
+          },
+          ...
+        }
+      },
+      ...
+    },
+    "cha": {
+      "249": [242, 200],
+      ...
+    },
+    "graph": {
+      "internalCalls": [
+        [469, 468],
+        ...
+      ],
+      "externalCalls": [
+        [467, "//numpy//numpy.reshape"],
+        ...
+      ]
+    },
+    "metadata": {
+      "loc": 7058,
+      "time_elapsed": 0.89,
+      "max_rss": 36568,
+      "num_files": 12
+    }
+  },
+  "plugin_name": "PyCG",
+  "plugin_version": "0.0.1",
+  "input": {...},
+  "created_at": 1595963242
+}
+```
+
+Example error message (truncated)
+```json
+{
+  "plugin_name": "PyCG",
+  "plugin_version": "0.0.1",
+  "input": {...},
+  "created_at": 1595963614,
+  "err": {
+    "phase": "decompress",
+    "message": ...
+  }
+}
+```
