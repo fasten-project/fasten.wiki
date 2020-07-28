@@ -8,6 +8,8 @@
     - [`fasten.RepoCLoner.*`](#fastenrepocloner)
     - [`fasten.MetadataDBExtension.*`](#fastenmetadatadbextension)
     - [`fasten.GraphDBExtension.*`](#fastengraphdbextension)
+    - [`fasten.pypi_filter.*`](#fastenpypi_filter)
+    - [`fasten.pycg.*`](#fastenpycg)
 
 This page contains information about the organisation of the FASTEN Kafka cluster and the formats of the messages that we write to it.
 
