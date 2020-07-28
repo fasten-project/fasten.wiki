@@ -123,13 +123,15 @@ Here is an example of callable's metadata:
 
 Here is an example of edge's metadata:
 ```json
-{
-    "pc": 0,
+"0": {
     "receiver": "/name.space/SingleSourceToTarget",
     "line": 6,
     "type": "invokestatic"
 }
 ```
+_P.S. Key ("0") is a program counter (`pc`)_
+
+
 More detailed information about this metadata can be found [here](https://github.com/fasten-project/fasten/wiki/Revision-Call-Graph-format#version-2)
 
 
