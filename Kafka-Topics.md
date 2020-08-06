@@ -4,7 +4,7 @@
     - [`fasten.mvn.pkg`](#fastenmvnpkg)
 - [Plugins](#plugin-topics)
     - [`fasten.POMAnalyzer.*`](#fastenpomanalyzer)
-    - [`fasten.OPALV3.*`](#fastenopalv3)
+    - [`fasten.OPAL.*`](#fastenopal)
     - [`fasten.RepoCLoner.*`](#fastenrepocloner)
     - [`fasten.MetadataDBExtension.*`](#fastenmetadatadbextension)
     - [`fasten.GraphDBExtension.*`](#fastengraphdbextension)
@@ -194,11 +194,11 @@ Example error message
 }
 ```
 
-#### `fasten.OPALV3.*`
+#### `fasten.OPAL.*`
 
 **Input:** `fasten.mvn.full.rnd` or `fasten.mvn.pkg`
 
-**Description:** The OPAL v3 plug-in consumes Maven co-ordinates and produces call graphs using the [OPAL](https://www.opal-project.de) call graph generator.
+**Description:** The OPAL plug-in consumes Maven co-ordinates and produces call graphs using the [OPAL](https://www.opal-project.de) call graph generator.
 
 Example output message (`payload` truncated. Full format description is available [here](https://github.com/fasten-project/fasten/wiki/Revision-Call-Graph-format))
 
@@ -234,7 +234,7 @@ Example output message (`payload` truncated. Full format description is availabl
     }
   },
   "created_at": 1594820036478,
-  "plugin_name": "OPALV3"
+  "plugin_name": "OPAL"
 }
 ```
 
@@ -267,7 +267,7 @@ Example error message
     "error":"FileNotFoundException"
   },
   "created_at":1594818677,
-  "plugin_name":"OPALV3"
+  "plugin_name":"OPAL"
 }
 ```
 
