@@ -21,7 +21,7 @@ Depicted below is the E/R diagram of the metadata database schema we have devise
 ### Additional metadata
 **From POM Analyzer**
 
-POM Analyzer extracts a list of dependencies of an artifact, dependencyManagement of that artifact, repository URL, and commit tag of they are present. 
+POM Analyzer extracts a list of dependencies of an artifact, dependencyManagement of that artifact, repository URL, and commit tag, packaging type, project name if they are present, and generates sources URL.
 Each dependency is put into the `dependencies` table with detailed metadata. Here is an example of dependency's metadata:
 ```json
 {
