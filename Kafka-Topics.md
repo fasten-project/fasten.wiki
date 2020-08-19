@@ -18,6 +18,7 @@ This page contains information about the organisation of the FASTEN Kafka cluste
 * Kafka runs on a 3 node cluster, consisting of machines `delft`, `samos` and `goteborg`, on port `9092`. Any client can connect on any of the machines. Zookeeper (a requirement for Kafka) runs on the same machines on port `2181`.
 * Kafka is configured with 2-way replication: each topic partition is replicated on 2 random machines.
 * All contents in the FASTEN Kafka Topics is formatted in JSON.
+* All messages in the FASTEN Kafka Topics contain the entire history of the pipeline, e.g. all records from plugins upstream. 
 * All FASTEN topics are prefixed with `fasten.*`. Do not touch other topics on the same cluster.
 
 #### Things to consider when creating topics
