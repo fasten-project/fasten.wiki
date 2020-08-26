@@ -298,7 +298,9 @@ Example output message (truncated because `dependencyData` is not relevant, only
     "artifactId": "junit",
     "groupId": "junit",
     "version": "4.12",
-    "repoPath": "/j/junit/junit"
+    "repoPath": "/j/junit/junit",
+    "sourcesUrl": "https://repo1.maven.org/maven2/junit/junit/4.12/junit-4.12-sources.jar",
+    "commitTag": ""
   },
   "created_at": 1594820036478,
   "plugin_name": "RepoCloner"
