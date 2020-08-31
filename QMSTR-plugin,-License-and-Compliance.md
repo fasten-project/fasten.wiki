@@ -29,6 +29,8 @@ The FASTEN QMSTR plugin is a tool to integrate the QMSTR license and compliance 
 
 ### Usage 
 
+![Running FASTEN's QMSTR plugin](https://raw.githubusercontent.com/fullsushidev/qmstr/master/doc/static/img/qmstr-plugin.gif)
+
 1. Start the plugin:
 
     ```bash
