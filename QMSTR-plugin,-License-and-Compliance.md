@@ -19,6 +19,8 @@ Currently, [QMSTR](https://github.com/QMSTR/qmstr) is integrated into the FASTEN
 
 ## How to use the FASTEN's QMSTR plugin
 
+
+
 The FASTEN QMSTR plugin is a tool to integrate the QMSTR license and compliance analysis process into FASTEN. It can be triggered by FASTEN's server and also as a standalone plugin with the following instructions:
 
 ### Arguments
@@ -62,7 +64,7 @@ The FASTEN QMSTR plugin is a tool to integrate the QMSTR license and compliance 
 1. Open [localhost:8000/?latest](http://localhost:8000/?latest) in your browser.
 
 1. On Dgraph's server connection page, click on "Continue".
-![Dgraph's connection page](img/dgraph.png "Dgraph's connection page")
+![Dgraph's connection page](https://raw.githubusercontent.com/fasten-project/fasten/3e9ca2e4fabe0ba621dcc2bab2ac0ff7b3662654/analyzer/compliance-analyzer/img/dgraph_login.png)
 
 1. Navigate to the "Console" page.
 
@@ -115,7 +117,7 @@ The FASTEN QMSTR plugin is a tool to integrate the QMSTR license and compliance 
     ```
 
 1. The generated Build Graph should look something like this:
-![Generated build graph from java guava project](img/build_graph.png "Generated build graph")
+![Generated build graph from java guava project](https://raw.githubusercontent.com/fasten-project/fasten/3e9ca2e4fabe0ba621dcc2bab2ac0ff7b3662654/analyzer/compliance-analyzer/img/build_graph.png)
 
 
 
