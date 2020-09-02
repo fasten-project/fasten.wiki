@@ -37,8 +37,7 @@ The FASTEN QMSTR plugin is a tool to integrate the QMSTR license and compliance 
     # Example: from the FASTEN root folder
     mvn clean install exec:java \
       -f analyzer/compliance-analyzer/pom.xml \
-      -Dexec.args="--repository analyzer/compliance-analyzer/dummyKafkaTopic.json \
-      --cluster-credentials path/to/cluster/credentials.json"
+      -Dexec.args="--repository analyzer/compliance-analyzer/dummyKafkaTopic.json --cluster-credentials path/to/cluster/credentials.json"
     ```
 
    This demo simulates a Kafka topic consumption by reading the [`dummyKafkaTopic.json` file](dummyKafkaTopic.json).
