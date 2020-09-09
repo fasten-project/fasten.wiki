@@ -25,6 +25,7 @@ For the first version of D4.1, we concentrate on showcasing the build graph of a
 
 To make this integration happen, QMSTR moved to the cloud: the build graph is being built in the cloud while building the Maven project.
 All these tasks are being performed by different containers.
+A fully-distributed multi-pod architecture is currently under development.
 
 <p align="center">
     <img src="https://raw.githubusercontent.com/wiki/fasten-project/fasten/img/qmstr_cloud_v1.png" width="75%">
