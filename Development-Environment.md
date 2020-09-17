@@ -26,13 +26,9 @@ In order to develop and run the current pipeline of the FASTEN, you need to meet
 # Installation
 In order to test the current pipeline, you need to install the Maven crawler and the FASTEN server which are explained as follows:
 ## Maven crawler
-1. First, clone the project:
+Install the crawler as follows:
 ```
-git clone https://github.com/fasten-project/mvn-crawler.git && cd mvn-crawler/mvncrawler
-```
-2. Build the Docker image of the crawler:
-```
-docker build -t maven_crawler .
+pip install mvncrawler
 ```
 
 ## FASTEN server
@@ -66,11 +62,11 @@ Now everything should be set up and you can run the FASTEN server as described i
 
 # Usage
 This section shows how to generate call graphs using the Maven crawler and the FASTEN server. To do so, follow the below steps:
-1. Run the Docker image of the crawler to extract Maven coordinates (on macOS):
+1. Run the Maven crawler to extract some Maven coordinates:
 ```
-docker run --it maven_crawler --m "https://repo1.maven.org/maven2/" --p "./maven2" --q q_items.txt --c 5 --t maven.packages --h host.docker.internal:9092 --l 25
+mvncrawler --p ./maven/ --q q_items.txt  --t "fasten.mvn.pkg" --c 5 --l 25
 ```
-The above example extracts 25 Maven coordinates. Please check out the crawler's [README](https://github.com/fasten-project/mvn-crawler/tree/master/mvn_crawler#docker) file on how to extract Maven coordinates without limitation or how to run it on Linux.
+The above example extracts 25 Maven coordinates. For more info about usages of the crawler, please check out its [README](https://github.com/fasten-project/mvn-crawler/) file.
 
 2. To start the FASTEN server (on macOS), run its Docker image as follows:
 ```
