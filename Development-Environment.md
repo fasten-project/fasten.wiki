@@ -28,7 +28,7 @@ In order to test the current pipeline, you need to install the Maven crawler and
 ## Maven crawler
 1. First, clone the project:
 ```
-git clone https://github.com/fasten-project/mvn-crawler.git && cd mvn-crawler/mvn_crawler
+git clone https://github.com/fasten-project/mvn-crawler.git && cd mvn-crawler/mvncrawler
 ```
 2. Build the Docker image of the crawler:
 ```
