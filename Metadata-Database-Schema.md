@@ -5,15 +5,15 @@ We decided to use [PostgreSQL](https://www.postgresql.org/docs/12/release-12.htm
 
 # Schema
 Depicted below is the E/R diagram of the metadata database schema we have devised:
-![FASTEN Metadata Database Schema](https://user-images.githubusercontent.com/8766163/88288635-bd6bb980-ccfc-11ea-8ce8-0f47734e6c81.png)
+![FASTEN Metadata Database Schema](https://user-images.githubusercontent.com/8766163/93773151-06b68780-fc20-11ea-8a9e-8166ee80dfc6.png)
 
 ### Explanation
 * The `packages` table contains basic information about the packages/products like the name of the package, forge, repository URL and etc.
 * Each package can have multiple versions, thus the table `package_versions` references `packages` and stores information like version of the package.
 * Each package version can have multiple dependencies to other packages. Therefore table `dependencies` references `package_versions.id` as source package and `packages.id` as a dependent package and has a `version_range` which specifies acceptable versions of dependency.
 * Each `package_version` can have multiple modules in them. For some languages, these modules can be viewed as classes. Thus the table `modules` references `package_versions` and stores such attributes as the namespace of the module, SHA256 hash of the module, timestamp, and metadata about the module in form of JSON. Currently, in a module's metadata, the following attributes are stored: `superClasses` and `superInterfaces`.
-* Each module can consist of multiple methods - callables. Therefore, table `callables` stores reference to `modules`, FASTEN URI of the method, boolean value if this callable is resolved/internal and timestamp with metadata. However, for external callable, a reference to `modules` is -1 which is a default module for all external callables. Thus, when saving the graph, all external callables are inserted in the `callables` table without reference to `modules` and `is_resolved_call` set to _false_.
-* The table `edges` stores the graph's edges. Each edge has a source and target which both reference `callables` table allowing to store both internal and external calls. Each edge also stores some metadata about the call (like if the call invokes a virtual method and etc).
+* Each module can consist of multiple methods - callables. Therefore, table `callables` stores reference to `modules`, FASTEN URI of the method, boolean value if this callable is internal or external, line numbers of the start and the end of the method, timestamp and metadata. However, for external callable, a reference to `modules` is -1 which is a default module for all external callables. Thus, when saving the graph, all external callables are inserted in the `callables` table with -1 as a reference to `modules` and `is_internal_call` set to _false_.
+* The table `edges` stores the graph's edges. Each edge has a source and target which both reference `callables` table allowing to store both internal and external calls. Each edge also stores receiver information (line number, type, and receiver URI) for each call-site in array and metadata.
 * Each module can also contain multiple `files` and one file can contain multiple modules. Therefore this many-to-many relationship is realized by means of `module_contents` table.
 * Each package version also has binary modules for some of the languages. `binary_modules` are very similar to `module`, but they are supposed to store data for binary modules and link to binary files.
 * Similarly to modules, `binary_modules` has many-to-many relationship realized by the `binary_module_contents` table.
@@ -73,6 +73,7 @@ The `dependencyManagement` information is put into the `package_versions.metadat
    "commitTag":"2.5.0",
    "sourcesUrl":"https://repo.maven.apache.org/maven2/junit/junit/4.12/junit-4.12-sources.jar",
    "packagingType":"jar",
+   "parentCoordinate": "",
    "dependencyManagement":{
       "dependencies":[
          {
@@ -100,7 +101,7 @@ The `dependencyManagement` information is put into the `package_versions.metadat
 ```
 **From Metadata Plugin**
 
-Metadata plugin inserts metadata produced by call graph generator and inserts this metadata into the `callables`, `edges` and `modules` tables.
+Metadata plugin inserts metadata produced by the call graph generator and inserts this metadata into the `callables`, and `modules` tables.
 Here is an example of module's metadata:
 ```json
 {
@@ -115,23 +116,9 @@ Here is an example of callable's metadata:
 ```json
 {
     "access": "public",
-    "last": 3,
-    "first": 3,
     "defined": true
 }
 ```
-
-Here is an example of edge's metadata:
-```json
-"0": {
-    "receiver": "/name.space/SingleSourceToTarget",
-    "line": 6,
-    "type": "invokestatic"
-}
-```
-_P.S. Key ("0") is a program counter (`pc`)_
-
-
 More detailed information about this metadata can be found [here](https://github.com/fasten-project/fasten/wiki/Revision-Call-Graph-format#version-2)
 
 
@@ -213,14 +200,26 @@ CREATE TABLE callables
     fasten_uri       TEXT    NOT NULL,
     is_internal_call BOOLEAN NOT NULL,
     created_at       TIMESTAMP,
+    line_start       INTEGER,
+    line_end         INTEGER,
     metadata         JSONB
+);
+
+CREATE TYPE RECEIVER_TYPE AS ENUM ('static', 'dynamic', 'virtual', 'interface', 'special');
+
+CREATE TYPE RECEIVER AS
+(
+    line         INTEGER,
+    type         RECEIVER_TYPE,
+    receiver_uri TEXT
 );
 
 CREATE TABLE edges
 (
-    source_id BIGINT NOT NULL REFERENCES callables (id),
-    target_id BIGINT NOT NULL REFERENCES callables (id),
-    metadata  JSONB  NOT NULL
+    source_id BIGINT     NOT NULL REFERENCES callables (id),
+    target_id BIGINT     NOT NULL REFERENCES callables (id),
+    receivers RECEIVER[] NOT NULL,
+    metadata  JSONB
 );
 
 -- CREATE INDEX CONCURRENTLY package_versions_package_id ON package_versions USING btree (package_id);
