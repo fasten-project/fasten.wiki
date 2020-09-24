@@ -146,7 +146,8 @@ Example output message:
     "packagingType": "jar",
     "projectName": "JUnit",
     "parentCoordinate": "",
-    "date": 1594820036478
+    "date": 1594820036478,
+    "forge": "mvn"
   },
   "created_at": 1594820036478,
   "plugin_name": "POMAnalyzer"
@@ -302,7 +303,9 @@ Example output message (truncated because `dependencyData` is not relevant, only
     "repoPath": "/j/junit/junit",
     "repoUrl": "http://github.com/junit-team/junit/tree/master",
     "sourcesUrl": "https://repo1.maven.org/maven2/junit/junit/4.12/junit-4.12-sources.jar",
-    "commitTag": ""
+    "commitTag": "",
+    "date": 1594820036478,
+    "forge": "mvn"
   },
   "created_at": 1594820036478,
   "plugin_name": "RepoCloner"
