@@ -58,6 +58,8 @@ The analysis and reporting phases are currently being moved to the cloud so that
 
 - [x] The analysis phase utilizes a range of tools to augment the knowledge graph with metadata about the software for example by executing static analysis tools or retrieving information from other data sources. By combining the build graph with the results of the analysis phase, QMSTR can determine accurately what license and authorship metadata is relevant for the package that is finally distributed. It is also able to identify which elements of the source code are tests, examples, or other fragments that do not get distributed and do not affect license and authorship of the distributed package.
 
+    - [ ] Integrate License and Compliance information into FASTEN's Knowledge Base.
+
 - [ ] The reporting phase formats the results in the knowledge graph for a specific need. Creating a package SPDX manifest is done by using a reporter, as is triggering notification or producing CI test results. During the reporting phase, no additional data may be added to the knowledge graph anymore. It is considered frozen.
 
 ### C and Python build graphs
