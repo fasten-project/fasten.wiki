@@ -39,13 +39,22 @@ _The following format describes C products from the Debian ecosystem._
       "alternatives": []
     },
     {
-      "product": "default-mta",
+      "product": "default-mta-alternatives",
       "forge": "debian",
       "architectures": "",
       "constraints": "",
-      "dependency_type": "Suggests",
+      "dependency_type": "Alternatives",
       "is_virtual": true,
       "alternatives": [
+         {
+          "product": "default-mta",
+          "forge": "debian",
+          "architectures": "",
+          "constraints": "",
+          "dependency_type": "Suggests",
+          "is_virtual": true,
+          "alternatives": []
+        },
         {
           "product": "mail-transport-agent",
           "forge": "debian",
@@ -81,44 +90,88 @@ _The following format describes C products from the Debian ecosystem._
     }
   ],
   "graph": {
-    "externalCalls": [
-      [0, "///libc.so;C/printf()"],
-      [0, "///libc.so;C/fread()"],
-      [1, "///libncurse.so;C/endwin()"],
-      [1, "//libc6-dev/;%2Fusr%2Finclude%2Fx86_64-linux-gnu%2Fsys/stat.h;S_ISREG()"]
-    ],
-    "internalCalls": [
-      [1, 0]
-    ]
+    "externalCalls": [[0,3]],
+    "internalCalls": [[0,1]],
+    "resolvedCalls": [[1,2]]
   },
-  "cha": {
-    "binaries": {
-      "mutt": {
-        "/mutt;C/txt2c()": {
-          "id": 0,
-          "files": [
-            "txt2c.c"
-          ],
-          "metadata": {
-            "access": "public",
-            "defined": true,
-            "first": "109",
-            "last": "116"
+  "functions": {
+    "internal": {
+      "binaries": {
+        "mutt": {
+          "methods": {
+            "0": {
+              "metadata": {
+                "access": "public",
+                "defined": true,
+                "first": "77",
+                "last": "95"
+              },
+              "uri": "/mutt;C/txt2c()",
+              "files": ["util.c"]
+            }
           }
-        },
+        }
+      },
+      "static_functions": {
+        "methods": {
+          "1": {
+            "metadata": {
+              "access": "static",
+              "defined": true,
+              "first": "71",
+              "last": "235"
+            },
+            "uri": "/;./mutt.c;choose_modules()",
+            "files": ["mutt.c"]
+          }
+        }
       }
     },
-    "static_functions": {
-      "/;./addrbook.c;RSORT()": {
-        "id": 1,
-        "files": [
-          "addrbook.c"
-        ],
-        "metadata": {
-          "access": "static",
-          "defined": true,
-          "first": "11",
-          "last": "17"
+    "external": {
+      "products": {
+        "libncursesw6-dev": {
+          "methods": {
+            "2": {
+              "metadata": {
+                "access": "public",
+                "defined": false,
+                "first": "33",
+                "last": "39"
+              },
+              "uri": "//libncursesw6-dev/libncursesw6.a;C/di_system_init()",
+              "files": ["/usr/include/libncursesw6/system/utils.h"]
+            }
+          }
+        }
+      },
+      "undefined": {
+        "methods": {
+          "3": {
+            "metadata": {
+              "access": "public",
+              "defined": true,
+              "first": "255",
+              "last": "266"
+            },
+            "uri": "///libc.so;C/fgets()",
+            "files": ["/usr/include/x86_64-linux-gnu/bits/stdio2.h"]
+          }
+        }
+      },
+      "static_functions": {
+        "libncursesw6-dev": {
+          "methods": {
+            "14": {
+              "metadata": {
+                "access": "static",
+                "defined": true,
+                "first": "105",
+                "last": "108"
+              },
+              "uri": "//libncursesw6-dev/;%2Fusr%2Finclude%2Flibncursesw6/client.h;capb()",
+              "files": ["/usr/include/libncursesw6/client.h"]
+            }
+          }
         }
       }
     }
@@ -146,42 +199,36 @@ Code Fragment 1: A simple example of JSON storage for C revisions.
 **Timestamp:** A timestamp related to this revision, in UNIX time
 (seconds from the Unix epoch).
 
-**depset:** An array of JSON objects representing the 
+**depset:** An array of JSON objects representing the
 [binary dependencies](https://www.debian.org/doc/debian-policy/ch-relationships.html)
 of a revision. The format of a dependency object is described after this list.
 
-**build\_depset:** An array of JSON objects representing the 
+**build\_depset:** An array of JSON objects representing the
 [build dependencies](https://www.debian.org/doc/debian-policy/ch-customized-programs.html#s-arch-spec)
  of a revision. The format of a dependency object is described after this list.
 
 **undeclared\_depset:** Products related to functions found in the _Graph_
 and are not included in _depset_ or _build depset_. Usually, these products
-are included in 
+are included in
 [Debian essentials](https://www.debian.org/doc/manuals/debian-faq/pkg-basics.en.html#priority).
 
-**Graph:** An object containing a list of internal and external calls. Each
-internal call is a list of integers that represents a call using the IDs of
-source and target method, both of which belong to the analyzed product.
-IDs are available in the **cha**. Each external call is a list of strings.
-The first string represents the ID of the source method, whereas the second
-string is a Fasten URI of an external callable.
+**Graph:** An object containing a list of `internalCalls`, `externalCalls`, and `resolvedCalls`.
 
-**CHA:** an object with three keys. The first one, called `"binaries"`, contains the executables and the libraries of the revision as keys, and a map containing FASTEN URIs of current revision as keys and type objects as values. A type object is composed of a key **id** (an integer), and a key **files** that is associated with a list of filenames. The second one, called `"static_functions"`, contains a map with all the static functions of the revision in FASTEN URI format as keys and type objects as values. The third one, called `"metadata"` and contains extra information about functions. Specifically, it has four keys; (1) access (i.e., public or static), (2) first (i.e., first line number of function), (3) last (i.e., last line number of function), (4) defined (i.e. whether the call graph generator has detect the definition of the function). 
+**functions:** an object with two keys. The first one, called `"internal"`, contains two other keys; `"binaries"` and `"static_functions"`. The `"binaries"` key contains all the binaries that are included in the analyzed revision. Each binary contains the functions that are defined in it. The `"static_functions"` key contains the static functions defined in the analyzed revision. The seond one called `"external"` has three keys. `"products"` which contains methods defined in statically linked libraries provided by the dependencies, `"undefined"` which includes all the dynamic functions, and `"static_functions"`. Each function declaration is composed of a key **uri**, a key **files** that is associated with a list of filenames, and a third one called **metadata** that contains extra information about functions. Specifically, it has four keys; (1) access (i.e., public or static), (2) first (i.e., first line number of function), (3) last (i.e., last line number of function), (4) defined (i.e. whether the call graph generator has detect the definition of the function).
 
 **Dependency objects:** Dependency objects are JSON objects that composed the depsets of a revision. This format is designed for Debian dependencies. Each object has:
 
 * Key **product**
 * Key **forge**
-* Key **architecture** which consisting of a list of 
+* Key **architecture** which consisting of a list of
 [Debian architectures](https://www.debian.org/doc/debian-policy/ch-customized-programs.html#s-arch-spec)
-* Key **constraints** that contains a string with the constraint of the version for this dependency in the 
+* Key **constraints** that contains a string with the constraint of the version for this dependency in the
 [maven format](https://docs.oracle.com/middleware/1212/core/MAVEN/maven_version.htm#CJHDEHAB)
-* Key **dependency\_type** that for binary dependencies can take one of the following values; Depends, Recommends, Suggests, Enhances, Pre-Depends.
+* Key **dependency\_type** that for binary dependencies can take one of the following values; Depends, Recommends, Suggests, Enhances, Pre-Depends, Alternatives.
 Whereas for build dependencies, one of; Build-Depends, Build-Depends-Indep, Build-Depends-Arch, Built-Using.
-* Key **is\_virtual**, which takes a boolean value to declare if a dependency is 
+* Key **is\_virtual**, which takes a boolean value to declare if a dependency is
 [virtual](https://www.debian.org/doc/manuals/debian-faq/ch-pkg_basics.en.html#s-virtual) or not.
-* Key **alternatives** that has associated an array of other **dependency** objects if this dependency has [alternatives](https://www.debian.org/doc/debian-policy/ch-relationships.html). 
-Note that the dependency that has a list of alternatives is the highest priority alternative.
+* Key **alternatives** that has associated an array of other **dependency** objects if this dependency has [alternatives](https://www.debian.org/doc/debian-policy/ch-relationships.html).
 
 ## Java
 
