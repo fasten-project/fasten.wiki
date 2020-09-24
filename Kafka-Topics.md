@@ -5,7 +5,7 @@
 - [Plugins](#plugin-topics)
     - [`fasten.POMAnalyzer.*`](#fastenpomanalyzer)
     - [`fasten.OPAL.*`](#fastenopal)
-    - [`fasten.RepoCLoner.*`](#fastenrepocloner)
+    - [`fasten.RepoCloner.*`](#fastenrepocloner)
     - [`fasten.MetadataDBExtension.*`](#fastenmetadatadbextension)
     - [`fasten.GraphDBExtension.*`](#fastengraphdbextension)
     - [`fasten.pypi_filter.*`](#fastenpypi_filter)
