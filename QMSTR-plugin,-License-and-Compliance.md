@@ -18,7 +18,7 @@ While the build graph isn’t trivial, the construction and analysis of it are v
 QMSTR was born as a command-line tool to be launched locally.\
 This, however, did not align with the ultimate purpose of integrating FASTEN in CI/CD pipelines (§§ 4.1 4.3.2, D6.3).
 
-# QMSTR/FASTEN integration: first version
+# QMSTR/FASTEN integration: first version (build graph)
 
 QMSTR has been integrated into FASTEN's toolchain as a dependency and can be launched through its dedicated plugin.\
 For the first version of D4.1, we concentrate on showcasing the build graph of any Maven project.
@@ -37,15 +37,28 @@ The FASTEN QMSTR plugin is triggered by the FASTEN server; however, it can also 
     <img src="https://raw.githubusercontent.com/fullsushidev/qmstr/master/doc/static/img/qmstr-plugin.gif">
 </p>
 
+# QMSTR/FASTEN integration: [second version](https://github.com/fasten-project/fasten/pull/78) (analysis)
+
+The License and Compliance plugin now also analyzes Maven projects using [scancode](https://github.com/nexB/scancode-toolkit).\
+As a result of this phase, our graph database is augmented with licence and compliance information.
+
+<p align="center">
+        <img src="https://github.com/endocode/qmstr/blob/feature/self-contained-modules/deploy/img/graph.png?raw=true" alt="Generated Build Graph example"/>
+</p>
+
+The left part of the graph consists in the usual build graph, having in this case a single (Java) package node in green as the central node. License and compliance information is on the right, having the analyzer node in pink right in the middle.
+
+This was part of deliverable 4.2 "_Detection of license obligations and metadata and application to the call graphs_".
+
 # Next steps
 
 ### MVP: remaining phases
 
 The analysis and reporting phases are currently being moved to the cloud so that QMSTR can run to completion.
 
-- The analysis phase utilizes a range of tools to augment the knowledge graph with metadata about the software for example by executing static analysis tools or retrieving information from other data sources. By combining the build graph with the results of the analysis phase, QMSTR can determine accurately what license and authorship metadata is relevant for the package that is finally distributed. It is also able to identify which elements of the source code are tests, examples, or other fragments that do not get distributed and do not affect license and authorship of the distributed package.
+- [x] The analysis phase utilizes a range of tools to augment the knowledge graph with metadata about the software for example by executing static analysis tools or retrieving information from other data sources. By combining the build graph with the results of the analysis phase, QMSTR can determine accurately what license and authorship metadata is relevant for the package that is finally distributed. It is also able to identify which elements of the source code are tests, examples, or other fragments that do not get distributed and do not affect license and authorship of the distributed package.
 
-- The reporting phase formats the results in the knowledge graph for a specific need. Creating a package SPDX manifest is done by using a reporter, as is triggering notification or producing CI test results. During the reporting phase, no additional data may be added to the knowledge graph anymore. It is considered frozen.
+- [ ] The reporting phase formats the results in the knowledge graph for a specific need. Creating a package SPDX manifest is done by using a reporter, as is triggering notification or producing CI test results. During the reporting phase, no additional data may be added to the knowledge graph anymore. It is considered frozen.
 
 ### C and Python build graphs
 
