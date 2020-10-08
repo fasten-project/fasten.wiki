@@ -1,6 +1,4 @@
-# API endpoints for Maven projects
-
-## Packages and package versions
+### Packages and package versions
 
 | Resource | Method | Req. body | Query params | Response codes | Response body | Notes |
 |-|-|-|-|-|-|-|
@@ -13,7 +11,7 @@
 | `/mvn/packages/{pkg}/{pkg_ver}/vulnerabilities` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li></ul> | `callables:metadata` | — |
 -->
 
-## Dependencies
+### Dependencies
 
 | Resource | Method | Req. body | Query params | Response codes | Response body | Notes |
 |-|-|-|-|-|-|-|
@@ -22,7 +20,7 @@
 | `/mvn/packages/{pkg}/{pkg_ver}/deps` | `GET` | — | `limit`: `integer`, `offset`: `integer`, `resolve`: `dateTime` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`400`: Invalid timestamp</li><li>`404`: Package not found</li><li>`404`: Package version not found</li></ul> | ? | Depends on `/mvn/packages/{pkg}/{pkg_ver}/callgraph`. |
 -->
 
-## Modules
+### Modules
 
 | Resource | Method | Req. body | Query params | Response codes | Response body | Notes |
 |-|-|-|-|-|-|-|
@@ -30,7 +28,7 @@
 | `/mvn/packages/{pkg}/{pkg_ver}/modules/{namespace}/metadata` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li><li>`404`: Module namespace not found</li></ul> | `modules:metadata` | — |
 | `/mvn/packages/{pkg}/{pkg_ver}/modules/{namespace}/files` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li><li>`404`: Module namespace not found</li></ul> | `files:*` | — |
 
-## Binary Modules
+### Binary Modules
 
 | Resource | Method | Req. body | Query params | Response codes | Response body | Notes |
 |-|-|-|-|-|-|-|
@@ -38,7 +36,7 @@
 | `/mvn/packages/{pkg}/{pkg_ver}/binary-modules/{binary}/metadata` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li><li>`404`: Binary name not found</li></ul> | `binary_modules:metadata` | — |
 | `/mvn/packages/{pkg}/{pkg_ver}/binary-modules/{binary}/files` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li><li>`404`: Binary name not found</li></ul> | `files:*` | — |
 
-## Callables
+### Callables
 
 Callable ID = module ID (package version) + FASTEN URI + other
 
@@ -51,13 +49,13 @@ Callable ID = module ID (package version) + FASTEN URI + other
 | `/mvn/packages/{pkg}/{pkg_ver}/{fasten_uri}/vulnerabilities` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li><li>`404`: FASTEN URI not found</li></ul> | `callables:metadata` | Vulnerabilities only. |
 -->
 
-## Edges
+### Edges
 
 | Resource | Method | Req. body | Query params | Response codes | Response body | Notes |
 |-|-|-|-|-|-|-|
 | `/mvn/packages/{pkg}/{pkg_ver}/edges` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li></ul> | `edges:*` | Edge IDs not stored in graph DB, hence SQL query is needed. |
 
-## Files
+### Files
 
 | Resource | Method | Req. body | Query params | Response codes | Response body | Notes |
 |-|-|-|-|-|-|-|
