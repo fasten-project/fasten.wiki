@@ -1,3 +1,9 @@
+### Links
+
+- [Branch](https://github.com/fasten-project/fasten/tree/kbapi)
+- [Documentation](https://github.com/fasten-project/fasten/blob/kbapi/analyzer/restapi-plugin/README.md)
+- [(Draft) PR](https://github.com/fasten-project/fasten/pull/80)
+
 ### Packages and package versions
 
 | Done | Resource | Method | Req. body | Query params | Response codes | Response body | Notes |
