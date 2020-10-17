@@ -380,7 +380,7 @@ Code Fragment 2: A simple example of version `2` JSON storage for a JAVA revisio
 In this version, we add a `node` field that shows the total number of nodes in this RevisionCallGraph. We describe other new features added as follows:
 
 **cha** These features are added to the cha of the version `2`:
-  * Types are divided into `internalTypes`, `externalTypes` and `resolvedTypes`. Internals and externals indicate the classes that are declared in the current revision or libraries of the current revision, but resolvedTypes are the types that are the result of the stitching algorithm. In the other world, resolvedTypes are the externalTypes that are resolved after the stitching is done;
+  * Types are divided into `internalTypes`, `externalTypes` and `resolvedTypes`. Internals and externals indicate the classes that are declared in the current revision or libraries of the current revision, but resolvedTypes are the types that are the result of the stitching algorithm. In other words, resolvedTypes are the `externalTypes` that are resolved after the stitching is done;
   * External nodes are indexed the same as internal nodes. This results in a uniform representation of all nodes as opposed to using `//` for external nodes (previous approach). This feature also helps us to capture callbacks from the library revisions;
   * `metadata` per node is added:
     - `first` is the first line number of the method;
