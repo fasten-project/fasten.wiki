@@ -105,6 +105,36 @@ kafka-consumer-groups --bootstrap-server delft:9092 --describe --group my-consum
 Replace the `my-consumer-group` with the name of your consumer group.
 
 ## Resetting the offsets of a consumer group
+
+#### Resetting to a particular offset value
+First, we need to find latest message that was successfully processed. We do so by analysing the latest 
+messages in all partitions of the output topic. As per FASTEN requirements, this will contain portions
+of the input message.
+
+`kafkacat -C -q -b delft:9092 -t <output_topic> -o -1 -e -f '%p %o %T %s\n'|sort -r -k3|tail -n 1`
+
+We can then serially scan the topic we want to reset the index for for a unique
+characteristic of the latest output message. 
+
+`kafkacat -C -q -b delft:9092 -t input_topic  -f '%p %o %T %s\n' |grep ...`
+
+This will give us the partition, offset and timestamp of the message we want to reset out offsets to.
+
+```
+75 12626 1601626238839 {"input":{"date":1481642191, ....
+```
+
+The third value is a UTC-based ms-resolution timestamp. This needs to be
+converted to the following format: `yyyy-MM-ddTHH:mm:ss.xxx`
+
+Then we can run the following on our consumer group
+
+`kafka-consumer-groups --bootstrap-server delft:9092 --group <consumer_group> --reset-offsets --all-topics --to-datetime <ts>`
+
+For extra confidence, we can look up the partition-offset number to be exactly
+the same as the ones identified by grepping above.
+
+#### Resetting offsets to the beginning
 ```
 kafka-consumer-groups --bootstrap-server delft:9092  --reset-offsets --to-earliest --group my-consumer-group --topic my-topic --execute
 ```
