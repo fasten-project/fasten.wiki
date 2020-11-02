@@ -1,11 +1,7 @@
-### Links
-
-- [Branch](https://github.com/fasten-project/fasten/tree/kbapi)
-- [Documentation](https://github.com/fasten-project/fasten/blob/kbapi/analyzer/restapi-plugin/README.md)
-- [(Draft) PR](https://github.com/fasten-project/fasten/pull/80)
-
 # ToC
 
+- [Getting started](#getting-started)
+    - [Useful links](#useful-links)
 - [Endpoints](#endpoints)
     - [Packages and package versions](#packages-and-package-versions)
     - [Dependencies](#dependencies)
@@ -14,6 +10,16 @@
     - [Callables](#callables)
     - [Edges](#edges)
     - [Files](#files)
+
+# Getting started
+
+Take a look at the [documentation](https://github.com/fasten-project/fasten/blob/kbapi/analyzer/restapi-plugin/README.md) to see how to launch the REST server.
+
+### Useful links
+
+- [Branch](https://github.com/fasten-project/fasten/tree/kbapi)
+- [Documentation](https://github.com/fasten-project/fasten/blob/kbapi/analyzer/restapi-plugin/README.md)
+- [(Draft) PR](https://github.com/fasten-project/fasten/pull/80)
 
 # Endpoints
 
