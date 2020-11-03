@@ -20,6 +20,7 @@ This page describes essential and useful commands for Kafka, Docker and Kubernet
   - [Starting a Docker container](#starting-a-docker-container)
   - [Tagging a Docker image](#tagging-a-docker-image)
   - [Pushing a Docker image](#pushing-a-docker-image)
+  - [Removing a Docker image](#removing-a-docker-image)
   - [Viewing logs of a Docker container](#viewing-logs-of-a-docker-container)
   - [Viewing the resource usage of a Docker container](#viewing-the-resource-usage-of-a-docker-container)
   - [Using Bash inside a Docker container](#using-bash-inside-a-docker-container)
@@ -215,6 +216,12 @@ If you want to publish your docker image on [Dockerhub](https://hub.docker.com/)
 docker push yourhubusername/image-name
 ```
 Replace the `yourhubusername` and `image-name` with your username on Dockerhub and the name of your Docker image, respectively. Note that you have to tag your docker image before pushing it to the Dockerhub.
+
+## Removing a Docker image
+```
+docker rmi -f image-id
+```
+Replace `image-id` with the ID of the Docker image that you want to remove.
 
 ## Viewing logs of a Docker container
 ```
