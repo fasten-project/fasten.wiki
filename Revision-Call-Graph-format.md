@@ -402,6 +402,8 @@ In this version, we add a `node` field that shows the total number of nodes in t
 
 ## Python
 
+### Version 1
+
 ```
 
     "product": "foo",
@@ -526,3 +528,98 @@ and the destination is an external FASTEN URI.
 
 **timestamp**: A timestamp related to this revision,
 in UNIX time (seconds from the Unix epoch).
+
+### Version 2
+
+```
+{
+  "product": "foo",
+  "forge": "PyPI",
+  "nodes": 7,
+  "generator": "PyCG",
+  "depset": [
+    {"product": "a", "forge": "PyPI", "constraints": ["[1.2..1.5]", "[2.3..]"]},
+    {"product": "b", "forge": "PyPI", "constraints": ["[2.0.1]"]}
+  ],
+  "version": "3.10.0.7",
+  "modules": {
+    "internal": {
+      "/module.name/": {
+        "sourceFile": "module/name.py",
+        "namespaces": {
+          "0": {
+            "namespace": "/module.name/",
+            "metadata": {
+              "first": 1
+            }
+          },
+          "1": {
+            "namespace": "/module.name/Cls",
+            "metadata": {
+              "first": 4,
+              "superClasses": ["/other.module/Parent", "//external//external.package.SomeClass"]
+            }
+          },
+          "2": {
+            "namespace": "/module.name/Cls.func()",
+            "metadata": {
+              "first": 9
+            }
+          }
+        }
+      },
+      "/other.module/": {
+        "sourceFile": "other/module.py",
+        "namespaces": {
+          "3": {
+            "namespace": "/other.module/",
+            "metadata": {
+              "first": 1
+            }
+          },
+          "4": {
+            "namespace": "/other.module/Parent",
+            "metadata": {
+              "first": 3,
+              "superClasses": ["//external//external.package.SomeClass"]
+            }
+          }
+        }
+      }
+    },
+    "external": {
+      "external": {
+        "sourceFile": "",
+        "namespaces": {
+          "5": {
+            "namespace": "//external//external.package.SomeClass",
+            "metadata": {}
+          },
+          "6": {
+            "namespace": "//external//external.package.method",
+            "metadata": {}
+          }
+        }
+      }
+    }
+  },
+  "graph": {
+    "internalCalls": [
+      ["0","1",{}],
+      ["0","2",{}]
+    ],
+    "externalCalls": [
+      ["2","6",{}]
+    ],
+    "resolvedCalls": []
+  },
+  "timestamp": 123
+}
+```
+
+In version 2, the following updates were made:
+
+- Added **resolvedCalls** key.
+- Graph calls now contain an object which can be used to stored additional data related to the call.
+- The **cha** key is removed and the data it stored is incorporated into the metadata for a callable.
+- Split **modules** items to internal and external.
