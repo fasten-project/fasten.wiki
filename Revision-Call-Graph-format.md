@@ -421,19 +421,22 @@ In this version, we add a `node` field that shows the total number of nodes in t
                 "0": {
                     "namespace": "/module.name/",
                     "metadata": {
-                        "first": 1
+                        "first": 1,
+                        "last": 12
                     }
                 },
                 "1": {
                     "namespace": "/module.name/Cls",
                     "metadata": {
-                        "first": 4
+                        "first": 4,
+                        "last": 12
                     }
                 },
                 "2": {
                     "namespace": "/module.name/Cls.func()",
                     "metadata": {
-                        "first": 9
+                        "first": 9,
+                        "last": 12
                     }
                 }
             }
@@ -444,13 +447,15 @@ In this version, we add a `node` field that shows the total number of nodes in t
                 "3": {
                     "namespace": "/other.module/",
                     "metadata": {
-                        "first": 1
+                        "first": 1,
+                        "last": 5
                     }
                 },
                 "4": {
                     "namespace": "/other.module/Parent",
                     "metadata": {
-                        "first": 3
+                        "first": 3,
+                        "last": 5
                     }
                 }
             }
@@ -550,20 +555,23 @@ in UNIX time (seconds from the Unix epoch).
           "0": {
             "namespace": "/module.name/",
             "metadata": {
-              "first": 1
+              "first": 1,
+              "last": 12
             }
           },
           "1": {
             "namespace": "/module.name/Cls",
             "metadata": {
               "first": 4,
+              "last": 12
               "superClasses": ["/other.module/Parent", "//external//external.package.SomeClass"]
             }
           },
           "2": {
             "namespace": "/module.name/Cls.func()",
             "metadata": {
-              "first": 9
+              "first": 9,
+              "last": 12
             }
           }
         }
@@ -574,13 +582,15 @@ in UNIX time (seconds from the Unix epoch).
           "3": {
             "namespace": "/other.module/",
             "metadata": {
-              "first": 1
+              "first": 1,
+              "last": 5
             }
           },
           "4": {
             "namespace": "/other.module/Parent",
             "metadata": {
               "first": 3,
+              "last": 5,
               "superClasses": ["//external//external.package.SomeClass"]
             }
           }
