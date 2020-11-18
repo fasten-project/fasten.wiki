@@ -97,7 +97,7 @@ Similar to LocalMerger one needs to provide dependency set for merger and artifa
 var databaseMerger = new DatabaseMerger(depSet, dbContext, rocksDao);
 var mergedDirectedGraph = databaseMerger.mergeWithCHA(artifact);
 ```
-Note that DBMerger works with Maven coordinates instead of ERCG objects. So the depSet is a `List<String>` in which each String is a `groupId:artifactId:version` (e.g. `org.digidoc4j:digidoc4j:1.0.7.beta.2`). `artifact` is also a String specifying the maven coordinate of the artifact to resolve.
+Note that DBMerger works with Maven coordinates instead of ERCG objects. So the `depSet` is a `List<String>` in which each String is a `groupId:artifactId:version` (e.g. `org.digidoc4j:digidoc4j:1.0.7.beta.2`). `artifact` is also a String specifying the maven coordinate of the artifact to resolve. Also, the output of the DBMerge is a `DirectedGraph` including the GlobalIDs of nodes stored in the GraphDB.
 
 # Integration of Stitching and Resolution
 Currently, both resolution and stitching for Java are available in the `develop` branch.
