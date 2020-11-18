@@ -1,5 +1,44 @@
 # Dependency Graph Resolution
+Maven ecosystem-wide dependency graph is used in order to resolve all (transitive) dependencies and dependents of any Maven artifact.
 
+**NB!** Dependency graph is quite big and requires a lot of RAM. It is better to run everything listed below on a machine which has more than 16GB of RAM (32GB should be enough).
+
+## Building the dependency graph
+The global dependency graph is built in the `DependencyGraphBuilder` class in `core/maven`.
+In order to build a dependency graph, create an instance of this class and call `buildDependencyGraph(...)` method:
+```java
+var dbContext = PostgresConnector.getDSLContext("jdbc:postgresql://localhost:5432/fasten_java", "fastenro");
+var graphBuilder = new DependencyGraphBuilder();
+var dependencyGraph = graphBuilder.buildDependencyGraph(dbContext);
+```
+Then the `dependencyGraph` can be used for any kinds of analyses or resolutions.
+**NB!** When running the code, don't forget to add the environmental variable `PGPASSWORD=fasten` to provide a password for the database connection.
+
+## Resolution using dependency graph
+In order to resolve all (transitive) dependencies, use `GraphMavenResolver` class which is also in the `core/maven` and call method `resolveFullDependencySet(...)`:
+```java
+var graphResolver = new GraphMavenResolver();
+var dependencySet = graphResolver.resolveFullDependencySet(group, artifact, version, timestamp, scopes, dbContext, filterOptional, filterScopes, filterExclusions);
+// Arguments:
+// group - groupId of the artifact to resolve
+// artifact - artifactId of the artifact to resolve
+// version - version of the artifact to resolve
+// timestamp - a timestamp to filter the dependency graph to remove all artifacts which were released later than the given timestamp. Use `-1` to disable timestamp filtering.
+// scopes - list of scopes for filtering. All artifacts whose scopes are not on the list will be removed from the dependency graph. Only artifacts with scopes that are on the provided list will remain.
+// dbContext - database connection context. Can be acquired the same way in previous code snippet (`var dbContext = PostgresConnector.getDSLContext("jdbc:postgresql://localhost:5432/fasten_java", "fastenro");`).
+// filterOptional - a boolean for whether to filter out optional dependencies or not
+// filterScopes - a boolean for whether to filter out by scopes (a list which was provided earlier) or not.
+// filterExclusions - a boolean for whether to filter out excluded dependencies or not.
+```
+The same class contains a method for resolving all (transitive) dependents called `resolveFullDependentsSet(...)` and takes the same arguments as dependency resolution.
+**NB!** All kinds of filtering have not been optimized yet and take a lot of time to execute. For faster results avoid filtering.
+
+## Online resolution
+If the database is not available then online resolution can be used for resolving dependencies. It downloads POM file of the given artifact, then runs `mvn dependency:list` and parses the output. Here is how it can be used:
+```java
+var mavenResolver = new MavenResolver();
+var depedendencySet = mavenResolver.resolveFullDependencySetOnline(groupId, artifactId, version);
+```
 
 # Stitching
 
