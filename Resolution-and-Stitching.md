@@ -70,7 +70,7 @@ This provides flexibility not to Stitch everything present in the dependency set
 
  
 There are two options currently available for Stitching the Revision Call Graphs,
-First Option wors with RCG objects which we have already stored as serialized Jsons in FASTEN servers,
+First Option works with RCG objects which we have already stored as serialized Jsons in FASTEN servers,
 and the second option uses the information available in the Graph and Metadata database.
 The Java implementation is available in the develop branch.
 
