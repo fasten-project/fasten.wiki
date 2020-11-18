@@ -80,6 +80,7 @@ In order to do the Stitching for an `ExtendedRevisionJavaCallGraph` object `A` (
 var localMerger = new LocalMerger(D);
 var mergedA = localMerger.mergeWithCHA(A);
 ```
+`mergeA` is an `ExtendedRevisionJavaCallGraph` object similar to A but the resolved section of this object is filled with the correct edges that can happen between A and its libraries in the context of D.
 
 ## Database Stitching
 
