@@ -1,7 +1,7 @@
 # Dependency Graph Resolution
 Maven ecosystem-wide dependency graph is used in order to resolve all (transitive) dependencies and dependents of any Maven artifact.
 
-**NB!** Dependency graph is quite big and requires a lot of RAM. It is better to run everything listed below on a machine which has more than 16GB of RAM (32GB should be enough).
+**NB!** Dependency graph is quite big and requires a lot of RAM. It is better to run everything listed below on a machine which has more than 16 GB of RAM (32 GB should be enough).
 
 ## Building the dependency graph
 The global dependency graph is built in the `DependencyGraphBuilder` class in `core/maven`.
@@ -50,7 +50,7 @@ var depedendencySet = mavenResolver.resolveFullDependencySetOnline(groupId, arti
 
 # Stitching
 
-## Defenition
+## Definition
 Let's assume that we have dependency set D = {A,B,C}. 
 If we have the isolated call graphs for A, B, and C then we can Stitch them with respect to D.
 Precomputed FASTEN call graphs (RCGs, ERCGs, etc..) all have a section that indicates the calls going outside of the package.
@@ -70,12 +70,12 @@ This provides flexibility not to Stitch everything present in the dependency set
 
  
 There are two options currently available for Stitching the Revision Call Graphs,
-First Option works with RCG objects which we have already stored as serialized Jsons in FASTEN servers,
+First Option works with RCG objects which we have already stored as serialized JSONs in FASTEN servers,
 and the second option uses the information available in the Graph and Metadata database.
 The Java implementation is available in the develop branch.
 
 ## RCG Object Stitching
-In order to do the Stitching for an `ExtendedRevisionJavaCallGraph` object `A` (example above) with respect to D (`List<ExtendedRevisionJavaCallGraph>`) one need to first instantiate the merger (LocalMerger) object using D and then merge the desired CG object (in this case A) as follows:
+In order to do the Stitching for an `ExtendedRevisionJavaCallGraph` object `A` (example above) with respect to D (`List`) one need to first instantiate the merger (LocalMerger) object using D and then merge the desired CG object (in this case A) as follows:
 
 ```java
 var localMerger = new LocalMerger(D);
@@ -97,7 +97,7 @@ Similar to LocalMerger one needs to provide dependency set for merger and artifa
 var databaseMerger = new DatabaseMerger(depSet, dbContext, rocksDao);
 var mergedDirectedGraph = databaseMerger.mergeWithCHA(artifact);
 ```
-Note that DBMerger works with Maven coordinates instead of ERCG objects. So the `depSet` is a `List<String>` in which each String is a `groupId:artifactId:version` (e.g. `org.digidoc4j:digidoc4j:1.0.7.beta.2`). `artifact` is also a String specifying the maven coordinate of the artifact to resolve. Also, the output of the DBMerge is a `DirectedGraph` including the GlobalIDs of nodes stored in the GraphDB.
+Note that DBMerger works with Maven coordinates instead of ERCG objects. So the `depSet` is a `List` in which each String is a `groupId:artifactId:version` (e.g. `org.digidoc4j:digidoc4j:1.0.7.beta.2`). `artifact` is also a String specifying the maven coordinate of the artifact to resolve. Also, the output of the DBMerge is a `DirectedGraph` including the GlobalIDs of nodes stored in the GraphDB.
 
 # Integration of Stitching and Resolution
 Currently, both resolution and stitching for Java are available in the `develop` branch.
@@ -121,6 +121,7 @@ var rocksDao = RocksDBConnector.createReadOnlyRocksDBAccessObject("path/to/graph
 // Obtain and merge call graphs
 var databaseMerger = new DatabaseMerger(depCoordinates, dbContext, rocksDao);
 for (final var artifact : depCoordinates) {
-    var mergedDirectedGraph = databaseMerger.mergeWithCHA(artifact);
+ var mergedDirectedGraph = databaseMerger.mergeWithCHA(artifact);
+
 }
 ```
