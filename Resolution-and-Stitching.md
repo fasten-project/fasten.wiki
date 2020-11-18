@@ -83,6 +83,12 @@ var mergedA = localMerger.mergeWithCHA(A);
 `mergeA` is an `ExtendedRevisionJavaCallGraph` object similar to A but the resolved section of this object is filled with the correct edges that can happen between A and its libraries in the context of D.
 
 ## Database Stitching
+Similar to the previous example one needs to use a merger (DatabaseMerger) instance in order to perform Stitching. This merger also needs `dbContext`, and `rocksDao` to work:
+```java
+var dbContext = PostgresConnector.getDSLContext("DBUrl","DBUser");
+var rocksDao = RocksDBConnector.createReadOnlyRocksDBAccessObject("GaphDBDir”);
+```
+
 
 
 # Integration of Stitching and Resolution
