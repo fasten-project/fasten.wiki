@@ -120,6 +120,6 @@ var rocksDao = RocksDBConnector.createReadOnlyRocksDBAccessObject("path/to/graph
 
 // Obtain and merge call graphs
 var databaseMerger = new DatabaseMerger(depCoordinates, dbContext, rocksDao);
-var mergedDirectedGraph = databaseMerger.mergeWithCHA("groupId:artifactId:version");
+var mergedDirectedGraph = databaseMerger.mergeWithCHA(groupId + ":" + artifactId + ":" + version);
 
 ```
