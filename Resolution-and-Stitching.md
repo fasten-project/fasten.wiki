@@ -75,21 +75,29 @@ and the second option uses the information available in the Graph and Metadata d
 The Java implementation is available in the develop branch.
 
 ## RCG Object Stitching
-In order to do the Stitching for an `ExtendedRevisionJavaCallGraph` object `A` (example above) with respect to D (`List<ExtendedRevisionJavaCallGraph>`) one need to first instantiate the merger object using D and then merge the desired CG object (in this case A) as follows:
+In order to do the Stitching for an `ExtendedRevisionJavaCallGraph` object `A` (example above) with respect to D (`List<ExtendedRevisionJavaCallGraph>`) one need to first instantiate the merger (LocalMerger) object using D and then merge the desired CG object (in this case A) as follows:
+
 ```java
 var localMerger = new LocalMerger(D);
 var mergedA = localMerger.mergeWithCHA(A);
 ```
+
 `mergeA` is an `ExtendedRevisionJavaCallGraph` object similar to A but the resolved section of this object is filled with the correct edges that can happen between A and its libraries in the context of D.
 
 ## Database Stitching
 Similar to the previous example one needs to use a merger (DatabaseMerger) instance in order to perform Stitching. This merger also needs `dbContext`, and `rocksDao` to work:
+
 ```java
 var dbContext = PostgresConnector.getDSLContext("DBUrl","DBUser");
 var rocksDao = RocksDBConnector.createReadOnlyRocksDBAccessObject("GaphDBDir”);
 ```
+Similar to LocalMerger one needs to provide dependency set for merger and artifact to merge for merge method as follows:
 
-
+```java
+var databaseMerger = new DatabaseMerger(depSet, dbContext, rocksDao);
+var mergedDirectedGraph = databaseMerger.mergeWithCHA(artifact);
+```
+Note that DBMerger works with Maven coordinates instead of ERCG objects. So the depSet is a `List<String>` in which each String is a `groupId:artifactId:version` (e.g. `org.digidoc4j:digidoc4j:1.0.7.beta.2`). `artifact` is also a String specifying the maven coordinate of the artifact to resolve.
 
 # Integration of Stitching and Resolution
 Currently, both resolution and stitching for Java are available in the `develop` branch.
