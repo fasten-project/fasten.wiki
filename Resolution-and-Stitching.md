@@ -33,3 +33,4 @@ and the second option uses the information available in the Graph and Metadata d
 
 
 # Integration of Stitching and Resolution
+Currently, both resolution and stitching are available in the `develop` branch.
