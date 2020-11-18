@@ -27,7 +27,7 @@ var dependencySet = graphResolver.resolveFullDependencySet(group, artifact, vers
 - `version` - version of the artifact to resolve
 - `timestamp` - a timestamp to filter the dependency graph to remove all artifacts which were released later than the given timestamp. Use `-1` to disable timestamp filtering.
 - `scopes` - list of scopes for filtering. All artifacts whose scopes are not on the list will be removed from the dependency graph. Only artifacts with scopes that are on the provided list will remain.
-- `dbContext` - database connection context. Can be acquired the same way in previous code snippet (`var dbContext = PostgresConnector.getDSLContext("jdbc:postgresql://localhost:5432/fasten_java", "fastenro");`).
+- `dbContext` - database connection context. Can be acquired the same way as in [this code snippet](https://github.com/fasten-project/fasten/wiki/Resolution-and-Stitching#building-the-dependency-graph) (`var dbContext = PostgresConnector.getDSLContext("jdbc:postgresql://localhost:5432/fasten_java", "fastenro");`).
 - `filterOptional` - a boolean for whether to filter out optional dependencies or not
 - `filterScopes` - a boolean for whether to filter out by scopes (a list which was provided earlier) or not.
 - `filterExclusions` - a boolean for whether to filter out excluded dependencies or not.
