@@ -15,6 +15,12 @@ This part is empty for CGs generated in isolation and it will be filled after th
 The Stitching Algorithm finds the valid targets for externalCalls within RCGs with respect to a provided dependency set.
 For example, once the Dependency set D and RCGs of A, B, and C are available, Stitching can find out where the target of each externalCall belongs with respect to D.
 
+Note that each RCG needs to be Stitched separately.
+For example, if someone wants to figure out all the possible edges in every package existing in D,
+he/she needs to first create a context (merger instantiation using D:`var merger = new Merger(D)`) and then Stitch A, B, and C.
+There is a merger.mergeWithCHA(ERCG artifact) method provided for doing that.
+
+ 
 There are two options currently available for Stitching the Revision Call Graphs....
 
 ## RCG Object Stitching
