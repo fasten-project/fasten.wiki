@@ -72,11 +72,16 @@ This provides flexibility not to Stitch everything present in the dependency set
 There are two options currently available for Stitching the Revision Call Graphs,
 First Option wors with RCG objects which we have already stored as serialized Jsons in FASTEN servers,
 and the second option uses the information available in the Graph and Metadata database.
+The Java implementation is available in the develop branch.
 
 ## RCG Object Stitching
+In order to do the Stitching for `ExtendedRevisionJavaCallGraph` objects for A (example above) one need to instantiate the merger object using a `List<ExtendedRevisionJavaCallGraph>` as follows:
+```java
+var localMerger = new LocalMerger(D);
+var mergedA = localMerger.mergeWithCHA(A);
+```
 
 ## Database Stitching
-
 
 
 # Integration of Stitching and Resolution
