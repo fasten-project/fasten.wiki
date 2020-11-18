@@ -19,9 +19,12 @@ Note that each RCG needs to be Stitched separately.
 For example, if someone wants to figure out all the possible edges in every package existing in D,
 he/she needs to first create a context (merger instantiation using D:`var merger = new Merger(D)`) and then Stitch A, B, and C.
 There is a merger.mergeWithCHA(ERCG artifact) method provided for doing that.
+This provides flexibility not to Stitch everything present in the dependency set and only Stitch the packages that are needed.
 
  
-There are two options currently available for Stitching the Revision Call Graphs....
+There are two options currently available for Stitching the Revision Call Graphs,
+First Option wors with RCG objects which we have already stored as serialized Jsons in FASTEN servers,
+and the second option uses the information available in the Graph and Metadata database.
 
 ## RCG Object Stitching
 
