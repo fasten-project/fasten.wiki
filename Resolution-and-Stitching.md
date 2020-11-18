@@ -75,7 +75,7 @@ and the second option uses the information available in the Graph and Metadata d
 The Java implementation is available in the develop branch.
 
 ## RCG Object Stitching
-In order to do the Stitching for an `ExtendedRevisionJavaCallGraph` object `A` (example above) with respect to D (`List<ExtendedRevisionJavaCallGraph>`) one need to 1) instantiate the merger object and 2) merge the desired CG object as follows:
+In order to do the Stitching for an `ExtendedRevisionJavaCallGraph` object `A` (example above) with respect to D (`List<ExtendedRevisionJavaCallGraph>`) one need to first instantiate the merger object using D and then merge the desired CG object (in this case A) as follows:
 ```java
 var localMerger = new LocalMerger(D);
 var mergedA = localMerger.mergeWithCHA(A);
