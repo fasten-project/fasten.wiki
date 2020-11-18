@@ -101,3 +101,26 @@ Note that DBMerger works with Maven coordinates instead of ERCG objects. So the 
 
 # Integration of Stitching and Resolution
 Currently, both resolution and stitching for Java are available in the `develop` branch.
+# Integration of Stitching and Resolution
+Currently, both resolution and stitching for Java are available in the `develop` branch.
+Here is the example of how they can be used together to obtain a merged call graphs:
+```java
+// Connect to the metadata database
+var dbContext = PostgresConnector.getDSLContext("jdbc:postgresql://localhost:5432/fasten_java", "fastenro");
+
+// Build dependency graph and resolve the dependency set of the Maven artifact
+var graphResolver = new GraphMavenResolver();
+var dependencySet = graphResolver.resolveFullDependencySet(groupId, artifactId, version, -1, new ArrayList<>(), dbContext, false, false, false);
+
+// Transform the set of dependencies into the list of Maven coordinates
+var depCoordinates = dependencySet.stream().map(e -> e.toMavenCoordinate()).collect(Collectors.toList);
+
+// Connect to the graph database
+var rocksDao = RocksDBConnector.createReadOnlyRocksDBAccessObject("path/to/graphdb");
+
+// Obtain and merge call graphs
+var databaseMerger = new DatabaseMerger(depCoordinates, dbContext, rocksDao);
+for (final var artifact : depCoordinates) {
+    var mergedDirectedGraph = databaseMerger.mergeWithCHA(artifact);
+}
+```
