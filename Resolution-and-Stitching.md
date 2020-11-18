@@ -1,10 +1,25 @@
 # Dependency Graph Resolution
 
 
-
-
 # Stitching
 
+## Defenition
+Let's assume that we have dependency set D = {A,B,C}. 
+If we have the isolated call graphs for A, B, and C then we can Stitch them with respect to D.
+Precomputed FASTEN call graphs (RCGs, ERCGs, etc..) all have a section that indicates the calls going outside of the package.
+This part of these graphs is called externalCalls.
+These calls are the ones that we cannot fully resolve in isolation due to not having sufficient information about their libraries.
+Once we have a dependency set the context is available for resolving such calls.
+There is another section in the FASTEN precomputed graphs, called resolved calls.
+This part is empty for CGs generated in isolation and it will be filled after the Stitching is done.
+The Stitching Algorithm finds the valid targets for externalCalls within RCGs with respect to a provided dependency set.
+For example, once the Dependency set D and RCGs of A, B, and C are available, Stitching can find out where the target of each externalCall belongs with respect to D.
+
+There are two options currently available for Stitching the Revision Call Graphs....
+
+## RCG Object Stitching
+
+## Database Stitching
 
 
 
