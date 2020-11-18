@@ -4,3 +4,8 @@
 
 
 # Stitching
+
+
+
+
+# Integration of Stitching and Resolution
