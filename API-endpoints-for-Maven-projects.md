@@ -225,7 +225,19 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td>—</td>
 <td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
-<td><code>modules:*</code></td>
+<td>
+<code>
+[
+	{
+		"id": bigint,
+		"package_version_id": binint,
+		"namespace": text,
+		"created_at": timestamp,
+		"metadata": jsonb
+	}
+]
+</code>
+</td>
 </tr>
 <tr>
 <td align="center">&#x1F41E;<br/><sub><a href="https://github.com/fasten-project/fasten/issues/130">Unsupported encoded URI</a></sub></td>
@@ -234,7 +246,18 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td>—</td>
 <td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: Module namespace not found</li></ul></td>
-<td><code>modules:metadata</code></td>
+<td>
+<code>
+[
+	{
+		"package_name": text,
+        "version": text,
+        "namespace": text,
+        "metadata": jsonb
+	}
+]
+</code>
+</td>
 </tr>
 <tr>
 <td align="center">&#x1F41E;<br/><sub><a href="https://github.com/fasten-project/fasten/issues/130">Unsupported encoded URI</a></sub></td>
@@ -243,7 +266,20 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td>—</td>
 <td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: Module namespace not found</li></ul></td>
-<td><code>files:*</code></td>
+<td>
+<code>
+[
+	{
+		"id": bigint,
+		"package_version_id": bigint,
+		"path": text,
+		"checksum": bytea,
+		"created_at": timestamp,
+		"metadata": jsonb
+	}
+]
+</code>
+</td>
 </tr>
 </tbody>
 </table>
