@@ -40,7 +40,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 </thead>
 <tbody>
 <tr>
-<td align="center">&#x2705;<br/><sub>Missing:<br/> tests</sub></td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -50,7 +50,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td>—</td>
 </tr>
 <tr>
-<td align="center">&#x2705;<br/><sub>Missing:<br/> tests</sub></td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/versions</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -60,7 +60,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td>—</td>
 </tr>
 <tr>
-<td align="center">&#x2705;<br/><sub>Missing:<br/> tests</sub></td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -70,7 +70,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td>—</td>
 </tr>
 <tr>
-<td align="center">&#x2705;<br/><sub>Missing:<br/> tests</sub></td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/metadata</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -80,7 +80,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td>—</td>
 </tr>
 <tr>
-<td align="center">&#x2705;<br/><sub>Missing:<br/> tests</sub></td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/callgraph</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -113,7 +113,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 </thead>
 <tbody>
 <tr>
-<td align="center">&#x2705;<br/><sub>Missing:<br/> tests</sub></td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/deps</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -145,7 +145,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 </thead>
 <tbody>
 <tr>
-<td align="center">&#x2705;<br/><sub>Missing:<br/> tests</sub></td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/modules</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -194,7 +194,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 </thead>
 <tbody>
 <tr>
-<td align="center">&#x2705;:warning:<br/><sub>Not tested due to missing data in KB.<br/>Also Missing:<br/> tests</sub></td>
+<td align="center">&#x2705;:warning:<br/><sub>Not tested due to missing data in KB.<br/>Also Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/binary-modules</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -204,7 +204,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td>—</td>
 </tr>
 <tr>
-<td align="center">&#x2705;:warning:<br/><sub>Not tested due to missing data in KB.<br/>Also Missing:<br/> tests</sub></td>
+<td align="center">&#x2705;:warning:<br/><sub>Not tested due to missing data in KB.<br/>Also Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/binary-modules/{binary}/metadata</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -214,7 +214,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td>—</td>
 </tr>
 <tr>
-<td align="center">&#x2705;:warning:<br/><sub>Not tested due to missing data in KB.<br/>Also Missing:<br/> tests</sub></td>
+<td align="center">&#x2705;:warning:<br/><sub>Not tested due to missing data in KB.<br/>Also Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/binary-modules/{binary}/files</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -245,7 +245,7 @@ Callable ID = module ID (package version) + FASTEN URI + other
 </thead>
 <tbody>
 <tr>
-<td align="center">&#x2705;<br/><sub>Missing:<br/> tests</sub></td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/callables</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -288,7 +288,7 @@ Callable ID = module ID (package version) + FASTEN URI + other
 </thead>
 <tbody>
 <tr>
-<td align="center">&#x2705;<br/><sub>Missing:<br/> tests</sub></td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/edges</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -317,7 +317,7 @@ Callable ID = module ID (package version) + FASTEN URI + other
 </thead>
 <tbody>
 <tr>
-<td align="center">&#x2705;<br/><sub>Missing:<br/> tests</sub></td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/files</code></td>
 <td><code>GET</code></td>
 <td>—</td>
