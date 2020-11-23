@@ -25,13 +25,72 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 
 ### Packages and package versions
 
-| Done | Resource | Method | Req. body | Query params | Response codes | Response body | Notes |
-|:-:|-|-|-|-|-|-|-|
-| :heavy_check_mark:<br/><sub>Missing:<br/> tests</sub> | `/mvn/packages/{pkg}` | `GET` | — | — | <ul><li>`200`: Package returned</li><li>`404`: Package not found</li></ul> | `package:*` ∪ `package_version:version` (last) | — |
-| :heavy_check_mark:<br/><sub>Missing:<br/> tests</sub> | `/mvn/packages/{pkg}/versions` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: Package versions returned</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li></ul> | `package_versions:*` | — |
-| :heavy_check_mark:<br/><sub>Missing:<br/> tests</sub> | `/mvn/packages/{pkg}/{pkg_ver}` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li></ul> | `package_versions:*` | — |
-| :heavy_check_mark:<br/><sub>Missing:<br/> tests</sub> | `/mvn/packages/{pkg}/{pkg_ver}/metadata` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li></ul> | `package_versions:metadata` | — |
-| :heavy_check_mark:<br/><sub>Missing:<br/> tests</sub> | `/mvn/packages/{pkg}/{pkg_ver}/callgraph` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li></ul> | `edges:(source_id, target_id)` | Could be retrieved directly from graph DB |
+<table>
+<thead>
+<tr>
+<th align="center">Done</th>
+<th>Resource</th>
+<th>Method</th>
+<th>Req. body</th>
+<th>Query params</th>
+<th>Response codes</th>
+<th>Response body</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> tests</sub></td>
+<td><code>/mvn/packages/{pkg}</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td>—</td>
+<td><ul><li><code>200</code>: Package returned</li><li><code>404</code>: Package not found</li></ul></td>
+<td><code>package:*</code> ∪ <code>package_version:version</code> (last)</td>
+<td>—</td>
+</tr>
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> tests</sub></td>
+<td><code>/mvn/packages/{pkg}/versions</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><ul><li><code>200</code>: Package versions returned</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li></ul></td>
+<td><code>package_versions:*</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> tests</sub></td>
+<td><code>/mvn/packages/{pkg}/{pkg_ver}</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
+<td><code>package_versions:*</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> tests</sub></td>
+<td><code>/mvn/packages/{pkg}/{pkg_ver}/metadata</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
+<td><code>package_versions:metadata</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> tests</sub></td>
+<td><code>/mvn/packages/{pkg}/{pkg_ver}/callgraph</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
+<td><code>edges:(source_id, target_id)</code></td>
+<td>Could be retrieved directly from graph DB</td>
+</tr>
+</tbody>
+</table>
 <!--
 | :hourglass_flowing_sand:<br/><sub>Not yet</sub> | `/mvn/packages/{pkg}/{pkg_ver}/callgraph` | `GET` | — | `limit`: `integer`, `offset`: `integer`, `resolve`: `dateTime`, `full`: `boolean` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`400`: Invalid timestamp</li><li>`404`: Package not found</li><li>`404`: Package version not found</li></ul> | ? | Graph stichting is a WIP. Will be retrievable through a simple `mvn` call. |
 | :hourglass_flowing_sand:<br/><sub>Not yet</sub> | `/mvn/packages/{pkg}/{pkg_ver}/vulnerabilities` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li></ul> | `callables:metadata` | — |
@@ -39,37 +98,174 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 
 ### Dependencies
 
-| Done | Resource | Method | Req. body | Query params | Response codes | Response body | Notes |
-|:-:|-|-|-|-|-|-|-|
-| :heavy_check_mark:<br/><sub>Missing:<br/> tests</sub> | `/mvn/packages/{pkg}/{pkg_ver}/deps` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li></ul> | `dependencies:*` | — |
+<table>
+<thead>
+<tr>
+<th align="center">Done</th>
+<th>Resource</th>
+<th>Method</th>
+<th>Req. body</th>
+<th>Query params</th>
+<th>Response codes</th>
+<th>Response body</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> tests</sub></td>
+<td><code>/mvn/packages/{pkg}/{pkg_ver}/deps</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
+<td><code>dependencies:*</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
 <!--
 | :hourglass_flowing_sand:<br/><sub>Not yet</sub> | `/mvn/packages/{pkg}/{pkg_ver}/deps` | `GET` | — | `limit`: `integer`, `offset`: `integer`, `resolve`: `dateTime` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`400`: Invalid timestamp</li><li>`404`: Package not found</li><li>`404`: Package version not found</li></ul> | ? | Depends on `/mvn/packages/{pkg}/{pkg_ver}/callgraph`. |
 -->
 
 ### Modules
 
-| Done | Resource | Method | Req. body | Query params | Response codes | Response body | Notes |
-|:-:|-|-|-|-|-|-|-|
-| :heavy_check_mark:<br/><sub>Missing:<br/> tests</sub> | `/mvn/packages/{pkg}/{pkg_ver}/modules` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li></ul> | `modules:*` | — |
-| :beetle::warning:<br/><sub>Unsupported encoded URI</sub> | `/mvn/packages/{pkg}/{pkg_ver}/modules/{namespace}/metadata` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li><li>`404`: Module namespace not found</li></ul> | `modules:metadata` | — |
-| :beetle::warning:<br/><sub>Unsupported encoded URI</sub> | `/mvn/packages/{pkg}/{pkg_ver}/modules/{namespace}/files` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li><li>`404`: Module namespace not found</li></ul> | `files:*` | — |
+<table>
+<thead>
+<tr>
+<th align="center">Done</th>
+<th>Resource</th>
+<th>Method</th>
+<th>Req. body</th>
+<th>Query params</th>
+<th>Response codes</th>
+<th>Response body</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> tests</sub></td>
+<td><code>/mvn/packages/{pkg}/{pkg_ver}/modules</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
+<td><code>modules:*</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="center">&#x1F41E;<br/><sub>Unsupported encoded URI</sub></td>
+<td><code>/mvn/packages/{pkg}/{pkg_ver}/modules/{namespace}/metadata</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: Module namespace not found</li></ul></td>
+<td><code>modules:metadata</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="center">&#x1F41E;<br/><sub>Unsupported encoded URI</sub></td>
+<td><code>/mvn/packages/{pkg}/{pkg_ver}/modules/{namespace}/files</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: Module namespace not found</li></ul></td>
+<td><code>files:*</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
 
 ### Binary Modules
 
-| Done | Resource | Method | Req. body | Query params | Response codes | Response body | Notes |
-|:-:|-|-|-|-|-|-|-|
-| :heavy_check_mark::warning:<br/><sub>Not tested due to missing data in KB.<br/>Also Missing:<br/> tests</sub> | `/mvn/packages/{pkg}/{pkg_ver}/binary-modules` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li></ul> | `binary_modules:*` | — |
-| :heavy_check_mark::warning:<br/><sub>Not tested due to missing data in KB.<br/>Also Missing:<br/> tests</sub> | `/mvn/packages/{pkg}/{pkg_ver}/binary-modules/{binary}/metadata` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li><li>`404`: Binary name not found</li></ul> | `binary_modules:metadata` | — |
-| :heavy_check_mark::warning:<br/><sub>Not tested due to missing data in KB.<br/>Also Missing:<br/> tests</sub> | `/mvn/packages/{pkg}/{pkg_ver}/binary-modules/{binary}/files` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li><li>`404`: Binary name not found</li></ul> | `files:*` | — |
+<table>
+<thead>
+<tr>
+<th align="center">Done</th>
+<th>Resource</th>
+<th>Method</th>
+<th>Req. body</th>
+<th>Query params</th>
+<th>Response codes</th>
+<th>Response body</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">&#x2705;:warning:<br/><sub>Not tested due to missing data in KB.<br/>Also Missing:<br/> tests</sub></td>
+<td><code>/mvn/packages/{pkg}/{pkg_ver}/binary-modules</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
+<td><code>binary_modules:*</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="center">&#x2705;:warning:<br/><sub>Not tested due to missing data in KB.<br/>Also Missing:<br/> tests</sub></td>
+<td><code>/mvn/packages/{pkg}/{pkg_ver}/binary-modules/{binary}/metadata</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: Binary name not found</li></ul></td>
+<td><code>binary_modules:metadata</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td align="center">&#x2705;:warning:<br/><sub>Not tested due to missing data in KB.<br/>Also Missing:<br/> tests</sub></td>
+<td><code>/mvn/packages/{pkg}/{pkg_ver}/binary-modules/{binary}/files</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: Binary name not found</li></ul></td>
+<td><code>files:*</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
 
 ### Callables
 
 Callable ID = module ID (package version) + FASTEN URI + other
 
-| Done | Resource | Method | Req. body | Query params | Response codes | Response body | Notes |
-|:-:|-|-|-|-|-|-|-|
-| :heavy_check_mark:<br/><sub>Missing:<br/> tests</sub> | `/mvn/packages/{pkg}/{pkg_ver}/callables` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li></ul> | `callables:*` | Retrievably directly from graph DB, one-line query. |
-| :beetle::warning:<br/><sub>Unsupported encoded URI</sub> | `/mvn/packages/{pkg}/{pkg_ver}/{fasten_uri}/metadata` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li><li>`404`: FASTEN URI not found</li></ul> | `callables:metadata` | All metadata. |
+<table>
+<thead>
+<tr>
+<th align="center">Done</th>
+<th>Resource</th>
+<th>Method</th>
+<th>Req. body</th>
+<th>Query params</th>
+<th>Response codes</th>
+<th>Response body</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> tests</sub></td>
+<td><code>/mvn/packages/{pkg}/{pkg_ver}/callables</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
+<td><code>callables:*</code></td>
+<td>Retrievably directly from graph DB, one-line query.</td>
+</tr>
+<tr>
+<td align="center">&#x1F41E;<br/><sub>Unsupported encoded URI</sub></td>
+<td><code>/mvn/packages/{pkg}/{pkg_ver}/{fasten_uri}/metadata</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: FASTEN URI not found</li></ul></td>
+<td><code>callables:metadata</code></td>
+<td>All metadata.</td>
+</tr>
+</tbody>
+</table>
 <!--
 | :hourglass_flowing_sand:<br/><sub>Not yet</sub> | `/mvn/packages/{pkg}/{pkg_ver}/{fasten_uri}/reach` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li><li>`404`: FASTEN URI not found</li></ul> | `dependencies:dependency_id` | There should be a query for this already. |
 | :hourglass_flowing_sand:<br/><sub>Not yet</sub> | `/mvn/packages/{pkg}/{pkg_ver}/{fasten_uri}/vulnerabilities` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li><li>`404`: FASTEN URI not found</li></ul> | `callables:metadata` | Vulnerabilities only. |
@@ -77,12 +273,58 @@ Callable ID = module ID (package version) + FASTEN URI + other
 
 ### Edges
 
-| Done | Resource | Method | Req. body | Query params | Response codes | Response body | Notes |
-|:-:|-|-|-|-|-|-|-|
-| :heavy_check_mark:<br/><sub>Missing:<br/> tests</sub> | `/mvn/packages/{pkg}/{pkg_ver}/edges` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li></ul> | `edges:*` | Edge IDs not stored in graph DB, hence SQL query is needed. |
+<table>
+<thead>
+<tr>
+<th align="center">Done</th>
+<th>Resource</th>
+<th>Method</th>
+<th>Req. body</th>
+<th>Query params</th>
+<th>Response codes</th>
+<th>Response body</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> tests</sub></td>
+<td><code>/mvn/packages/{pkg}/{pkg_ver}/edges</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
+<td><code>edges:*</code></td>
+<td>Edge IDs not stored in graph DB, hence SQL query is needed.</td>
+</tr>
+</tbody>
+</table>
 
 ### Files
 
-| Done | Resource | Method | Req. body | Query params | Response codes | Response body | Notes |
-|:-:|-|-|-|-|-|-|-|
-| :heavy_check_mark:<br/><sub>Missing:<br/> tests</sub> | `/mvn/packages/{pkg}/{pkg_ver}/files` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li></ul> | `files:*` | — |
+<table>
+<thead>
+<tr>
+<th align="center">Done</th>
+<th>Resource</th>
+<th>Method</th>
+<th>Req. body</th>
+<th>Query params</th>
+<th>Response codes</th>
+<th>Response body</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> tests</sub></td>
+<td><code>/mvn/packages/{pkg}/{pkg_ver}/files</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
+<td><code>files:*</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
