@@ -35,7 +35,6 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <th>Query params</th>
 <th>Response codes</th>
 <th>Response body</th>
-<th>Notes</th>
 </tr>
 </thead>
 <tbody>
@@ -60,8 +59,12 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 	}
 ]
 </code>
+<br /><br />
+<ul>
+<li>One package with its <a href="https://github.com/fasten-project/fasten/issues/129">latest version</a> number.</li>
+<li>Only one element, <a href="https://github.com/fasten-project/fasten/issues/131">it won't be an array soon</a>.</li>
+</ul>
 </td>
-<td>—</td>
 </tr>
 <tr>
 <td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
@@ -84,7 +87,6 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 ]
 </code>
 </td>
-<td>—</td>
 </tr>
 <tr>
 <td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
@@ -106,8 +108,9 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 	}
 ]
 </code>
+<br /><br />
+<p>Only one element, <a href="https://github.com/fasten-project/fasten/issues/131">it won't be an array soon</a>.</p>
 </td>
-<td>—</td>
 </tr>
 <tr>
 <td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
@@ -126,8 +129,9 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 	}
 ]
 </code>
+<br /><br />
+<p>Only one element, <a href="https://github.com/fasten-project/fasten/issues/131">it won't be an array soon</a>.</p>
 </td>
-<td>—</td>
 </tr>
 <tr>
 <td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
@@ -145,8 +149,9 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 	}
 ]
 </code>
+<br /><br />
+<p>Could be retrieved directly from graph DB.</p>
 </td>
-<td>Could be retrieved directly from graph DB</td>
 </tr>
 </tbody>
 </table>
@@ -167,7 +172,6 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <th>Query params</th>
 <th>Response codes</th>
 <th>Response body</th>
-<th>Notes</th>
 </tr>
 </thead>
 <tbody>
@@ -179,7 +183,6 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
 <td><code>dependencies:*</code></td>
-<td>—</td>
 </tr>
 </tbody>
 </table>
@@ -199,7 +202,6 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <th>Query params</th>
 <th>Response codes</th>
 <th>Response body</th>
-<th>Notes</th>
 </tr>
 </thead>
 <tbody>
@@ -211,7 +213,6 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
 <td><code>modules:*</code></td>
-<td>—</td>
 </tr>
 <tr>
 <td align="center">&#x1F41E;<br/><sub><a href="https://github.com/fasten-project/fasten/issues/130">Unsupported encoded URI</a></sub></td>
@@ -221,7 +222,6 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: Module namespace not found</li></ul></td>
 <td><code>modules:metadata</code></td>
-<td>—</td>
 </tr>
 <tr>
 <td align="center">&#x1F41E;<br/><sub><a href="https://github.com/fasten-project/fasten/issues/130">Unsupported encoded URI</a></sub></td>
@@ -231,7 +231,6 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: Module namespace not found</li></ul></td>
 <td><code>files:*</code></td>
-<td>—</td>
 </tr>
 </tbody>
 </table>
@@ -248,7 +247,6 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <th>Query params</th>
 <th>Response codes</th>
 <th>Response body</th>
-<th>Notes</th>
 </tr>
 </thead>
 <tbody>
@@ -260,7 +258,6 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
 <td><code>binary_modules:*</code></td>
-<td>—</td>
 </tr>
 <tr>
 <td align="center">&#x2705;:warning:<br/><sub>Not tested due to missing data in KB.<br/>Also Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
@@ -270,7 +267,6 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: Binary name not found</li></ul></td>
 <td><code>binary_modules:metadata</code></td>
-<td>—</td>
 </tr>
 <tr>
 <td align="center">&#x2705;:warning:<br/><sub>Not tested due to missing data in KB.<br/>Also Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
@@ -280,7 +276,6 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: Binary name not found</li></ul></td>
 <td><code>files:*</code></td>
-<td>—</td>
 </tr>
 </tbody>
 </table>
@@ -299,7 +294,6 @@ Callable ID = module ID (package version) + FASTEN URI + other
 <th>Query params</th>
 <th>Response codes</th>
 <th>Response body</th>
-<th>Notes</th>
 </tr>
 </thead>
 <tbody>
@@ -310,8 +304,13 @@ Callable ID = module ID (package version) + FASTEN URI + other
 <td>—</td>
 <td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
-<td><code>callables:*</code></td>
-<td>Retrievably directly from graph DB, one-line query.</td>
+<td>
+<code>
+callables:*
+</code>
+<br /><br />
+<p>Retrievably directly from graph DB, one-line query.</p>
+</td>
 </tr>
 <tr>
 <td align="center">&#x1F41E;<br/><sub><a href="https://github.com/fasten-project/fasten/issues/130">Unsupported encoded URI</a></sub></td>
@@ -320,8 +319,11 @@ Callable ID = module ID (package version) + FASTEN URI + other
 <td>—</td>
 <td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: FASTEN URI not found</li></ul></td>
-<td><code>callables:metadata</code></td>
-<td>All metadata.</td>
+<td>
+<code>
+callables:metadata
+</code>
+</td>
 </tr>
 </tbody>
 </table>
@@ -342,7 +344,6 @@ Callable ID = module ID (package version) + FASTEN URI + other
 <th>Query params</th>
 <th>Response codes</th>
 <th>Response body</th>
-<th>Notes</th>
 </tr>
 </thead>
 <tbody>
@@ -354,7 +355,6 @@ Callable ID = module ID (package version) + FASTEN URI + other
 <td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
 <td><code>edges:*</code></td>
-<td>Edge IDs not stored in graph DB, hence SQL query is needed.</td>
 </tr>
 </tbody>
 </table>
@@ -371,7 +371,6 @@ Callable ID = module ID (package version) + FASTEN URI + other
 <th>Query params</th>
 <th>Response codes</th>
 <th>Response body</th>
-<th>Notes</th>
 </tr>
 </thead>
 <tbody>
@@ -383,7 +382,6 @@ Callable ID = module ID (package version) + FASTEN URI + other
 <td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
 <td><code>files:*</code></td>
-<td>—</td>
 </tr>
 </tbody>
 </table>
