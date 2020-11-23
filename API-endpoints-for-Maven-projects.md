@@ -257,6 +257,8 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 	}
 ]
 </code>
+<br /><br />
+<p>Only one element, <a href="https://github.com/fasten-project/fasten/issues/131">it won't be an array soon</a>.</p>
 </td>
 </tr>
 <tr>
