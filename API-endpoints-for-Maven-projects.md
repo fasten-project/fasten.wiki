@@ -155,7 +155,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td>—</td>
 </tr>
 <tr>
-<td align="center">&#x1F41E;<br/><sub>Unsupported encoded URI</sub></td>
+<td align="center">&#x1F41E;<br/><sub><a href="https://github.com/fasten-project/fasten/issues/130">Unsupported encoded URI</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/modules/{namespace}/metadata</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -165,7 +165,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td>—</td>
 </tr>
 <tr>
-<td align="center">&#x1F41E;<br/><sub>Unsupported encoded URI</sub></td>
+<td align="center">&#x1F41E;<br/><sub><a href="https://github.com/fasten-project/fasten/issues/130">Unsupported encoded URI</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/modules/{namespace}/files</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -255,7 +255,7 @@ Callable ID = module ID (package version) + FASTEN URI + other
 <td>Retrievably directly from graph DB, one-line query.</td>
 </tr>
 <tr>
-<td align="center">&#x1F41E;<br/><sub>Unsupported encoded URI</sub></td>
+<td align="center">&#x1F41E;<br/><sub><a href="https://github.com/fasten-project/fasten/issues/130">Unsupported encoded URI</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/{fasten_uri}/metadata</code></td>
 <td><code>GET</code></td>
 <td>—</td>
