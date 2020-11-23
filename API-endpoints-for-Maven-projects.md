@@ -27,6 +27,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 
 | Done | Resource | Method | Req. body | Query params | Response codes | Response body | Notes |
 |:-:|-|-|-|-|-|-|-|
+| :heavy_check_mark:<br/><sub>Missing:<br/> tests</sub> | `/mvn/packages/{pkg}` | `GET` | — | — | <ul><li>`200`: Package returned</li><li>`404`: Package not found</li></ul> | `package:*` ∪ `package_version:version` (last) | — |
 | :heavy_check_mark:<br/><sub>Missing:<br/> tests</sub> | `/mvn/packages/{pkg}/versions` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: Package versions returned</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li></ul> | `package_versions:*` | — |
 | :heavy_check_mark:<br/><sub>Missing:<br/> tests</sub> | `/mvn/packages/{pkg}/{pkg_ver}` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li></ul> | `package_versions:*` | — |
 | :heavy_check_mark:<br/><sub>Missing:<br/> tests</sub> | `/mvn/packages/{pkg}/{pkg_ver}/metadata` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li></ul> | `package_versions:metadata` | — |
