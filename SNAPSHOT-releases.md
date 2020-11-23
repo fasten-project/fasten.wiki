@@ -50,3 +50,5 @@ Then each dependency can be added in your pom file. For example:
   <version>0.0.1-SNAPSHOT</version>
 </dependency>
 ```
+
+See the latest releases [here](https://github.com/orgs/fasten-project/packages?ecosystem=maven).
