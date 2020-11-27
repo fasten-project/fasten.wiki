@@ -1,42 +1,41 @@
 # Dependency Graph Resolution
 Maven ecosystem-wide dependency graph is used in order to resolve all (transitive) dependencies and dependents of any Maven artifact.
 
-**NB!** Dependency graph is quite big and requires a lot of RAM. It is better to run everything listed below on a machine which has more than 16 GB of RAM (32 GB should be enough).
+**NB!** Dependency graph is quite big and requires a lot of RAM. It is better to run everything listed below on a machine that around 64 GB of RAM).
 
 ## Building the dependency graph
 The global dependency graph is built in the `DependencyGraphBuilder` class in `core/maven`.
 In order to build a dependency graph, create an instance of this class and call `buildDependencyGraph(...)` method:
 ```java
 var dbContext = PostgresConnector.getDSLContext("jdbc:postgresql://localhost:5432/fasten_java", "fastenro");
+var serializedGraphPath = "../mvn_dep_graph"
 var graphBuilder = new DependencyGraphBuilder();
-var dependencyGraph = graphBuilder.buildDependencyGraph(dbContext);
+graphBuilder.buildDependencyGraph(dbContext, serializedGraphPath);
 ```
-Then the `dependencyGraph` can be used for any kinds of analyses or resolutions.
+Then `GraphMavenResolver.dependencyGraph` and `GraphMavenResolver.dependentsGraph` can be used for any kinds of analyses or resolutions.
 
 **NB!** When running the code, don't forget to add the environmental variable `PGPASSWORD=fasten` to provide a password for the database connection.
 
+The code snippet above makes use of the serialized dependency graph stored locally. However, if it is not stored, a new graph will be built from scratch and serialized to that location.
+
 ## Resolution using dependency graph
-In order to resolve all (transitive) dependencies, use `GraphMavenResolver` class which is also in the `core/maven` and call method `resolveFullDependencySet(...)`:
+In order to resolve all (transitive) dependencies, use `GraphMavenResolver` class which is also in the `core/maven` and call method `resolveDependencies(...)`:
 ```java
 var graphResolver = new GraphMavenResolver();
-var dependencySet = graphResolver.resolveFullDependencySet(group, artifact, version, timestamp, scopes, dbContext, filterOptional, filterScopes, filterExclusions);
+var dependencySet = graphResolver.resolveDependencies(group, artifact, version, timestamp, dbContext, transitive);
 ```
 ### Arguments
 - `group` - groupId of the artifact to resolve
 - `artifact` - artifactId of the artifact to resolve
 - `version` - version of the artifact to resolve
 - `timestamp` - a timestamp to filter the dependency graph to remove all artifacts which were released later than the given timestamp. Use `-1` to disable timestamp filtering.
-- `scopes` - list of scopes for filtering. All artifacts whose scopes are not on the list will be removed from the dependency graph. Only artifacts with scopes that are on the provided list will remain.
 - `dbContext` - database connection context. Can be acquired the same way as in [this code snippet](https://github.com/fasten-project/fasten/wiki/Resolution-and-Stitching#building-the-dependency-graph) (`var dbContext = PostgresConnector.getDSLContext("jdbc:postgresql://localhost:5432/fasten_java", "fastenro");`).
-- `filterOptional` - a boolean for whether to filter out optional dependencies or not
-- `filterScopes` - a boolean for whether to filter out by scopes (a list which was provided earlier) or not.
-- `filterExclusions` - a boolean for whether to filter out excluded dependencies or not.
+- `transitive` - a boolean whether to resolve all transitive dependencies or only direct.
 
-
-The same class contains a method for resolving all (transitive) dependents called `resolveFullDependentsSet(...)` and takes the same arguments as dependency resolution:
+The same class contains a method for resolving all (transitive) dependents called `resolveDependents(...)` and takes the same arguments as dependency resolution:
 ```java
 var graphResolver = new GraphMavenResolver();
-var dependentsSet = graphResolver.resolveFullDependentsSet(group, artifact, version, timestamp, scopes, dbContext, filterOptional, filterScopes, filterExclusions);
+var dependentsSet = graphResolver.resolveDependents(group, artifact, version, timestamp, dbContext, transitive);
 ```
 
 **NB!** All kinds of filtering have not been optimized yet and take a lot of time to execute. For faster results avoid filtering.
