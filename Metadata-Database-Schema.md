@@ -17,6 +17,7 @@ Depicted below is the E/R diagram of the metadata database schema we have devise
 * Each module can also contain multiple `files` and one file can contain multiple modules. Therefore this many-to-many relationship is realized by means of `module_contents` table.
 * Each package version also has binary modules for some of the languages. `binary_modules` are very similar to `module`, but they are supposed to store data for binary modules and link to binary files.
 * Similarly to modules, `binary_modules` has many-to-many relationship realized by the `binary_module_contents` table.
+* In C programming language programs can have virtual implementations and in order to facilitate this relationship, there is a table `virtual_implemetations` that describes a many-to-many relationship between the package_verions table and itself.
 
 ### Additional metadata
 **From POM Analyzer**
