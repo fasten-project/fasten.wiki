@@ -109,16 +109,15 @@ var dbContext = PostgresConnector.getDSLContext("jdbc:postgresql://localhost:543
 
 // Build dependency graph and resolve the dependency set of the Maven artifact
 var graphResolver = new GraphMavenResolver();
-var dependencySet = graphResolver.resolveFullDependencySet(groupId, artifactId, version, -1, new ArrayList<>(), dbContext, false, false, false);
+var dependencySet = graphResolver.resolveDependencies(groupId, artifactId, version, -1, dbContext, true);
 
 // Transform the set of dependencies into the list of Maven coordinates
-var depCoordinates = dependencySet.stream().map(e -> e.toMavenCoordinate()).collect(Collectors.toList);
+var depIds = dependencySet.stream().map(e -> e.id).collect(Collectors.toList);
 
 // Connect to the graph database
 var rocksDao = RocksDBConnector.createReadOnlyRocksDBAccessObject("path/to/graphdb");
 
 // Obtain and merge call graphs
-var databaseMerger = new DatabaseMerger(depCoordinates, dbContext, rocksDao);
+var databaseMerger = new DatabaseMerger(depIds, dbContext, rocksDao);
 var mergedDirectedGraph = databaseMerger.mergeWithCHA(groupId + ":" + artifactId + ":" + version);
-
 ```
