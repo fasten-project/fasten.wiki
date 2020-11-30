@@ -39,10 +39,9 @@ var dependencySet = graphResolver.resolveDependencies(group, artifact, version, 
 The same class contains a method for resolving all (transitive) dependents called `resolveDependents(...)` and takes the same arguments as dependency resolution:
 ```java
 var graphResolver = new GraphMavenResolver();
+// dependency graph is a static attribute so you don't need to rebuild the graph when creating a second instance of GraphMavenResolver
 var dependentsSet = graphResolver.resolveDependents(group, artifact, version, timestamp, dbContext, transitive);
 ```
-
-**NB!** All kinds of filtering have not been optimized yet and take a lot of time to execute. For faster results avoid filtering.
 
 ## Online resolution
 If the database is not available then online resolution can be used for resolving dependencies. It downloads POM file of the given artifact, then runs `mvn dependency:list` and parses the output. Here is how it can be used:
