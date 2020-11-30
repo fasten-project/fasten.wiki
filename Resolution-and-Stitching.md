@@ -10,7 +10,8 @@ In order to build a dependency graph, create an instance of this class and call 
 var dbContext = PostgresConnector.getDSLContext("jdbc:postgresql://localhost:5432/fasten_java", "fastenro");
 var serializedGraphPath = "../mvn_dep_graph"
 var graphBuilder = new DependencyGraphBuilder();
-graphBuilder.buildDependencyGraph(dbContext, serializedGraphPath);
+var graph = graphBuilder.buildDependencyGraph(dbContext);
+DependencyGraphUtilities.serializeDependencyGraph(graph, serializedGraphPath);
 ```
 Then `GraphMavenResolver.dependencyGraph` and `GraphMavenResolver.dependentsGraph` can be used for any kinds of analyses or resolutions.
 
@@ -22,6 +23,9 @@ The code snippet above makes use of the serialized dependency graph stored local
 In order to resolve all (transitive) dependencies, use `GraphMavenResolver` class which is also in the `core/maven` and call method `resolveDependencies(...)`:
 ```java
 var graphResolver = new GraphMavenResolver();
+var dbContext = PostgresConnector.getDSLContext("jdbc:postgresql://localhost:5432/fasten_java", "fastenro");
+var serializedGraphPath = "../mvn_dep_graph";
+graphResolver.buildDependencyGraph(dbContext, serializedPath);    // dbContext is needed only if serializedGraphPath doesn't actually contain the proper serialized graph in order to build the graph from scratch
 var dependencySet = graphResolver.resolveDependencies(group, artifact, version, timestamp, dbContext, transitive);
 ```
 ### Arguments
@@ -109,6 +113,9 @@ var dbContext = PostgresConnector.getDSLContext("jdbc:postgresql://localhost:543
 
 // Build dependency graph and resolve the dependency set of the Maven artifact
 var graphResolver = new GraphMavenResolver();
+var dbContext = PostgresConnector.getDSLContext("jdbc:postgresql://localhost:5432/fasten_java", "fastenro");
+var serializedGraphPath = "../mvn_dep_graph";
+graphResolver.buildDependencyGraph(dbContext, serializedPath);
 var dependencySet = graphResolver.resolveDependencies(groupId, artifactId, version, -1, dbContext, true);
 
 // Transform the set of dependencies into the list of Maven coordinates
