@@ -107,3 +107,23 @@ kubectl apply --namespace=fasten -f simple.yaml
 ```
 
 This will just run a pod and exit, but it demonstrates how to use the GitHub Package Registry in Kubernetes.
+
+## Deploying REST API in Docker
+In order to deploy the REST API in the Docker container follow the next steps:
+1) First checkout the `kbapi` branch
+2) Then build the JAR of the REST API
+```bash
+cd analyzers/rest-api && mvn clean install spring-boot:repackage
+```
+3) Build the Docker image
+```bash
+docker build -t fasten.restapi .
+```
+4) Run the Docker image
+```bash
+docker run -e "FASTEN_DBPASS=fasten" --network='host' -d fasten.restapi
+```
+To check the result, you can run the following command that will return the package version record from the metadata database for `junit:junit:4.12`:
+```bash
+curl localhost:8080/mvn/packages/junit:junit/4.12
+```
