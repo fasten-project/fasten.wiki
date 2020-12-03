@@ -113,7 +113,7 @@ In order to deploy the REST API in the Docker container follow the next steps:
 1) First checkout the `kbapi` branch
 2) Then build the JAR of the REST API
 ```bash
-cd analyzers/rest-api && mvn clean install spring-boot:repackage
+cd analyzer/rest-api && mvn clean install spring-boot:repackage
 ```
 3) Build the Docker image
 ```bash
