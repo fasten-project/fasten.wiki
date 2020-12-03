@@ -436,3 +436,39 @@ callables:metadata
 </tr>
 </tbody>
 </table>
+
+### Resolution
+
+<table>
+<thead>
+<tr>
+<th align="center">Done</th>
+<th>Resource</th>
+<th>Method</th>
+<th>Req. body</th>
+<th>Query params</th>
+<th>Response codes</th>
+<th>Response body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
+<td><code>/mvn/packages/{pkg}/{pkg_ver}/resolve/dependencies</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td><code>transitive</code>: <code>boolean</code>, <code>timestamp</code>: <code>long</code></td>
+<td><ul><li><code>200</code>: OK</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
+<td><code>revisions:*</code></td>
+</tr>
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
+<td><code>/mvn/packages/{pkg}/{pkg_ver}/resolve/dependents</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td><code>transitive</code>: <code>boolean</code>, <code>timestamp</code>: <code>long</code></td>
+<td><ul><li><code>200</code>: OK</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
+<td><code>revisions:*</code></td>
+</tr>
+</tbody>
+</table>
