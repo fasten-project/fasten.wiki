@@ -111,15 +111,19 @@ This will just run a pod and exit, but it demonstrates how to use the GitHub Pac
 ## Deploying REST API in Docker
 In order to deploy the REST API in the Docker container follow the next steps:
 1) First checkout the `kbapi` branch
-2) Then build the JAR of the REST API
+2) Update the project
+```bash
+git pull && mvn clean install
+```
+3) Then build the JAR of the REST API
 ```bash
 cd analyzer/restapi-plugin && mvn clean install spring-boot:repackage
 ```
-3) Build the Docker image
+4) Build the Docker image
 ```bash
 docker build -t fasten.restapi .
 ```
-4) Run the Docker image
+5) Run the Docker image
 ```bash
 docker run -e "FASTEN_DBPASS=fasten" --network='host' -d fasten.restapi
 ```
