@@ -118,7 +118,7 @@ graphResolver.buildDependencyGraph(dbContext, serializedPath);
 var dependencySet = graphResolver.resolveDependencies(groupId, artifactId, version, -1, dbContext, true);
 
 // Transform the set of dependencies into the list of Maven coordinates
-var depIds = dependencySet.stream().map(e -> e.id).collect(Collectors.toSet);
+var depIds = dependencySet.stream().map(e -> e.id).collect(Collectors.toSet());
 
 // Connect to the graph database
 var rocksDao = RocksDBConnector.createReadOnlyRocksDBAccessObject("path/to/graphdb");
