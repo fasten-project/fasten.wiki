@@ -28,7 +28,7 @@ All these tasks are being performed by different containers.
 A fully-distributed multi-pod architecture is currently under development.
 
 <p align="center">
-    <img src="https://raw.githubusercontent.com/wiki/fasten-project/fasten/img/qmstr_cloud_v1.png" width="75%">
+    <img src="https://raw.githubusercontent.com/wiki/fasten-project/fasten/img/qmstr/sequence_diagram.png" width="75%">
 </p>
 
 The FASTEN QMSTR plugin is triggered by the FASTEN server; however, it can also be launched as a standalone plugin for debugging purposes ([step-by-step guide](https://github.com/fasten-project/fasten/blob/endocode/compliancePlugin/analyzer/compliance-analyzer/README.md), [video](https://youtu.be/N3qAcCOHz2w)).
