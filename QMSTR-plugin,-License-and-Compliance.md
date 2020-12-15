@@ -50,6 +50,30 @@ The left part of the graph consists in the usual build graph, having in this cas
 
 This was part of deliverable 4.2 "_Detection of license obligations and metadata and application to the call graphs_".
 
+# QMSTR/FASTEN integration: [third version](https://github.com/fasten-project/fasten/pull/48) (report)
+
+As a result of the [analysis phase](#qmstrfasten-integration-second-version-analysis),
+the License and Compliance plugin produces
+a Kafka message
+having
+[this format](https://github.com/fasten-project/fasten/wiki/Kafka-Topics#fastenqmstr).
+\
+More specifically,
+a custom QMSTR reporter
+interrogates the internal graph database
+to fetch license information,
+formats the result into a message
+having the previous format,
+and sends it back to Kafka.
+
+<p align="center">
+    <img src="https://raw.githubusercontent.com/wiki/fasten-project/fasten/img/qmstr/sequence_diagram2.png" width="75%">
+</p>
+
+This was part of the deliverable
+4.3
+"_D4.3 Implementation of a license compliance and compatibility solver operating on the call graphs - Version 1_".
+
 # Next steps
 
 ### MVP: remaining phases
