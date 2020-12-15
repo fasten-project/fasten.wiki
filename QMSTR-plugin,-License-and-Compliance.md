@@ -11,7 +11,7 @@ With its bidirectional connection, QMSTR has the role to detect license complian
 
 The first step for this process is the generation of the concrete build graph that consists of information about all the generated artifacts that will be distributed together with the necessary source code and dependency information.
 
-While the build graph isn’t trivial, the construction and analysis of it are vital for complex projects, enhancing the accuracy of the license and compliance analysis since the only important files for it are the ones who are being shipped within the package.
+While the build graph isn’t trivial, the construction and analysis of it are vital for complex projects, enhancing the accuracy of the license and compliance analysis since the only important files for it are the ones that are being shipped within the package.
 
 # QMSTR before the integration with FASTEN
 
@@ -40,13 +40,13 @@ The FASTEN QMSTR plugin is triggered by the FASTEN server; however, it can also 
 # QMSTR/FASTEN integration: [second version](https://github.com/fasten-project/fasten/pull/78) (analysis)
 
 The License and Compliance plugin now also analyzes Maven projects using [scancode](https://github.com/nexB/scancode-toolkit).\
-As a result of this phase, our graph database is augmented with licence and compliance information.
+As a result of this phase, our graph database is augmented with license and compliance information.
 
 <p align="center">
         <img src="https://raw.githubusercontent.com/wiki/fasten-project/fasten/img/qmstr/build_graph.png" alt="Generated Build Graph example"/>
 </p>
 
-The left part of the graph consists in the usual build graph, having in this case a single (Java) package node in green as the central node. License and compliance information is on the right, having the analyzer node in pink right in the middle.
+The left part of the graph consists of the usual build graph, having, in this case, a single (Java) package node in green as the central node. License and compliance information is on the right, having the analyzer node in pink right in the middle.
 
 This was part of deliverable 4.2 "_Detection of license obligations and metadata and application to the call graphs_".
 
@@ -80,7 +80,7 @@ This was part of the deliverable
 
 The analysis and reporting phases are currently being moved to the cloud so that QMSTR can run to completion.
 
-- [x] The analysis phase utilizes a range of tools to augment the knowledge graph with metadata about the software for example by executing static analysis tools or retrieving information from other data sources. By combining the build graph with the results of the analysis phase, QMSTR can determine accurately what license and authorship metadata is relevant for the package that is finally distributed. It is also able to identify which elements of the source code are tests, examples, or other fragments that do not get distributed and do not affect license and authorship of the distributed package.
+- [x] The analysis phase utilizes a range of tools to augment the knowledge graph with metadata about the software for example by executing static analysis tools or retrieving information from other data sources. By combining the build graph with the results of the analysis phase, QMSTR can determine accurately what license and authorship metadata is relevant for the package that is finally distributed. It is also able to identify which elements of the source code are tests, examples, or other fragments that do not get distributed and do not affect the license and authorship of the distributed package.
 
     - [ ] Integrate License and Compliance information into FASTEN's Knowledge Base.
 
