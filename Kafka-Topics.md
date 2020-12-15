@@ -751,6 +751,7 @@ Example output message:
 
 <!-- This error message example should be updated with some real error message from QMSTR plugin -->
 Example error message
+(under development)
 ```json
 {
     "plugin_name": "QMSTR", 
