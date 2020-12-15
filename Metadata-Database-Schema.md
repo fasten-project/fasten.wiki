@@ -308,6 +308,33 @@ VALUES (-1, -1, 'global_external_callables')
 ON CONFLICT DO NOTHING;
 ```
 
+# Query optimization indices 
+
+The following indices are used to optimise certain frequently-used queries, and should be installed on a per need basis 
+
+### Finding callables by `fasten_uri`
+
+```sql
+CREATE INDEX CONCURRENTLY "idx_callables_fasten_uri"
+ON "callables"
+USING btree (digest("fasten_uri",  'sha1'::text));
+```
+
+This index can be used by using a query like the following:
+
+```sql
+select c.id, c.fasten_uri
+from callables c join modules m on c.module_id = m.id 
+    join package_versions pv on pv.id = m.package_version_id
+    join packages p on p.id = pv.package_id
+where 
+    pv.version = '0.9.2' and p.package_name = 'com.eclipsesource.minimal-json:minimal-json'
+    and digest(c.fasten_uri, 'sha1'::text) in (
+        digest('/com.eclipsesource.json/ParseException.%3Cinit%3E(%2Fjava.lang%2FString,%2Fjava.lang%2FIntegerType,%2Fjava.lang%2FIntegerType,%2Fjava.lang%2FIntegerType)%2Fjava.lang%2FVoidType', 'sha1'::text),
+        digest('/com.eclipsesource.json/JsonWriter.writeObjectValueSeparator()%2Fjava.lang%2FVoidType', 'sha1'::text)
+);
+```
+
 # SQL to initialise users and permissions
 
 The following need to be executed once on the master using the Postgres superuser (usually, `postgres`) to initialise users and databases.
