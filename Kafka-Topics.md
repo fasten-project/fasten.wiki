@@ -730,10 +730,6 @@ Example output message:
       },
     "created_at": 1594820036478, 
     "payload": {
-        "package_metadata": {
-            "licenses": ["BSD-3-Clause", "Apache 2.0"],
-            "authors": ["Frances Allen", "Grace Hopper"],
-        },
         "file_metadata": [
             {
                 "filename": "path/to/file.java",
