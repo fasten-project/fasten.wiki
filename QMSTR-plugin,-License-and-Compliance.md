@@ -84,7 +84,7 @@ The analysis and reporting phases are currently being moved to the cloud so that
 
     - [ ] Integrate License and Compliance information into FASTEN's Knowledge Base.
 
-- [ ] The reporting phase formats the results in the knowledge graph for a specific need. Creating a package SPDX manifest is done by using a reporter, as is triggering notification or producing CI test results. During the reporting phase, no additional data may be added to the knowledge graph anymore. It is considered frozen.
+- [x] The reporting phase formats the results in the knowledge graph for a specific need. Creating a package SPDX manifest is done by using a reporter, as is triggering notification or producing CI test results. During the reporting phase, no additional data may be added to the knowledge graph anymore. It is considered frozen.
 
 ### C and Python build graphs
 
