@@ -74,6 +74,56 @@ This was part of the deliverable
 4.3
 "_D4.3 Implementation of a license compliance and compatibility solver operating on the call graphs - Version 1_".
 
+## Technical details
+
+QMSTR is a modular application
+composed of three main phases:
+build,
+analysis,
+and
+report.
+
+To achieve this task,
+we developed a
+[custom reporter](https://github.com/endocode/qmstr/tree/fasten-reporter-standalone/modules/reporters/fasten-reporter-standalone)
+(phase 3 module)
+to fetch data of interest
+and
+format it accordingly to
+[this format](https://github.com/fasten-project/fasten/wiki/Kafka-Topics#fastenqmstr).
+More specifically,
+this version returns
+licenses
+and
+SHA-1 hashes
+of
+`*.java`
+and
+`*.class`
+files.
+
+So far,
+QMSTR has been using
+classic
+[gRPC](https://grpc.io/)
+calls
+to orchestrate its different modules,
+but to achieve better
+maintanibility,
+robustness,
+and
+(horizontal) scalability,
+it is progressively moving towards
+a message broker-based solution.
+The
+custom reporter
+waits for a
+[RabbitMQ](https://www.rabbitmq.com)
+message
+before starting its execution:
+this will make sure that reporting
+starts once the build and analysis phase are over.
+
 # Next steps
 
 ### MVP: remaining phases
