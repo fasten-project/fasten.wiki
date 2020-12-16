@@ -109,7 +109,7 @@ classic
 calls
 to orchestrate its different modules,
 but to achieve better
-maintanibility,
+maintainability,
 robustness,
 and
 (horizontal) scalability,
