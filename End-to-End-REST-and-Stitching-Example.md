@@ -1,4 +1,4 @@
-Here we describe how users of REST API such as build integration tools can use FASTEN Knowledge-base and Core libraries to do their desired analysis.
+Here we describe how users of [REST API](https://github.com/fasten-project/fasten/wiki/API-endpoints-for-Maven-projects) such as build integration tools can use FASTEN Knowledge-base and Core libraries to do their desired analysis.
 
 As an example let's assume a user wants to investigate if his/her application `a:a:0` is using any vulnerability in method-level. 
 The following steps should be taken to perform such analysis:
