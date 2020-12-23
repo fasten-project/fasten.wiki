@@ -242,7 +242,7 @@ CREATE TABLE edges
 -- CREATE INDEX CONCURRENTLY module_contents_file_id ON module_contents USING btree (file_id);
 -- CREATE INDEX CONCURRENTLY binary_modules_package_version_id ON binary_modules USING btree (package_version_id);
 -- CREATE INDEX CONCURRENTLY binary_module_contents_binary_module_id ON binary_module_contents USING btree (binary_module_id);
--- CREATE INDEX CONCURRENTLY binary_module_contents_file_id ON binary_module_contents USING btree (file_id);
+CREATE INDEX CONCURRENTLY binary_module_contents_file_id ON binary_module_contents USING btree (file_id);
 -- CREATE INDEX CONCURRENTLY callables_module_id ON callables USING btree (module_id);
 -- CREATE INDEX CONCURRENTLY edges_source_id ON edges USING btree (source_id);
 -- CREATE INDEX CONCURRENTLY edges_target_id ON edges USING btree (target_id);
