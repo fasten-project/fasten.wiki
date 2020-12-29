@@ -204,7 +204,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td><ul><li><code>200</code>: OK</li></ul></td>
 <td>
 <code>
-"link to JSON RCG for downloading>"
+"link to JSON RCG for downloading"
 </code>
 </td>
 </tr>
@@ -217,7 +217,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td><ul><li><code>200</code>: OK</li></ul></td>
 <td>
 <code>
-"link to JSON RCG for downloading>"
+"link to JSON RCG for downloading"
 </code>
 </td>
 </tr>
