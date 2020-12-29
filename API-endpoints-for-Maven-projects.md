@@ -39,12 +39,38 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 </thead>
 <tbody>
 <tr>
-<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
-<td><code>/mvn/packages/{pkg}</code></td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
+<td><code>/mvn/packages</code></td>
 <td><code>GET</code></td>
 <td>—</td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><ul><li><code>200</code>: Packages returned</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li></ul></td>
+<td>
+<code>
+{
+	"id": bigint,
+	"package_name": text,
+	"forge": text,
+	"project_name": text,
+	"repository": text,
+	"created_at": timestamp,
+	"version": text
+}
+</code>
+<br /><br />
+<ul>
+<li>Search packages</li>
+</ul>
+</td>
+</tr>
+<tr>
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
+<td><code>/mvn/packages/search</code></td>
+<td><code>GET</code></td>
 <td>—</td>
-<td><ul><li><code>200</code>: Package returned</li><li><code>404</code>: Package not found</li></ul></td>
+<td><code>packageName</code>: <code>text</code>, <code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><ul><li><code>200</code>: Packages returned</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li></ul></td>
 <td>
 <code>
 [
@@ -54,20 +80,44 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 		"forge": text,
 		"project_name": text,
 		"repository": text,
-		"created_at": timestamp,
-		"version": text
+		"created_at": timestamp
+	}
+]
+</code>
+<br /><br />
+<ul>
+<li>All packages</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
+<td><code>/mvn/packages/{pkg}</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td>—</td>
+<td><ul><li><code>200</code>: Package returned</li></ul></td>
+<td>
+<code>
+[
+	{
+		"id": bigint,
+		"package_name": text,
+		"forge": text,
+		"project_name": text,
+		"repository": text,
+		"created_at": timestamp
 	}
 ]
 </code>
 <br /><br />
 <ul>
 <li>One package with its <a href="https://github.com/fasten-project/fasten/issues/129">latest version</a> number.</li>
-<li>Only one element, <a href="https://github.com/fasten-project/fasten/issues/131">it won't be an array soon</a>.</li>
 </ul>
 </td>
 </tr>
 <tr>
-<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/versions</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -89,7 +139,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 </td>
 </tr>
 <tr>
-<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -97,23 +147,19 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
 <td>
 <code>
-[
-	{
-		"id": bigint,
-		"package_id": bigint,
-		"version": text,
-		"cg_generator": text,
-		"created_at": timestamp,
-		"metadata": jsonb
-	}
-]
+{
+	"id": bigint,
+	"package_id": bigint,
+	"version": text,
+	"cg_generator": text,
+	"created_at": timestamp,
+	"metadata": jsonb
+}
 </code>
-<br /><br />
-<p>Only one element, <a href="https://github.com/fasten-project/fasten/issues/131">it won't be an array soon</a>.</p>
 </td>
 </tr>
 <tr>
-<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/metadata</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -121,20 +167,16 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
 <td>
 <code>
-[
-	{
-		"package_name": text,
-		"version": text,
-		"metadata": jsonb
-	}
-]
+{
+	"package_name": text,
+	"version": text,
+	"metadata": json
+}
 </code>
-<br /><br />
-<p>Only one element, <a href="https://github.com/fasten-project/fasten/issues/131">it won't be an array soon</a>.</p>
 </td>
 </tr>
 <tr>
-<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/callgraph</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -153,12 +195,34 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <p>Could be retrieved directly from graph DB.</p>
 </td>
 </tr>
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
+<td><code>/mvn/packages/{pkg}/{pkg_ver}/rcg</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td>—</td>
+<td><ul><li><code>200</code>: OK</li></ul></td>
+<td>
+<code>
+"link to JSON RCG for downloading>"
+</code>
+</td>
+</tr>
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
+<td><code>/mvn/package_version/{pkg_version_id}/rcg</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td>—</td>
+<td><ul><li><code>200</code>: OK</li></ul></td>
+<td>
+<code>
+"link to JSON RCG for downloading>"
+</code>
+</td>
+</tr>
 </tbody>
 </table>
-<!--
-| :hourglass_flowing_sand:<br/><sub>Not yet</sub> | `/mvn/packages/{pkg}/{pkg_ver}/callgraph` | `GET` | — | `limit`: `integer`, `offset`: `integer`, `resolve`: `dateTime`, `full`: `boolean` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`400`: Invalid timestamp</li><li>`404`: Package not found</li><li>`404`: Package version not found</li></ul> | ? | Graph stichting is a WIP. Will be retrievable through a simple `mvn` call. |
-| :hourglass_flowing_sand:<br/><sub>Not yet</sub> | `/mvn/packages/{pkg}/{pkg_ver}/vulnerabilities` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li></ul> | `callables:metadata` | — |
--->
 
 ### Dependencies
 
@@ -176,7 +240,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 </thead>
 <tbody>
 <tr>
-<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/deps</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -219,7 +283,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 </thead>
 <tbody>
 <tr>
-<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/modules</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -317,7 +381,7 @@ callables:*
 </thead>
 <tbody>
 <tr>
-<td align="center">&#x2705;:warning:<br/><sub>Not tested due to missing data in KB.<br/>Also Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
+<td align="center">&#x2705;:warning:<br/><sub>Not tested due to missing data in KB.<br/>Also Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/binary-modules</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -326,7 +390,7 @@ callables:*
 <td><code>binary_modules:*</code></td>
 </tr>
 <tr>
-<td align="center">&#x2705;:warning:<br/><sub>Not tested due to missing data in KB.<br/>Also Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
+<td align="center">&#x2705;:warning:<br/><sub>Not tested due to missing data in KB.<br/>Also Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/binary-modules/{binary}/metadata</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -335,7 +399,7 @@ callables:*
 <td><code>binary_modules:metadata</code></td>
 </tr>
 <tr>
-<td align="center">&#x2705;:warning:<br/><sub>Not tested due to missing data in KB.<br/>Also Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
+<td align="center">&#x2705;:warning:<br/><sub>Not tested due to missing data in KB.<br/>Also Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/binary-modules/{binary}/files</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -364,7 +428,7 @@ Callable ID = module ID (package version) + FASTEN URI + other
 </thead>
 <tbody>
 <tr>
-<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/callables</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -414,7 +478,7 @@ callables:metadata
 </thead>
 <tbody>
 <tr>
-<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/edges</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -441,7 +505,7 @@ callables:metadata
 </thead>
 <tbody>
 <tr>
-<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/files</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -468,7 +532,7 @@ callables:metadata
 </thead>
 <tbody>
 <tr>
-<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/resolve/dependencies</code></td>
 <td><code>GET</code></td>
 <td>—</td>
@@ -477,7 +541,7 @@ callables:metadata
 <td><code>revisions:*</code></td>
 </tr>
 <tr>
-<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/87">tests</a></sub></td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/resolve/dependents</code></td>
 <td><code>GET</code></td>
 <td>—</td>
