@@ -301,12 +301,12 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 </td>
 </tr>
 <tr>
-<td align="center">&#x1F41E;<br/><sub><a href="https://github.com/fasten-project/fasten/issues/130">Unsupported encoded URI</a></sub></td>
-<td><code>/mvn/packages/{pkg}/{pkg_ver}/modules/{namespace}/metadata</code></td>
-<td><code>GET</code></td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
+<td><code>/mvn/packages/{pkg}/{pkg_ver}/modules/metadata</code></td>
+<td><code>POST</code></td>
+<td><code>"module namespace"</code></td>
 <td>—</td>
-<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
-<td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: Module namespace not found</li></ul></td>
+<td><ul><li><code>200</code>: OK</li><li><code>404</code>: Module namespace not found</li></ul></td>
 <td>
 <code>
 [
@@ -318,15 +318,13 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 	}
 ]
 </code>
-<br /><br />
-<p>Only one element, <a href="https://github.com/fasten-project/fasten/issues/131">it won't be an array soon</a>.</p>
 </td>
 </tr>
 <tr>
-<td align="center">&#x1F41E;<br/><sub><a href="https://github.com/fasten-project/fasten/issues/130">Unsupported encoded URI</a></sub></td>
-<td><code>/mvn/packages/{pkg}/{pkg_ver}/modules/{namespace}/files</code></td>
-<td><code>GET</code></td>
-<td>—</td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
+<td><code>/mvn/packages/{pkg}/{pkg_ver}/modules/files</code></td>
+<td><code>POST</code></td>
+<td><code>"module namespace"</code></td>
 <td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: Module namespace not found</li></ul></td>
 <td>
@@ -345,18 +343,27 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 </td>
 </tr>
 <tr>
-<td align="center">&#x1F41E;<br/><sub><a href="https://github.com/fasten-project/fasten/issues/130">Unsupported encoded URI</a></sub></td>
-<td><code>/mvn/packages/{pkg}/{pkg_ver}/modules/{namespace}/callables</code></td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
+<td><code>/mvn/packages/{pkg}/{pkg_ver}/modules/callables</code></td>
 <td><code>GET</code></td>
-<td>—</td>
+<td><code>"module namespace"</code></td>
 <td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: Module namespace not found</li></ul></td>
 <td>
 <code>
-callables:*
+[
+	{
+		"id": bigint,
+		"module_id": bigint,
+		"fasten_uri": text,
+		"is_internal_call": boolean,
+		"created_at": timestamp,
+		"line_start": int,
+		"line_end": int,
+		"metadata": json
+	}
+]
 </code>
-<br /><br />
-<p>Retrievably directly from graph DB, one-line query.</p>
 </td>
 </tr>
 </tbody>
