@@ -132,7 +132,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 		"version": text,
 		"cg_generator": text,
 		"created_at": timestamp,
-		"metadata": jsonb
+		"metadata": json
 	}
 ]
 </code>
@@ -153,7 +153,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 	"version": text,
 	"cg_generator": text,
 	"created_at": timestamp,
-	"metadata": jsonb
+	"metadata": json
 }
 </code>
 </td>
@@ -255,7 +255,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 		"version_range": [
 			text
 		],
-		"metadata": jsonb
+		"metadata": json
 	}
 ]
 </code>
@@ -263,9 +263,6 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 </tr>
 </tbody>
 </table>
-<!--
-| :hourglass_flowing_sand:<br/><sub>Not yet</sub> | `/mvn/packages/{pkg}/{pkg_ver}/deps` | `GET` | — | `limit`: `integer`, `offset`: `integer`, `resolve`: `dateTime` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`400`: Invalid timestamp</li><li>`404`: Package not found</li><li>`404`: Package version not found</li></ul> | ? | Depends on `/mvn/packages/{pkg}/{pkg_ver}/callgraph`. |
--->
 
 ### Modules
 
@@ -297,7 +294,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 		"package_version_id": binint,
 		"namespace": text,
 		"created_at": timestamp,
-		"metadata": jsonb
+		"metadata": json
 	}
 ]
 </code>
@@ -317,7 +314,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 		"package_name": text,
         "version": text,
         "namespace": text,
-        "metadata": jsonb
+        "metadata": json
 	}
 ]
 </code>
@@ -341,7 +338,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 		"path": text,
 		"checksum": bytea,
 		"created_at": timestamp,
-		"metadata": jsonb
+		"metadata": json
 	}
 ]
 </code>
