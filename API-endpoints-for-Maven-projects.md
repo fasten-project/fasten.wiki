@@ -594,7 +594,20 @@ Callable ID = module ID (package version) + FASTEN URI
 <td>—</td>
 <td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
-<td><code>files:*</code></td>
+<td>
+<code>
+[
+	{
+		"id": bigint,
+		"package_version_id": bigint,
+		"path": text,
+		"checksum": bytea,
+		"created_at": timestamp,
+		"metadata": json
+	}
+]
+</code>
+</td>
 </tr>
 </tbody>
 </table>
@@ -621,7 +634,20 @@ Callable ID = module ID (package version) + FASTEN URI
 <td>—</td>
 <td><code>transitive</code>: <code>boolean</code>, <code>timestamp</code>: <code>long</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
-<td><code>revisions:*</code></td>
+<td>
+<code>
+[
+	{
+		"id": bigint
+		"artifactId": text,
+		"groupId": text,
+		"version": text,
+		"createdAt": timestamp,
+		"url": text
+	}
+]
+</code>
+</td>
 </tr>
 <tr>
 <td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
@@ -630,7 +656,20 @@ Callable ID = module ID (package version) + FASTEN URI
 <td>—</td>
 <td><code>transitive</code>: <code>boolean</code>, <code>timestamp</code>: <code>long</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
-<td><code>revisions:*</code></td>
+<td>
+<code>
+[
+	{
+		"id": bigint
+		"artifactId": text,
+		"groupId": text,
+		"version": text,
+		"createdAt": timestamp,
+		"url": text
+	}
+]
+</code>
+</td>
 </tr>
 </tbody>
 </table>
