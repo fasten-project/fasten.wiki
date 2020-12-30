@@ -391,7 +391,8 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td>—</td>
 <td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
-<td><code>
+<td>
+<code>
 [
 	{
 		"package_name": text,
@@ -400,7 +401,8 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
         "metadata": json
 	}
 ]
-</code></td>
+</code>
+</td>
 </tr>
 <tr>
 <td align="center">&#x2705;:warning:<br/><sub>Not tested due to missing data in KB.<br/>Also Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
@@ -409,7 +411,8 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td>—</td>
 <td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: Binary name not found</li></ul></td>
-<td><code>
+<td>
+<code>
 [
 	{
 		"package_name": text,
@@ -418,7 +421,8 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
         "metadata": json
 	}
 ]
-</code></td>
+</code>
+</td>
 </tr>
 <tr>
 <td align="center">&#x2705;:warning:<br/><sub>Not tested due to missing data in KB.<br/>Also Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
@@ -427,7 +431,8 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td>—</td>
 <td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: Binary name not found</li></ul></td>
-<td><code>
+<td>
+<code>
 [
 	{
 		"id": bigint,
@@ -438,7 +443,8 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 		"metadata": json
 	}
 ]
-</code></td>
+</code>
+</td>
 </tr>
 </tbody>
 </table>
@@ -469,31 +475,41 @@ Callable ID = module ID (package version) + FASTEN URI
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
 <td>
 <code>
-callables:*
+[
+	{
+		"id": bigint,
+		"module_id": bigint,
+		"fasten_uri": text,
+		"is_internal_call": boolean,
+		"created_at": timestamp,
+		"line_start": int,
+		"line_end": int,
+		"metadata": json
+	}
+]
 </code>
-<br /><br />
-<p>Retrievably directly from graph DB, one-line query.</p>
 </td>
 </tr>
 <tr>
-<td align="center">&#x1F41E;<br/><sub><a href="https://github.com/fasten-project/fasten/issues/130">Unsupported encoded URI</a></sub></td>
-<td><code>/mvn/packages/{pkg}/{pkg_ver}/{fasten_uri}/metadata</code></td>
-<td><code>GET</code></td>
-<td>—</td>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
+<td><code>/mvn/packages/{pkg}/{pkg_ver}/callable/metadata</code></td>
+<td><code>POST</code></td>
+<td><code>"fasten uri"</code></td>
 <td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: FASTEN URI not found</li></ul></td>
 <td>
 <code>
-callables:metadata
+{
+  "package_name": text,
+  "version": text,
+  "fasten_uri": text,
+  "metadata": json
+}
 </code>
 </td>
 </tr>
 </tbody>
 </table>
-<!--
-| :hourglass_flowing_sand:<br/><sub>Not yet</sub> | `/mvn/packages/{pkg}/{pkg_ver}/{fasten_uri}/reach` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li><li>`404`: FASTEN URI not found</li></ul> | `dependencies:dependency_id` | There should be a query for this already. |
-| :hourglass_flowing_sand:<br/><sub>Not yet</sub> | `/mvn/packages/{pkg}/{pkg_ver}/{fasten_uri}/vulnerabilities` | `GET` | — | `limit`: `integer`, `offset`: `integer` | <ul><li>`200`: OK</li><li>`400`: Invalid limit value</li><li>`400`: Invalid offset value</li><li>`404`: Package not found</li><li>`404`: Package version not found</li><li>`404`: FASTEN URI not found</li></ul> | `callables:metadata` | Vulnerabilities only. |
--->
 
 ### Edges
 
