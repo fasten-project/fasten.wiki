@@ -495,8 +495,8 @@ Callable ID = module ID (package version) + FASTEN URI
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/callable/metadata</code></td>
 <td><code>POST</code></td>
 <td><code>"fasten uri"</code></td>
-<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
-<td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: FASTEN URI not found</li></ul></td>
+<td>—</td>
+<td><ul><li><code>200</code>: OK</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: FASTEN URI not found</li></ul></td>
 <td>
 <code>
 {
@@ -504,6 +504,23 @@ Callable ID = module ID (package version) + FASTEN URI
   "version": text,
   "fasten_uri": text,
   "metadata": json
+}
+</code>
+</td>
+</tr>
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
+<td><code>/callables</code></td>
+<td><code>POST</code></td>
+<td><code>List of fully qualified FASTEN URIs</code></td>
+<td>—</td>
+<td><ul><li><code>200</code>: OK</li></ul></td>
+<td>
+<code>
+{
+  "<uri1>": metadata:json,
+  "<uri2>": metadata:json,
+  ...
 }
 </code>
 </td>
@@ -533,7 +550,24 @@ Callable ID = module ID (package version) + FASTEN URI
 <td>—</td>
 <td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
-<td><code>edges:*</code></td>
+<td>
+<code>
+[
+	{
+		"source_id": bigint,
+		"target_id": bigint,
+		"receivers": [
+			{
+				"line": int,
+				"type": text,
+				"receiver_uri": text
+			}
+		],
+		"metadata": json
+  	}
+]
+</code>
+</td>
 </tr>
 </tbody>
 </table>
