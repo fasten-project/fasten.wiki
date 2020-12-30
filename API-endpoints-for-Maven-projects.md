@@ -673,3 +673,105 @@ Callable ID = module ID (package version) + FASTEN URI
 </tr>
 </tbody>
 </table>
+
+### Stitching/Integration
+
+### Resolution
+
+<table>
+<thead>
+<tr>
+<th align="center">Done</th>
+<th>Resource</th>
+<th>Method</th>
+<th>Req. body</th>
+<th>Query params</th>
+<th>Response codes</th>
+<th>Response body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
+<td><code>/callables</code></td>
+<td><code>POST</code></td>
+<td><code>List of GIDs (callable IDs)</code></td>
+<td>—</td>
+<td><ul><li><code>200</code>: OK</li></ul></td>
+<td>
+<code>
+{
+	"gid1": full_fasten_uri:text,
+	"gid2": full_fasten_uri:text,
+	...
+}
+</code>
+</td>
+</tr>
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
+<td><code>/metadata/callables</code></td>
+<td><code>POST</code></td>
+<td><code>List of full FASTEN URIs</code></td>
+<td><code>allAttributes</code>: <code>boolean</code>, <code>attributes</code>: <code>list:text</code></td>
+<td><ul><li><code>200</code>: OK</li></ul></td>
+<td>
+<code>
+{
+	"fasten_uri1": callable_metadata:json,
+	"fasten_uri2": callable_metadata:json,
+	...
+}
+</code>
+</td>
+</tr>
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
+<td><code>/resolve_dependencies</code></td>
+<td><code>POST</code></td>
+<td><code>List of Maven coordinates (dependencies)</code></td>
+<td>—</td>
+<td><ul><li><code>200</code>: OK</li></ul></td>
+<td>
+<code>
+{
+	"nodes": [
+		node_id:bigint
+	],
+	"edges": [
+		[
+			source_id:bigint,
+			target_id:bigint
+		],
+		...
+	]
+}
+</code>
+</td>
+</tr>
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
+<td><code>/__INTERNAL__/packages/{pkg_version_id}/directedgraph</code></td>
+<td><code>GET</code></td>
+<td><code>—</code></td>
+<td><code>needStitching</code>: <code>boolean</code>, <code>timestamp</code>: <code>long</code></td>
+<td><ul><li><code>200</code>: OK</li></ul></td>
+<td>
+<code>
+{
+	"nodes": [
+		node_id:bigint
+	],
+	"edges": [
+		[
+			source_id:bigint,
+			target_id:bigint
+		],
+		...
+	]
+}
+</code>
+</td>
+</tr>
+</tbody>
+</table>
