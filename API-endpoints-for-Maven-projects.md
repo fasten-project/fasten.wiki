@@ -391,16 +391,34 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td>—</td>
 <td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
-<td><code>binary_modules:*</code></td>
+<td><code>
+[
+	{
+		"package_name": text,
+        "version": text,
+        "name": text,
+        "metadata": json
+	}
+]
+</code></td>
 </tr>
 <tr>
 <td align="center">&#x2705;:warning:<br/><sub>Not tested due to missing data in KB.<br/>Also Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
-<td><code>/mvn/packages/{pkg}/{pkg_ver}/binary-modules/{binary}/metadata</code></td>
+<td><code>/mvn/packages/{pkg}/{pkg_ver}/binary-modules/{binary_module}/metadata</code></td>
 <td><code>GET</code></td>
 <td>—</td>
 <td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: Binary name not found</li></ul></td>
-<td><code>binary_modules:metadata</code></td>
+<td><code>
+[
+	{
+		"package_name": text,
+        "version": text,
+        "name": text,
+        "metadata": json
+	}
+]
+</code></td>
 </tr>
 <tr>
 <td align="center">&#x2705;:warning:<br/><sub>Not tested due to missing data in KB.<br/>Also Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
@@ -409,14 +427,25 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td>—</td>
 <td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: Binary name not found</li></ul></td>
-<td><code>files:*</code></td>
+<td><code>
+[
+	{
+		"id": bigint,
+		"package_version_id": bigint,
+		"path": text,
+		"checksum": bytea,
+		"created_at": timestamp,
+		"metadata": json
+	}
+]
+</code></td>
 </tr>
 </tbody>
 </table>
 
 ### Callables
 
-Callable ID = module ID (package version) + FASTEN URI + other
+Callable ID = module ID (package version) + FASTEN URI
 
 <table>
 <thead>
