@@ -11,7 +11,7 @@
     - [Edges](#edges)
     - [Files](#files)
     - [Resolution](#resolution)
-    - [Stitching/Integration](#stitching_integration)
+    - [Stitching/Integration](#stitchingintegration)
 
 # Getting started
 
