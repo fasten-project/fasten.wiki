@@ -10,6 +10,8 @@
     - [Callables](#callables)
     - [Edges](#edges)
     - [Files](#files)
+    - [Resolution](#resolution)
+    - [Stitching/Integration](#stitching_integration)
 
 # Getting started
 
@@ -676,8 +678,6 @@ Callable ID = module ID (package version) + FASTEN URI
 
 ### Stitching/Integration
 
-### Resolution
-
 <table>
 <thead>
 <tr>
@@ -693,7 +693,7 @@ Callable ID = module ID (package version) + FASTEN URI
 <tbody>
 <tr>
 <td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
-<td><code>/callables</code></td>
+<td><code>/callable_uris</code></td>
 <td><code>POST</code></td>
 <td><code>List of GIDs (callable IDs)</code></td>
 <td>—</td>
