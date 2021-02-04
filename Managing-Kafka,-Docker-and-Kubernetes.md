@@ -18,6 +18,7 @@ This page describes essential and useful commands for Kafka, Docker and Kubernet
   - [Listing Running Docker containers](#listing-running-docker-containers)
   - [Building a Docker image](#building-a-docker-image)
   - [Starting a Docker container](#starting-a-docker-container)
+  - [Stopping a Docker container](#stopping-a-docker-container)
   - [Tagging a Docker image](#tagging-a-docker-image)
   - [Pushing a Docker image](#pushing-a-docker-image)
   - [Removing a Docker image](#removing-a-docker-image)
@@ -202,6 +203,12 @@ Replace the `image-name` with your desired name and change `docker-file` to the 
 docker run -d image-name
 ```
 Replace `image-name` with the name of the Docker image that you want to run.
+
+## Stopping a Docker container
+```
+docker stop container-id
+```
+Replace the `container-id` with the container ID of the Docker container you want to stop.
 
 ## Tagging a Docker image
 This command is useful when you want to publish your Docker image on Dockerhub.
