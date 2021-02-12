@@ -5,7 +5,7 @@ We decided to use [PostgreSQL](https://www.postgresql.org/docs/12/release-12.htm
 
 # Schema
 Depicted below is the E/R diagram of the metadata database schema we have devised:
-![FASTEN Metadata Database Schema](https://user-images.githubusercontent.com/8766163/93773151-06b68780-fc20-11ea-8a9e-8166ee80dfc6.png)
+![LazyIngestion  FASTEN Metadata Database Schema](https://user-images.githubusercontent.com/8766163/107768692-8401a680-6d3f-11eb-8731-5f618058286d.png)
 
 ### Explanation
 * The `packages` table contains basic information about the packages/products like the name of the package, forge, repository URL and etc.
@@ -18,6 +18,8 @@ Depicted below is the E/R diagram of the metadata database schema we have devise
 * Each package version also has binary modules for some of the languages. `binary_modules` are very similar to `module`, but they are supposed to store data for binary modules and link to binary files.
 * Similarly to modules, `binary_modules` has many-to-many relationship realized by the `binary_module_contents` table.
 * In C programming language programs can have virtual implementations and in order to facilitate this relationship, there is a table `virtual_implemetations` that describes a many-to-many relationship between the package_verions table and itself.
+* `ingested_artifacts` table contains artifacts that have been ingested using REST API's lazy ingestion
+* `artifact_repositories` table holds the base URLs to the artifact repositories used to download the artifacts such as Maven Central.
 
 ### Additional metadata
 **From POM Analyzer**
