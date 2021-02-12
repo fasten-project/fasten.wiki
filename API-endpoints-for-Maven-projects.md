@@ -1,7 +1,6 @@
 # ToC
 
 - [Getting started](#getting-started)
-    - [Useful links](#useful-links)
 - [Endpoints](#endpoints)
     - [Packages and package versions](#packages-and-package-versions)
     - [Dependencies](#dependencies)
@@ -12,16 +11,11 @@
     - [Files](#files)
     - [Resolution](#resolution)
     - [Stitching/Integration](#stitchingintegration)
+- [Lazy ingestion](#lazy-ingestion)
 
 # Getting started
 
-Take a look at the [documentation](https://github.com/fasten-project/fasten/blob/kbapi/analyzer/restapi-plugin/README.md) to see how to launch the REST server.
-
-### Useful links
-
-- [Branch](https://github.com/fasten-project/fasten/tree/kbapi)
-- [Documentation](https://github.com/fasten-project/fasten/blob/kbapi/analyzer/restapi-plugin/README.md)
-- [(Draft) PR](https://github.com/fasten-project/fasten/pull/80)
+Take a look at the [documentation](https://github.com/fasten-project/fasten/tree/develop/analyzer/restapi-plugin/README.md) to see how to launch the REST server.
 
 # Endpoints
 
@@ -145,7 +139,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td><code>/mvn/packages/{pkg}/{pkg_ver}</code></td>
 <td><code>GET</code></td>
 <td>—</td>
-<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code>, <code>artifactRepository</code>: <code>text</code>, <code>releaseDate</code>: <code>long</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
 <td>
 <code>
@@ -165,7 +159,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/metadata</code></td>
 <td><code>GET</code></td>
 <td>—</td>
-<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code>, <code>artifactRepository</code>: <code>text</code>, <code>releaseDate</code>: <code>long</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
 <td>
 <code>
@@ -182,7 +176,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/callgraph</code></td>
 <td><code>GET</code></td>
 <td>—</td>
-<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code>, <code>artifactRepository</code>: <code>text</code>, <code>releaseDate</code>: <code>long</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
 <td>
 <code>
@@ -202,7 +196,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/rcg</code></td>
 <td><code>GET</code></td>
 <td>—</td>
-<td>—</td>
+<td><code>artifactRepository</code>: <code>text</code>, <code>releaseDate</code>: <code>long</code></td>
 <td><ul><li><code>200</code>: OK</li></ul></td>
 <td>
 <code>
@@ -246,7 +240,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/deps</code></td>
 <td><code>GET</code></td>
 <td>—</td>
-<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code>, <code>artifactRepository</code>: <code>text</code>, <code>releaseDate</code>: <code>long</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
 <td>
 <code>
@@ -286,7 +280,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/modules</code></td>
 <td><code>GET</code></td>
 <td>—</td>
-<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code>, <code>artifactRepository</code>: <code>text</code>, <code>releaseDate</code>: <code>long</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
 <td>
 <code>
@@ -307,7 +301,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/modules/metadata</code></td>
 <td><code>POST</code></td>
 <td><code>"module namespace"</code></td>
-<td>—</td>
+<td><code>artifactRepository</code>: <code>text</code>, <code>releaseDate</code>: <code>long</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>404</code>: Module namespace not found</li></ul></td>
 <td>
 <code>
@@ -327,7 +321,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/modules/files</code></td>
 <td><code>POST</code></td>
 <td><code>"module namespace"</code></td>
-<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code>, <code>artifactRepository</code>: <code>text</code>, <code>releaseDate</code>: <code>long</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: Module namespace not found</li></ul></td>
 <td>
 <code>
@@ -349,7 +343,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/modules/callables</code></td>
 <td><code>GET</code></td>
 <td><code>"module namespace"</code></td>
-<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code>, <code>artifactRepository</code>: <code>text</code>, <code>releaseDate</code>: <code>long</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: Module namespace not found</li></ul></td>
 <td>
 <code>
@@ -391,7 +385,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/binary-modules</code></td>
 <td><code>GET</code></td>
 <td>—</td>
-<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code>, <code>artifactRepository</code>: <code>text</code>, <code>releaseDate</code>: <code>long</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
 <td>
 <code>
@@ -411,7 +405,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/binary-modules/{binary_module}/metadata</code></td>
 <td><code>GET</code></td>
 <td>—</td>
-<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code>, <code>artifactRepository</code>: <code>text</code>, <code>releaseDate</code>: <code>long</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: Binary name not found</li></ul></td>
 <td>
 <code>
@@ -431,7 +425,7 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/blob
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/binary-modules/{binary}/files</code></td>
 <td><code>GET</code></td>
 <td>—</td>
-<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code>, <code>artifactRepository</code>: <code>text</code>, <code>releaseDate</code>: <code>long</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: Binary name not found</li></ul></td>
 <td>
 <code>
@@ -473,7 +467,7 @@ Callable ID = module ID (package version) + FASTEN URI
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/callables</code></td>
 <td><code>GET</code></td>
 <td>—</td>
-<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code>, <code>artifactRepository</code>: <code>text</code>, <code>releaseDate</code>: <code>long</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
 <td>
 <code>
@@ -497,7 +491,7 @@ Callable ID = module ID (package version) + FASTEN URI
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/callable/metadata</code></td>
 <td><code>POST</code></td>
 <td><code>"fasten uri"</code></td>
-<td>—</td>
+<td><code>artifactRepository</code>: <code>text</code>, <code>releaseDate</code>: <code>long</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li><li><code>404</code>: FASTEN URI not found</li></ul></td>
 <td>
 <code>
@@ -550,7 +544,7 @@ Callable ID = module ID (package version) + FASTEN URI
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/edges</code></td>
 <td><code>GET</code></td>
 <td>—</td>
-<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code>, <code>artifactRepository</code>: <code>text</code>, <code>releaseDate</code>: <code>long</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
 <td>
 <code>
@@ -594,7 +588,7 @@ Callable ID = module ID (package version) + FASTEN URI
 <td><code>/mvn/packages/{pkg}/{pkg_ver}/files</code></td>
 <td><code>GET</code></td>
 <td>—</td>
-<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code>, <code>artifactRepository</code>: <code>text</code>, <code>releaseDate</code>: <code>long</code></td>
 <td><ul><li><code>200</code>: OK</li><li><code>400</code>: Invalid limit value</li><li><code>400</code>: Invalid offset value</li><li><code>404</code>: Package not found</li><li><code>404</code>: Package version not found</li></ul></td>
 <td>
 <code>
@@ -773,5 +767,59 @@ Callable ID = module ID (package version) + FASTEN URI
 </code>
 </td>
 </tr>
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
+<td><code>/__INTERNAL__/packages/{pkg}/{pkg_ver}/vulnerabilities</code></td>
+<td><code>GET</code></td>
+<td><code>—</code></td>
+<td><code>precise</code>: <code>boolean</code></td>
+<td><ul><li><code>200</code>: OK</li></ul></td>
+<td>
+<code>
+{
+    "<vulnerability1>": [
+        {"id": <callable_id>, "fasten_uri": "<callable uri>"},
+        ...
+    ],
+    "vulnerability2": [...]
+}
+</code>
+</td>
+</tr>
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
+<td><code>/__INTERNAL__/ingest/batch</code></td>
+<td><code>GET</code></td>
+<td><code>[
+  {
+    "groupId": "...",
+    "artifactId": "...",
+    "version": "...:,
+    "artifactRepository": "...",   // Optional! Default is Maven Central repository
+    "releaseDate": 1417709863000   // Optional! POMAnalyzer will try to automatically find the release date if not provided
+  }
+]</code></td>
+<td>-</td>
+<td><ul><li><code>200</code>: OK</li></ul></td>
+<td>-</td>
+</tr>
 </tbody>
 </table>
+
+# Lazy ingestion
+
+Every endpoint that has `{pkg}/{pkg_version}` in the URL also support the lazy ingestion. This means that if the requested artifact is not found in the database, this artifact will be added to the processing queue i.e. the pipeline input.
+
+## Workflow example
+
+When sending the request to the following URL for the first time `GET /mvn/packages/junit:junit/4.12`, the artifact will not be found and 201 CREATED will be sent as a response. Later, when the processing have completed, sending the same request will result in successfully obtaining the requested information (200 OK).
+
+## Different artifact repositories
+
+Lazy ingestion also supports retrieving artifacts from other repositories than Maven Central. Each lazy ingestion endpoint has optional `artifactRepository` request parameter. Your artifact repository base URL must be passed there.
+
+Example: `GET /mvn/packages/android.arch.code:common/1.1.1?artifactRepository=https://dl.google.com/android/maven2/`
+
+If `artifactRepository` is not specified then it is assumed to have the default value of Maven Central Repository (`https://repo.maven.apache.org/maven2/`).
+
+Also, if you the release date of the artifact is known, it can be passed to the same request as another optional parameter `releaseDate: long`. If `releaseDate` is not specified then POMAnalyzer will try to automatically retrieve it from the artifact repository by looking at the `Last-Modified` header of the POM file.
