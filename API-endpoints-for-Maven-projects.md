@@ -789,7 +789,7 @@ Callable ID = module ID (package version) + FASTEN URI
 <tr>
 <td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
 <td><code>/__INTERNAL__/ingest/batch</code></td>
-<td><code>GET</code></td>
+<td><code>POST</code></td>
 <td><code>[
   {
     "groupId": "...",
