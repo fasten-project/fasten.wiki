@@ -813,6 +813,7 @@ Every endpoint that has `{pkg}/{pkg_version}` in the URL also support the lazy i
 ## Workflow example
 
 When sending the request to the following URL for the first time `GET /mvn/packages/junit:junit/4.12`, the artifact will not be found and 201 CREATED will be sent as a response. Later, when the processing have completed, sending the same request will result in successfully obtaining the requested information (200 OK).
+However, before ingesting the artifact, it is checked for existence in the given artifact repository (or default repository - Maven Central). If the artifact is not found there, the user might have mistyped the artifact's name or repository, therefore a 400 BAD REQUEST response is returned.
 
 ## Different artifact repositories
 
