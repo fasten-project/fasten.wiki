@@ -104,7 +104,8 @@ _The following format describes C products from the Debian ecosystem._
                 "access": "public",
                 "defined": true,
                 "first": "77",
-                "last": "95"
+                "last": "95",
+                "product": ""
               },
               "uri": "/mutt;C/txt2c()",
               "files": ["util.c"]
@@ -119,7 +120,8 @@ _The following format describes C products from the Debian ecosystem._
               "access": "static",
               "defined": true,
               "first": "71",
-              "last": "235"
+              "last": "235",
+              "product": ""
             },
             "uri": "/;./mutt.c;choose_modules()",
             "files": ["mutt.c"]
@@ -136,7 +138,8 @@ _The following format describes C products from the Debian ecosystem._
                 "access": "public",
                 "defined": false,
                 "first": "33",
-                "last": "39"
+                "last": "39",
+                "product": ""
               },
               "uri": "//libncursesw6-dev/libncursesw6.a;C/di_system_init()",
               "files": ["/usr/include/libncursesw6/system/utils.h"]
@@ -151,7 +154,8 @@ _The following format describes C products from the Debian ecosystem._
               "access": "public",
               "defined": true,
               "first": "255",
-              "last": "266"
+              "last": "266",
+              "product": "libc6-dev"
             },
             "uri": "///libc.so;C/fgets()",
             "files": ["/usr/include/x86_64-linux-gnu/bits/stdio2.h"]
@@ -166,7 +170,8 @@ _The following format describes C products from the Debian ecosystem._
                 "access": "static",
                 "defined": true,
                 "first": "105",
-                "last": "108"
+                "last": "108",
+                "product": ""
               },
               "uri": "//libncursesw6-dev/;%2Fusr%2Finclude%2Flibncursesw6/client.h;capb()",
               "files": ["/usr/include/libncursesw6/client.h"]
@@ -214,7 +219,7 @@ are included in
 
 **Graph:** An object containing a list of `internalCalls`, `externalCalls`, and `resolvedCalls`.
 
-**functions:** an object with two keys. The first one, called `"internal"`, contains two other keys; `"binaries"` and `"static_functions"`. The `"binaries"` key contains all the binaries that are included in the analyzed revision. Each binary contains the functions that are defined in it. The `"static_functions"` key contains the static functions defined in the analyzed revision. The seond one called `"external"` has three keys. `"products"` which contains methods defined in statically linked libraries provided by the dependencies, `"undefined"` which includes all the dynamic functions, and `"static_functions"`. Each function declaration is composed of a key **uri**, a key **files** that is associated with a list of filenames, and a third one called **metadata** that contains extra information about functions. Specifically, it has four keys; (1) access (i.e., public or static), (2) first (i.e., first line number of function), (3) last (i.e., last line number of function), (4) defined (i.e. whether the call graph generator has detect the definition of the function).
+**functions:** an object with two keys. The first one, called `"internal"`, contains two other keys; `"binaries"` and `"static_functions"`. The `"binaries"` key contains all the binaries that are included in the analyzed revision. Each binary contains the functions that are defined in it. The `"static_functions"` key contains the static functions defined in the analyzed revision. The seond one called `"external"` has three keys. `"products"` which contains methods defined in statically linked libraries provided by the dependencies, `"undefined"` which includes all the dynamic functions, and `"static_functions"`. Each function declaration is composed of a key **uri**, a key **files** that is associated with a list of filenames, and a third one called **metadata** that contains extra information about functions. Specifically, it has five keys; (1) access (i.e., public or static), (2) first (i.e., first line number of function), (3) last (i.e., last line number of function), (4) defined (i.e. whether the call graph generator has detect the definition of the function), and (5) product (i.e., the product of the function in generation-time for undefined nodes).
 
 **Dependency objects:** Dependency objects are JSON objects that composed the depsets of a revision. This format is designed for Debian dependencies. Each object has:
 
