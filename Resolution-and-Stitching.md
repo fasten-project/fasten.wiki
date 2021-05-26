@@ -43,6 +43,26 @@ var graphResolver = new GraphMavenResolver();
 var dependentsSet = graphResolver.resolveDependents(group, artifact, version, timestamp, dbContext, transitive);
 ```
 
+### Updating dependency graph on Monster
+The dependency graph is serialzed and stored on Monster at `/mnt/fasten/mvn-depgraph/`.
+Updating dependency graph on Monster requires 4 steps:
+1. Stopping the REST API deployment (because it uses current dependency graph)
+```
+kubectl delete deployment -n fasten fasten-restapi
+```
+2. Deleting old dependency graph
+```
+rm <dependency-graph-path>/mvn_dep_graph.*
+```
+3. Generating new dependency graph (make sure to first build the latest version of FASTEN with `mvn clean install`)
+```
+PGPASSWORD=<postgres fastenro password> java -Xmx64g -cp docker/server/server-0.0.1-SNAPSHOT-with-dependencies.jar eu.fasten.core.maven.DependencyGraphBuilder <dependency-graph-path>/mvn_dep_graph
+```
+4. Starting REST API
+```
+kubectl apply -f k8s-deployments/fasten/rest-api/restapi-deployment.yaml
+```
+
 ## Online resolution
 If the database is not available then online resolution can be used for resolving dependencies. It downloads POM file of the given artifact, then runs `mvn dependency:list` and parses the output. Here is how it can be used:
 ```java
