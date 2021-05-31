@@ -1,12 +1,11 @@
-<<<<<<< HEAD
 # Introduction
 
 This page shows the License Compliance Verifier (LCV) logic and the Compatibility Matrix (CM), currently based on its demonstrator.
 
-The current state of this demonstrator represents a snapshot of rules that focuses on the compatibility of licenses. This pagewill give a short overview providing a contextual background on the current state of license documentation and compliance reporting.
+The current state of this demonstrator represents a snapshot of rules that focuses on the compatibility of licenses. This page will provide a brief overview of the current state of license documentation and compliance reporting.
 
-ScanCode's author Ombredanne in his recent article "Free and open source software license compliance: tools for software composition analysis" [@ombredanne2020free], presents a study [@ombredanne_clark_2019] carried out on license documentation, revealing that fewer than 5% of approximately 5,000 popular free and open-source software (FOSS) packages contained complete and unambiguous license documentation.
-His paper presents an accurate analysis of techniques and tools to identify which FOSS components compose a package, their provenance, and licenses.
+ScanCode's author Ombredanne in his recent article "Free and open-source software license compliance: tools for software composition analysis" [@ombredanne2020free], presents a study [@ombredanne_clark_2019] carried out on license documentation, revealing that fewer than 5% of approximately 5,000 popular free and open-source software (FOSS) packages contained complete and unambiguous license documentation.
+His paper presents an accurate analysis of techniques and tools to identify which FOSS components compose a package, provenance, and licenses.
 Furthermore, it presents a clear distinction between scanning and matching techniques, highlighting related advantages and drawbacks. This distinction makes them complementary to address problems associated with Software License Compliance (SLC).
 
 Scanning techniques are adopted to retrieve: information from package manifests and build scripts; explicit license notices, tags, mentions, and texts; other provenance clues, such as emails, URLs, and specific code constructs, i.e., programming language imports, include statements, namespaces, and code tree structures.
@@ -22,7 +21,7 @@ The LCV checks that each array element does not have compatibility issues with t
 To perform the license assessment, the LCV uses a Compatibility Matrix that stores compatibility rules. These assessments will fulfill the package metadata table of the Knowledge Base.
 
 # Technical details and implementation
-LCV is written in Python and can be executed in two modes: as a Command Line Interface (CLI) tool or a `flask` web server providing REST APIs.
+LCV is written in Python and can be executed in two modes: a Command Line Interface (CLI) tool or a `flask` web server providing REST APIs.
 The **[LCV source code](https://github.com/fasten-project/LCV-CM)** is available on GitHub.
 
 The whole process is composed of three main phases:
@@ -48,20 +47,20 @@ LCV, reading from the CSV, interprets `1` as True and `0` as False, making it st
 ## Endpoints
 
 Most of the endpoints provided by the LCV flask server are usable through GET and POST requests or via HTML forms.
-GET and POST requests can be performed e.g., with Postman, cURL, or can be called within other source code.
+GET and POST requests can be performed, e.g., with Postman, cURL, or can be called within other source code.
 We are performing these requests within the `License Compliance` Java plugin for integration with Fasten.
 
 From now on, the suffix **http://0.0.0.0:3251** to add before each endpoint is omitted.
 All the functions mentioned are located in `/src/LCVlib/verify.py`.
 
 ### Retrieving the outbound license using GitHub APIs
-There are two endpoints to retrieve outbound licenses from GitHub. One usable through an HTML page and the other running a POST request.
+There are two endpoints to retrieve outbound licenses from GitHub. One usable through an HTML page, and the other running a POST request.
 
 * */GitHubOutboundLicense* is a link to an HTML form that accepts the GitHub APIs license URL.
 
 * */GetGitHubOutboundLicense?url=https://api.github.com/repos/hope-for/hope-boot/license* is a POST method providing the SPDX-id for the given project (`hope-boot` in this example).
 
-Both endpoints make use of the `retrieveOutboundLicense()` function provided by the LCV libraries, which essentially parses the JSON retrieved interrogating the GitHub APIs and filters out the SPDX-id field.
+Both endpoints make use of the `retrieveOutboundLicense()` function provided by the LCV libraries, which essentially parses the JSON retrieved, interrogating the GitHub APIs, and filters out the SPDX-id field.
 
 
 ### Performing license compliance assessments - simple boolean output
@@ -69,9 +68,9 @@ Four endpoints provide a boolean output while performing license compliance asse
 The `SPDX` endpoints receive an array of `inbound licenses` in `SPDX-id` format, while the others refer to the Scancode name format. All the endpoints receive a single `outbound license` that should be in `SPDX-id` format.
 
 
-* */CompatibilityFlag* is a link to an HTML form composed by two fields, one to insert an array of comma separated inbound licenses (that also accepts only element), accepting Scancode names, and another to insert the single outbound license in SPDX-id format.
+* */CompatibilityFlag* is a link to an HTML form composed of two fields, one to insert an array of comma-separated inbound licenses (that also accepts the only element), accepting Scancode names, and another to insert the single outbound license in SPDX-id format.
 
-* */CompatibilitySPDXFlag* accepts both, the array of comma separated inbound licenses and the single outbound license in SPDX-id format.
+* */CompatibilitySPDXFlag* accepts both the array of comma-separated inbound licenses and the single outbound license in SPDX-id format.
 
 * */LicensesInputFlag?InboundLicenses=FirstInboundLicense,SecondInboundLicense, ... nInboundLicense&OutboundLicense=UniqueOutboundLicenseSPDXid* is a POST method that takes in input the array of comma separated inbound licenses (Scancode names) and the SPDX-id of a single outbound license.
 
@@ -98,7 +97,7 @@ It results from processing an array of booleans containing the compatibility rul
  * if all the elements are `True`, the LCV will provide `True` as a final value, and the license assessment will be flagged as `passed`,
  * if only one of the elements is `False`, the LCV will provide `False` as a final value, and the license assessment will be flagged as `not passed`.
 
-These endpoints perform the license compatibility assessment, but providing only boolean results, they cannot provide more detailed logs. Other endpoints will produce license compatibility logs.
+These endpoints perform the license compatibility assessment, but providing only boolean results cannot provide more detailed logs. Other endpoints will produce license compatibility logs.
 
 
 ### Providing logs related to the license compliance assessments.
@@ -148,7 +147,7 @@ We check the output using the `pm` object through test scripts written in JavaSc
 
 ## Integration with Fasten
 
-For the integration within Fasten, LCV will perform license-compliant assessments via REST APIs. A `flask` docker container will provide the APIs, while the java license compliance plugin will call them passing an array of inbound and a single outbound license to perform an assessment.
+For the integration within Fasten, LCV will perform license-compliant assessments via REST APIs. A `flask` docker container will provide the APIs. At the same time, the java license compliance plugin will call them passing an array of inbound and a single outbound license to perform an assessment.
 
 
 
@@ -233,7 +232,7 @@ Considering the number of inbound licenses:
 
 - 24 repositories are single inbound license projects; and 22 of them have the same inbound and outbound license,
 - 5 are double inbound license; and only two of them have the outbound license included in the set of inbounds,
-- 3 are triple inbound licenses, and supposedly all of them with the outbound included in the set of inbounds, but for two of them, GitHub APIs reported `NOASSERTION` as the outbound license.
+- 3 are triple inbound licenses, supposedly all of them with the outbound included in the set of inbounds. Still, for two of them, GitHub APIs reported `NOASSERTION` as the outbound license.
 
 
 By conducting these experiments and developing the LCV demonstrator, we propose our approach for performing an assessments-based license compliance verification when a set of inbound licenses a single outbound license is provided.
@@ -250,24 +249,24 @@ When analyzing a specific package, apart from looking at the local `Pom.xml` and
 
 Within our license detection, we mainly implement `scanning techniques`.
 
-Considering a best-case scenario, the whole scanned project and the licenses declared for the dependencies within the Pom.xml file do not present compatibility issues with the declared outbound license. Nevertheless, through another assessment, whenever we discover that a specific version of a dependency has license compatibility issues, to preserve this precious information that could be used in the future or to change previous assessments, the Fasten knowledge base should not be volatile.
+Considering a best-case scenario, the whole scanned project and the licenses declared for the dependencies within the Pom.xml file do not present compatibility issues with the declared outbound license. Nevertheless, through another assessment, whenever we discover that a specific version of a dependency has license compatibility issues, to preserve this precious information that could be used in the future or change previous assessments, the Fasten knowledge base should not be volatile.
 
 It is possible that performing license detection on a project that includes a dependency declared under a particular outbound license will not reveal license compatibility issues. However, it is also possible that performing license detection upon that particular dependency, considered as the final package, reveals that it has compatibility issues, mainly if the license detection phase performs `matching techniques`.
 
 In [@ombredanne2020free], Ombredanne provides a detailed explanation about the differences between `scanning` and `matching`. The latter substantially matches a portion of source code, using hash functions, against well-known databases (e.g., Software Heritage[@di2017software][@pietri2019software], Clearly Defined[@ClearlyD9:online]) to check if someone else has already released that code under a particular license.
 
-This technique would detect portions of code inserted in a final package without considering the license under which the code was released.
+This technique would detect portions of code inserted in a final package without considering the license under which it released the code.
 
-In order to use license information discovered in the aftermath, it should be stored in a non-volatile database, enabling the License Compliance plugin to retrieve it.
+To use license information discovered in the aftermath, it should be stored in a non-volatile database, enabling the License Compliance plugin to retrieve it.
 While performing License Compliance, apart from the information retrieved from the analyzed package, external information in the knowledge base upon the same dependency version would help perform a more accurate assessment.
 
 Furthermore, without storing license information in the knowledge base permanently, it would make it impossible to "break the chain of license issues" triggered by that specific dependency version found not compliant in other assessments. We cannot see how to propagate the notification to all the packages using it because the architecture flushed previous license information, preventing us from knowing which already scanned package used the same dependency version.
 
-The logic that we wanted to express here is that it should be kept in mind to modify an assessment while discovering new license incompatibilities.
+The logic that we wanted to express here is that we should keep it in mind to modify an assessment while discovering new license incompatibilities.
 
 ## Unknown or misinterpreted licenses recognized by scanning tools.
 
-During this evaluation, we met two particular cases that revealed how tricky it could be for scanning tools to recognize precisely a specific license.
+We met two particular cases during this evaluation that revealed how tricky it could be for scanning tools to recognize precisely a specific license.
 
 This case is related to two files in two different repositories detected with `Unknown` and `Public Domain` licenses.
 
@@ -295,7 +294,7 @@ The second one is the production of logs related to the LCV verbose assessment. 
 It is essential to mention that when we started to write the code of the LCV demonstrator, we did not have the precious support of the OSADL matrix.
 
 To treat these two exceptional cases that the OSADL matrix has not treated, we added two rows and two columns in the matrix, handling an individual output for each association.
-Initially, looking at a few of the license dependencies graphs [@kapitsaki2017automating][@Licensec29:online], we relied upon the existence of a license interpreted as Public Domain, but we realized the tricky output provided by both scanning tools only after confronting our matrix with the one proposed by OSADL, which has been released only very recently.
+Initially, looking at a few of the license dependencies graphs [@kapitsaki2017automating][@Licensec29:online], we relied upon the existence of a license interpreted as Public Domain. Still, we realized the tricky output provided by both scanning tools only after confronting our matrix with the one proposed by OSADL, which has been released only very recently.
 
 Looking in the aftermath, we approached wrongly populating the matrix by inserting similar borderline cases.
 As a reasonable next step to perform, we should handle the insertion of this output provided by famous scanning tools throwing an exception, warning the users that these kinds of licenses should not appear within the inbound licenses, further indicating where this detection has occurred.
@@ -308,9 +307,7 @@ However, as it is possible to observe from the matrix that we are using in the G
 
 As a next step, we need to consider how to integrate the LCV within the Fasten architecture. It would be essential to understand if it could run as a docker container that does not necessarily die after each execution. Another option would be to translate the LCV logic entirely from Python to Java, but it would require an avoidable effort if the docker container approach is valid.
 
-Regarding the license detection phase, we should consider a functional approach applicable to the Fasten architecture, considering that the one adopted for this demonstrator, namely using QMSTR, cannot be integrated.
+Regarding the license detection phase, we should consider a functional approach applicable to the Fasten architecture. The one adopted for this demonstrator, namely using QMSTR, cannot be integrated.
 
 # References
-=======
-#LCV
->>>>>>> d8d8ed2cafa95adb486d8e8b41514fc7cf7c65da
+
