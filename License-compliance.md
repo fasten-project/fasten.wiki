@@ -215,8 +215,12 @@ The `/APIEndpoints` endpoint is a collection of most of the endpoints provided b
 </details>
 
 # Evaluation
+<details>
+  <summary>
+     We evaluated the `LCV demonstrator` collecting 32 GitHub repositories with the following characteristics:
+ </summary>
 
-We evaluated the `LCV demonstrator` collecting 32 GitHub repositories with the following characteristics:
+
 
 - A `pom.xml` file must be present in their root directory.
 - Smaller than 30 MB.
@@ -245,10 +249,17 @@ The `tests.py` python script loops each report and shows the result at the conso
 To run it, simply:
 `python3 tests.py`
 
+</details>
 
 ## Results
 
-LCV provides three output flags: True, False `DUC`.
+<details>
+  <summary>
+     LCV provides three output flags: True, False `DUC`.
+ </summary>
+
+
+
 True when a project is compliant, False when it is not, and DUC (depending on the use case).
 Trusting QMSTR JSON reports for the inbound licenses and GitHub APIs for the outbound ones, we found out that:
 
@@ -273,10 +284,14 @@ Considering the number of inbound licenses:
 By conducting these experiments and developing the LCV demonstrator, we propose our approach for performing an assessments-based license compliance verification when a set of inbound licenses a single outbound license is provided.
 
 The proposed approach relies on a subset of the license compatibilities adopted by the OSADL, representing a snapshot of the current state of the art in the Open Source Software (OSS) license compliance.
+</details>
 
 # Technical considerations
 
-Since Fasten uses a volatile approach for storing information inserted into the knowledge base, the proposed procedure could not be very accurate.
+<details>
+  <summary>
+     Since Fasten uses a volatile approach for storing information inserted into the knowledge base, the proposed procedure could not be very accurate.
+ </summary>
 
 The license detection approach that we will implement lays the basis for retrieving dependencies licenses information, the so-called inbound licenses, from the local `Pom.xml` file, comparing them with those in the `Pom.xml` hosted in `Maven central`. Whenever the same package version is also present as a GitHub repository, we double-check the outbound license by querying the GitHub APIs.
 
@@ -299,9 +314,13 @@ Furthermore, without storing license information in the knowledge base permanent
 
 The logic that we wanted to express here is that we should keep it in mind to modify an assessment while discovering new license incompatibilities.
 
-## Unknown or misinterpreted licenses recognized by scanning tools.
+<\details>
 
-During this evaluation, we met two particular cases that revealed how tricky it could be for scanning tools to recognize a specific license precisely.
+## Unknown or misinterpreted licenses recognized by scanning tools.
+<details>
+  <summary>     
+    During this evaluation, we met two particular cases that revealed how tricky it could be for scanning tools to recognize a specific license precisely.
+ </summary>
 
 This case is related to two files in two different repositories detected with `Unknown` and `Public Domain` licenses.
 We double-checked both cases also with the `Scancode` tool, finding that the `Unknown` case is circumscribed to the `QMSTR` detection, while the `Public Domain` case is common to both.
@@ -333,8 +352,12 @@ However, as it is possible to observe from the matrix that we are using in the G
 
 
 # Next steps
+<details>
+  <summary>
+        As a next step, we need to consider how to integrate the LCV within the Fasten architecture. It would be essential to understand if it could run as a docker container that does not necessarily die after each execution. 
+ </summary>
 
-As a next step, we need to consider how to integrate the LCV within the Fasten architecture. It would be essential to understand if it could run as a docker container that does not necessarily die after each execution. Another option would be to translate the LCV logic entirely from Python to Java, but it would require an avoidable effort if the docker container approach is valid.
+Another option would be to translate the LCV logic entirely from Python to Java, but it would require an avoidable effort if the docker container approach is valid.
 
 Regarding the license detection phase, we should consider a functional approach applicable to the Fasten architecture. The one adopted for this demonstrator, namely using QMSTR, cannot be integrated.
 
