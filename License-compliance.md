@@ -62,7 +62,7 @@ The whole process is composed of three main phases:
   <summary>To develop our Compatibility Matrix (CM), we choose to take a subset of the compatibility rules expressed within the Open Source Automation Development Lab (OSADL) matrix .
  </summary>
 The CM comprises inbound licenses in the rows and outbound licenses in the columns. We expressed the associations between inbound and outbound licenses using `1s` and `0s`: `1` if the inbound is compatible with declared outbound and `0` otherwise.
-As employed by OSADL[[4]](#4), we added the notation `II` for Insufficient Information cases and `DEP` for depending on the case. Our LCV algorithm provides a single output while interpreting these two particular notations, the `DUC` Depending on the Use Case output.
+As employed by OSADL [[4]](#4), we added the notation `II` for Insufficient Information cases and `DEP` for depending on the case. Our LCV algorithm provides a single output while interpreting these two particular notations, the `DUC` Depending on the Use Case output.
 We chose 1s and 0s to express compatibility rules because of the usage of Postgres within the Fasten Knowledge Base. Initially, we did not plan for having a `CSV` storing the CM, but it made it easier to create this demonstrator.
 We also wrote the SQL query to create a CM as a table and populate it with the `CSV` that LCV currently is using.
 Postgres has the so-called bit data field, which stores boolean values in `1` for `True` and `0` for `False`.
