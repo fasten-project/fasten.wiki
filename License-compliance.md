@@ -314,7 +314,7 @@ Furthermore, without storing license information in the knowledge base permanent
 
 The logic that we wanted to express here is that we should keep it in mind to modify an assessment while discovering new license incompatibilities.
 
-<\details>
+</details>
 
 ## Unknown or misinterpreted licenses recognized by scanning tools.
 <details>
