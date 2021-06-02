@@ -1,3 +1,23 @@
+- [Introduction](#introduction)
+- [Technical details and implementation](#technical-details-and-implementation)
+  * [Compatibility matrix](#compatibility-matrix)
+  * [Endpoints](#endpoints)
+    + [Retrieving the outbound license using GitHub APIs](#retrieving-the-outbound-license-using-github-apis)
+    + [Performing license compliance assessments - simple boolean output](#performing-license-compliance-assessments---simple-boolean-output)
+    + [Providing logs related to the license compliance assessments.](#providing-logs-related-to-the-license-compliance-assessments)
+  * [Automated tests](#automated-tests)
+  * [Integration with Fasten](#integration-with-fasten)
+- [Usage](#usage)
+- [Evaluation](#evaluation)
+  * [Results](#results)
+- [Technical considerations](#technical-considerations)
+  * [Unknown or misinterpreted licenses recognized by scanning tools.](#unknown-or-misinterpreted-licenses-recognized-by-scanning-tools)
+- [Next steps](#next-steps)
+- [References](#references)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+
 # Introduction
 <details>
   <summary>This wiki page shows the License Compliance Verifier (LCV) logic and the Compatibility Matrix (CM), currently based on its demonstrator.
