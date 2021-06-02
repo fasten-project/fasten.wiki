@@ -341,9 +341,9 @@ com/endocode/LCV-CM/blob/main/csv/licenses_tests.csv .
 R. Di Cosmo and S. Zacchiroli, “Software heritage: Why and how to preserve
 software source code,” in IPRES 2017-14th international conference on digital preser-
 vation, 2017, pp. 1–10.
-<a id="12">[12]</a>
+<br><a id="12">[12]</a>
  A. Pietri, D. Spinellis, and S. Zacchiroli, “The software heritage graph dataset:
 Public software development under one roof,” in 2019 ieee/acm 16th international con-
 ference on mining software repositories (msr), 2019, pp. 138–142.
-<a id="13">[13]</a> 
+<p><a id="13">[13]</a> 
 “ClearlyDefined.” https://clearlydefined.io/ .
