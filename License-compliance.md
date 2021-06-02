@@ -315,33 +315,31 @@ D. Spinellis, “How to select open source components,” Computer, vol. 52, no.
 “OSADL open source license checklists obligations project - compatibility matrix.” https://www.osadl.org/fileadmin/checklists/matrix.html .
 <br><a id="5">[5]</a> 
 “TeamSpeak-3-java-api/serverqueryinfo.java at 68807a93de23cd3fde1efdf36c29823992fd72ce
-Â· theholywaffle/teamspeak-3-java-api.” https://github.com/TheHolyWaffle/TeamSpeak-3-Java-API/blob/68807a93de23cd3fde1efdf36c29823992fd72ce/src/main/java/com/github/theholywaffle/
-teamspeak3/api/wrapper/ServerQueryInfo.java#L172-L184<br><a id="6">[6]</a> 
-“Hope-boot/jquery.nouislider.min.js at master Â· hope-for/hope-boot.” https://
-github.com/hope-for/hope-boot/blob/master/hope-admin/src/main/resources/static/
-js/plugins/nouslider/jquery.nouislider.min.js .
+Â· theholywaffle/teamspeak-3-java-api.” https://github.com/TheHolyWaffle/TeamSpeak-3-Java-API/blob/68807a93de23cd3fde1efdf36c29823992fd72ce/src/main/java/com/github/theholywaffle/teamspeak3/api/wrapper/ServerQueryInfo.java#L172-L184
+
+<br><a id="6">[6]</a> 
+“Hope-boot/jquery.nouislider.min.js at master Â· hope-for/hope-boot.” https://github.com/hope-for/hope-boot/blob/master/hope-admin/src/main/resources/static/js/plugins/nouslider/jquery.nouislider.min.js
+
 <br><a id="7">[7]</a> 
 “Hope-boot/abstractcrudservice.java at d90cecad037f1d68393d68d400831830f0334ca6
-Â· hope-for/hope-boot.” https://github.com/hope-for/hope-boot/blob/d90cecad037f1d68393d68d4
-hope-framework/src/main/java/com/hope/jpa/service/impl/AbstractCrudService.
-java .
+Â· hope-for/hope-boot.” https://github.com/hope-for/hope-boot/blob/d90cecad037f1d68393d68d400831830f0334ca6/hope-framework/src/main/java/com/hope/jpa/service/impl/AbstractCrudService.java
+
+
 <br><a id="8">[8]</a>
-G. M. Kapitsaki, F. Kramer, and N. D. Tselikas, “Automating the license compat-
-ibility process in open source software with spdx,” Journal of Systems and Software,
-vol. 131, pp. 386–401, 2017. 
+G. M. Kapitsaki, F. Kramer, and N. D. Tselikas, “Automating the license compatibility process in open source 
+ software with SPDX,” Journal of Systems and Software, vol. 131, pp. 386–401, 2017. 
+
 <br><a id="9">[9]</a>
-“License compatibility - wikipedia.” https://en.wikipedia.org/wiki/License_
-compatibility . 
+“License compatibility - wikipedia.” https://en.wikipedia.org/wiki/License_compatibility . 
+
 <br><a id="10">[10]</a>
-“LCV-cm/licenses_tests.csv at main Â· endocode/lcv-cm.” https://github.
-com/endocode/LCV-CM/blob/main/csv/licenses_tests.csv .
+“LCV-cm/licenses_tests.csv at main Â· endocode/lcv-cm.” https://github.com/endocode/LCV-CM/blob/main/csv/licenses_tests.csv .
+
 <br><a id="11">[11]</a> 
-R. Di Cosmo and S. Zacchiroli, “Software heritage: Why and how to preserve
-software source code,” in IPRES 2017-14th international conference on digital preser-
-vation, 2017, pp. 1–10.
+R. Di Cosmo and S. Zacchiroli, “Software Heritage: Why and how to preserve software source code,” in IPRES 2017-14th international conference on digital preservation, 2017, pp. 1–10.
+
 <br><a id="12">[12]</a>
- A. Pietri, D. Spinellis, and S. Zacchiroli, “The software heritage graph dataset:
-Public software development under one roof,” in 2019 ieee/acm 16th international con-
-ference on mining software repositories (msr), 2019, pp. 138–142.
+A. Pietri, D. Spinellis, and S. Zacchiroli, “The software heritage graph dataset: Public software development under one roof,” in 2019 IEEE/ACM 16th international conference on mining software repositories (msr), 2019, pp. 138–142.
+
 <br><a id="13">[13]</a> 
 “ClearlyDefined.” https://clearlydefined.io/ .
