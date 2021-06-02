@@ -59,10 +59,10 @@ The whole process is composed of three main phases:
 
 ## Compatibility matrix
 <details>
-  <summary>To develop our Compatibility Matrix (CM), we choose to take a subset of the compatibility rules expressed within the Open Source Automation Development Lab (OSADL) matrix [[4]](#4).
+  <summary>To develop our Compatibility Matrix (CM), we choose to take a subset of the compatibility rules expressed within the Open Source Automation Development Lab (OSADL) matrix .
  </summary>
 The CM comprises inbound licenses in the rows and outbound licenses in the columns. We expressed the associations between inbound and outbound licenses using `1s` and `0s`: `1` if the inbound is compatible with declared outbound and `0` otherwise.
-As employed by OSADL, we added the notation `II` for Insufficient Information cases and `DEP` for depending on the case. Our LCV algorithm provides a single output while interpreting these two particular notations, the `DUC` Depending on the Use Case output.
+As employed by OSADL[[4]](#4), we added the notation `II` for Insufficient Information cases and `DEP` for depending on the case. Our LCV algorithm provides a single output while interpreting these two particular notations, the `DUC` Depending on the Use Case output.
 We chose 1s and 0s to express compatibility rules because of the usage of Postgres within the Fasten Knowledge Base. Initially, we did not plan for having a `CSV` storing the CM, but it made it easier to create this demonstrator.
 We also wrote the SQL query to create a CM as a table and populate it with the `CSV` that LCV currently is using.
 Postgres has the so-called bit data field, which stores boolean values in `1` for `True` and `0` for `False`.
@@ -154,13 +154,14 @@ The image above shows a Postman call to the `/LicensesInput` endpoint, passing `
 </details>
 
 ## Automated tests
+<details>
+  <summary>
+     LCV performs automated REST API tests implemented with `Newman`, an `npm` module that runs `Postman collections`. It runs two different CI/CD pipelines, one with `GitHub actions` and another with `Jenkins`, requiring separate Dockerfiles.
+ </summary>
 
 LCV performs automated REST API tests implemented with `Newman`, an `npm` module that runs `Postman collections`.
-
 It runs two different CI/CD pipelines, one with `GitHub actions` and another with `Jenkins`, requiring separate Dockerfiles.
-
 GitHub actions use `Dockerfile`, while Jenkins and the local deployment of the LCV flask server use `DockerfileExternal`.
-
 The GitHub actions workflow requires a different Dockerfile because different jobs run on different machines, preventing these jobs from reaching each other via pre-defined IP addresses.
 It could have been possible to implement a GitHub composite action, but the first action should terminate to allow the second to run.
 Unfortunately, in the LCV case, this approach would prevent testing the APIs on a running instance of the LCV flask server because the action performing tests would start only after the server terminates.
@@ -171,17 +172,22 @@ It is worth mentioning that the LCV flask server uses the `DockerfileExternal`, 
 
 Currently, we perform tests using a Postman collection composed of 20 tests, half of them ensuring that all the tested endpoints are reachable and the other half controlling that the output provided by each endpoint corresponds to the expected one.
 We check the output using the `pm` object through test scripts written in JavaScript that runs after receiving the response.
-
+</details>
 
 ## Integration with Fasten
+<details>
+  <summary>
+    For the integration within Fasten, LCV will perform license-compliant assessments via REST APIs. A `flask` docker container will provide the APIs.     
+ </summary>
 
-For the integration within Fasten, LCV will perform license-compliant assessments via REST APIs. A `flask` docker container will provide the APIs. At the same time, the java license compliance plugin will call them passing an array of inbound and a single outbound license to perform an assessment.
-
-
+At the same time, the java license compliance plugin will call them passing an array of inbound and a single outbound license to perform an assessment.
+</details>
 
 # Usage
-
-The LCV demonstrator could be run by cloning the GitHub repository:
+<details>
+  <summary>
+     The LCV demonstrator could be run by cloning the GitHub repository:
+ </summary>
 
 ```
 git clone git@github.com:endocode/LCV-CM.git
@@ -206,6 +212,7 @@ The LCVServer will run at the 3251 port of your localhost and be reachable via h
 Flask uses the address `0.0.0.0` to allow HTTP connections coming from outside the Docker container.
 
 The `/APIEndpoints` endpoint is a collection of most of the endpoints provided by LCV.
+</details>
 
 # Evaluation
 
