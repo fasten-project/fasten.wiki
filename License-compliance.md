@@ -35,6 +35,7 @@ The whole process is composed of three main phases:
 * Retrieve or provide one or more inbound licenses,
 
 * Perform the compatibility assessment, using the rules set on the **[Compatibility Matrix (CM)](https://github.com/fasten-project/LCV-CM/blob/develop/csv/licenses_tests.csv)**.
+</details>
 
 ## Compatibility matrix
 
