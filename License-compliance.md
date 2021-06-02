@@ -360,6 +360,7 @@ However, as it is possible to observe from the matrix that we are using in the G
 Another option would be to translate the LCV logic entirely from Python to Java, but it would require an avoidable effort if the docker container approach is valid.
 
 Regarding the license detection phase, we should consider a functional approach applicable to the Fasten architecture. The one adopted for this demonstrator, namely using QMSTR, cannot be integrated.
+</details>
 
 # References
 <br><a id="1">[1]</a>
