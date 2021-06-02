@@ -1,7 +1,7 @@
 # Introduction
 <details>
   <summary>This page shows the License Compliance Verifier (LCV) logic and the Compatibility Matrix (CM), currently based on its demonstrator.
-**read more ...** !</summary>
+ </summary>
 
 The current state of this demonstrator represents a snapshot of rules that focuses on the compatibility of licenses. This page will provide a brief overview of the current state of license documentation and compliance reporting.
 
