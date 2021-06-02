@@ -20,6 +20,7 @@ The knowledge base should include license information related to each package. T
 The LCV checks that each array element does not have compatibility issues with the outbound license declared for the final package.
 
 To perform the license assessment, the LCV uses a Compatibility Matrix that stores compatibility rules. These assessments will fulfill the package metadata table of the Knowledge Base.
+</details>
 
 # Technical details and implementation
 LCV is written in Python and can be executed in two modes: a Command Line Interface (CLI) tool or a `flask` web server providing REST APIs.
