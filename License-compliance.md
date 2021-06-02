@@ -350,6 +350,7 @@ The Compatibility Matrix here presented, for visualization purposes, has been ge
 
 However, as it is possible to observe from the matrix that we are using in the GitHub repository [[13]](#13), we treated the Unknown case fulfilling with `UNK` each association to provide an output for each LCV's iteration that match with an `Unknown` inbound license.
 
+</details>
 
 # Next steps
 <details>
