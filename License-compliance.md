@@ -46,6 +46,7 @@ To perform the license assessment, the LCV uses a Compatibility Matrix that stor
 <details>
   <summary>LCV is written in Python and can be executed in two modes: a Command Line Interface (CLI) tool or a `flask` web server providing REST APIs.
  </summary>
+
 The **[LCV source code](https://github.com/fasten-project/LCV-CM)** is available on GitHub.
 
 The whole process is composed of three main phases:
