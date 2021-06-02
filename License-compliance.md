@@ -4,14 +4,14 @@ This page shows the License Compliance Verifier (LCV) logic and the Compatibilit
 
 The current state of this demonstrator represents a snapshot of rules that focuses on the compatibility of licenses. This page will provide a brief overview of the current state of license documentation and compliance reporting.
 
-ScanCode's author Ombredanne in his recent article "Free and open-source software license compliance: tools for software composition analysis" [@ombredanne2020free], presents a study [@ombredanne_clark_2019] carried out on license documentation, revealing that fewer than 5% of approximately 5,000 popular free and open-source software (FOSS) packages contained complete and unambiguous license documentation.
+ScanCode's author Ombredanne in his recent article "Free and open-source software license compliance: tools for software composition analysis" [[1]](#1), presents a study [[2]](#2) carried out on license documentation, revealing that fewer than 5% of approximately 5,000 popular free and open-source software (FOSS) packages contained complete and unambiguous license documentation.
 His paper presents an accurate analysis of techniques and tools to identify which FOSS components compose a package, provenance, and licenses.
 Furthermore, it presents a clear distinction between scanning and matching techniques, highlighting related advantages and drawbacks. This distinction makes them complementary to address problems associated with Software License Compliance (SLC).
 
 Scanning techniques are adopted to retrieve: information from package manifests and build scripts; explicit license notices, tags, mentions, and texts; other provenance clues, such as emails, URLs, and specific code constructs, i.e., programming language imports, include statements, namespaces, and code tree structures.
 When provenance and license information is not provided, the scanning becomes useless,  giving space to matching techniques, which promises to be an attractive area for new development.
 
-From a developer's perspective, the accurate selection of open source components implies considering licensing issues, narrowing down the search by examining whether the project's license is compatible with a specific business model, mission, or other software used [@spinellis2019select](Spinellis Diomidis, 2019).
+From a developer's perspective, the accurate selection of open source components implies considering licensing issues, narrowing down the search by examining whether the project's license is compatible with a specific business model, mission, or other software used [[3]](#3).
 
 This demonstrator assumes that the project's knowledge base already contains license information related to a specific package version and shows how the License Compliance Verifier (LCV) performs compliance assessments.
 
@@ -34,7 +34,7 @@ The whole process is composed of three main phases:
 
 ## Compatibility matrix
 
-To develop our Compatibility Matrix (CM), we choose to take a subset of the compatibility rules expressed within the Open Source Automation Development Lab (OSADL) matrix [@OSADLOpe88:online].
+To develop our Compatibility Matrix (CM), we choose to take a subset of the compatibility rules expressed within the Open Source Automation Development Lab (OSADL) matrix [[4]](#4).
 The CM comprises inbound licenses in the rows and outbound licenses in the columns. We expressed the associations between inbound and outbound licenses using `1s` and `0s`: `1` if the inbound is compatible with declared outbound and `0` otherwise.
 As employed by OSADL, we added the notation `II` for Insufficient Information cases and `DEP` for depending on the case. Our LCV algorithm provides a single output while interpreting these two particular notations, the `DUC` Depending on the Use Case output.
 We chose 1s and 0s to express compatibility rules because of the usage of Postgres within the Fasten Knowledge Base. Initially, we did not plan for having a `CSV` storing the CM, but it made it easier to create this demonstrator.
@@ -253,7 +253,7 @@ Considering a best-case scenario, the whole scanned project and the licenses dec
 
 It is possible that performing license detection on a project that includes a dependency declared under a particular outbound license will not reveal license compatibility issues. However, it is also possible that performing license detection upon that particular dependency, considered as the final package, reveals that it has compatibility issues, mainly if the license detection phase performs `matching techniques`.
 
-In [@ombredanne2020free], Ombredanne provides a detailed explanation about the differences between `scanning` and `matching`. The latter substantially matches a portion of source code, using hash functions, against well-known databases (e.g., Software Heritage[@di2017software][@pietri2019software], Clearly Defined[@ClearlyD9:online]) to check if someone else has already released that code under a particular license.
+In [[1]](#1), Ombredanne provides a detailed explanation about the differences between `scanning` and `matching`. The latter substantially matches a portion of source code, using hash functions, against well-known databases (e.g., Software Heritage[[5]](#5)[[6]](#6), Clearly Defined[[7]](#7)) to check if someone else has already released that code under a particular license.
 
 This technique would detect portions of code inserted in a final package without considering the license under which it released the code.
 
@@ -271,14 +271,14 @@ During this evaluation, we met two particular cases that revealed how tricky it 
 This case is related to two files in two different repositories detected with `Unknown` and `Public Domain` licenses.
 We double-checked both cases also with the `Scancode` tool, finding that the `Unknown` case is circumscribed to the `QMSTR` detection, while the `Public Domain` case is common to both.
 
-The repository `TeamSpeak-3-Java-API` resulted in an `Unknown` license because in a file declared with the `MIT` license text, but without the MIT keyword, removed as suggested within the best practice by the license itself, the keyword `unknown` occurred twice inside of the code (once inserted as a comment, and the other used to return the `VirtualServerStatus.UNKNOWN` value)[@TeamSpea60:online].
+The repository `TeamSpeak-3-Java-API` resulted in an `Unknown` license because in a file declared with the `MIT` license text, but without the MIT keyword, removed as suggested within the best practice by the license itself, the keyword `unknown` occurred twice inside of the code (once inserted as a comment, and the other used to return the `VirtualServerStatus.UNKNOWN` value)[[8]](#8).
 
 For this specific case, we assumed that `QMSTR` could not recognize the MIT License text at the beginning of the file, and searching for a license inside it, found the tricky word `unknown`, detecting it as an `Unknown` license.
 
 The repository `hope-boot` resulted in both adopted scanning tools, with a `Public Domain` license, a license category that groups public domain licenses because they are no longer subject to copyright. The license detection should result in the specific license name that belongs to the public domain and should not be detected as `Public Domain`.
-Other files were detected within the same repository with a specific license name, then further labeled as a Public Domain license. An example is a file [@hopeboot94_WTFPL:online] licensed under `WTFPL 2.0` (spdx-id: WTFPL), then categorized as a `Public Domain` license. The file contains the WTFPL key several times and does not contain any public or domain keyword.
+Other files were detected within the same repository with a specific license name, then further labeled as a Public Domain license. An example is a file [[9]](#9) licensed under `WTFPL 2.0` (spdx-id: WTFPL), then categorized as a `Public Domain` license. The file contains the WTFPL key several times and does not contain any public or domain keyword.
 
-Nevertheless, a specific file, `AbstractCrudService.java`, has been marked only with the `Public Domain` license key because inside of it, there are 6 instances of the string `public DOMAIN`, which stands for a public method implementing a `<DOMAIN>` class [@hopeboot30:online]. This file does not contain any explicit license declaration inside.
+Nevertheless, a specific file, `AbstractCrudService.java`, has been marked only with the `Public Domain` license key because inside of it, there are 6 instances of the string `public DOMAIN`, which stands for a public method implementing a `<DOMAIN>` class [[10]](#10). This file does not contain any explicit license declaration inside.
 
 The similarity between these two particular cases relies on the fact that both do not contain precise information regarding a license declared for the file in question. It is true that the `Unknown` case declared an MIT license correctly and that the license itself could be tricky to be recognized if part of the license text has been modified. Nevertheless, it is also clear that not providing clear and unambiguous license information at the top of each file could bring misinterpretation  to the code, recognizing licenses that possibly exist but are not declared for that specific file (e.g., the `public DOMAIN` case).
 
@@ -288,13 +288,13 @@ We prevented adding a row and a column for the particular outbound case Compatib
 
 On the other hand, we suffered the inclusion of incorrect inbound licenses for two reasons. The first is that developing LCV, we trusted the license detection phase, assuming that the scanning tools were retrieving license information `generally accepted`. The second one is the production of logs related to the LCV verbose assessment. The repositories released under a single outbound license may have within the set of inbound licenses one or more licenses that are not compatible with the outbound one. While developing, we felt that it is our responsibility to provide an accurate assessment, providing precise information related to each license association. The first approach has been to insert all the licenses we found within the scanned repositories in our matrix. We did not consider filtering out any of them and providing a separate output regarding a not valid inbound license, which seems now the right direction to follow. It is essential to mention that when we started to write the code of the LCV demonstrator, we did not have the precious support of the OSADL matrix.
 
-To treat these two exceptional cases that the OSADL matrix has not treated, we added two rows and two columns in the matrix, handling an individual output for each association. Initially, looking at a few of the license dependencies graphs [@kapitsaki2017automating][@Licensec29:online], we relied upon the existence of a license interpreted as Public Domain, but we realized the tricky output provided by both scanning tools only after confronting our matrix with the one proposed by OSADL, which has been released only very recently.
+To treat these two exceptional cases that the OSADL matrix has not treated, we added two rows and two columns in the matrix, handling an individual output for each association. Initially, looking at a few of the license dependencies graphs [[11]](#11)[[12]](#12), we relied upon the existence of a license interpreted as Public Domain, but we realized the tricky output provided by both scanning tools only after confronting our matrix with the one proposed by OSADL, which has been released only very recently.
 
 Looking in the aftermath, we approached populating the matrix incorrectly by inserting similar borderline cases. As a reasonable next step to perform, we should handle the insertion of this output provided by famous scanning tools throwing an exception, warning the users that these kinds of licenses should not appear within the inbound licenses, further indicating where this detection has occurred.
 
 The Compatibility Matrix here presented, for visualization purposes, has been generated, removing the columns related to the `Unknown` case. However, we kept the public domain one, assuming that it is always compatible as an inbound license but not compatible with any other more restrictive license as an outbound one.
 
-However, as it is possible to observe from the matrix that we are using in the GitHub repository [@LCVCMlic74:online], we treated the Unknown case fulfilling with `UNK` each association to provide an output for each LCV's iteration that match with an `Unknown` inbound license.
+However, as it is possible to observe from the matrix that we are using in the GitHub repository [[13]](#13), we treated the Unknown case fulfilling with `UNK` each association to provide an output for each LCV's iteration that match with an `Unknown` inbound license.
 
 
 # Next steps
@@ -304,3 +304,12 @@ As a next step, we need to consider how to integrate the LCV within the Fasten a
 Regarding the license detection phase, we should consider a functional approach applicable to the Fasten architecture. The one adopted for this demonstrator, namely using QMSTR, cannot be integrated.
 
 # References
+<a id="1">[1]</a> 
+<a id="1">[1]</a> 
+<a id="1">[1]</a> 
+<a id="1">[1]</a> 
+<a id="1">[1]</a> 
+<a id="1">[1]</a> 
+<a id="1">[1]</a> 
+
+
