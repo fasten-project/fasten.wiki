@@ -315,8 +315,7 @@ D. Spinellis, “How to select open source components,” Computer, vol. 52, no.
 “OSADL open source license checklists obligations project - compatibility matrix.” https://www.osadl.org/fileadmin/checklists/matrix.html .
 <br><a id="5">[5]</a> 
 “TeamSpeak-3-java-api/serverqueryinfo.java at 68807a93de23cd3fde1efdf36c29823992fd72ce
-Â· theholywaffle/teamspeak-3-java-api.” https://github.com/TheHolyWaffle/TeamSpeak-3-Java-API
-blob/68807a93de23cd3fde1efdf36c29823992fd72ce/src/main/java/com/github/theholywaffle/
+Â· theholywaffle/teamspeak-3-java-api.” https://github.com/TheHolyWaffle/TeamSpeak-3-Java-API/blob/68807a93de23cd3fde1efdf36c29823992fd72ce/src/main/java/com/github/theholywaffle/
 teamspeak3/api/wrapper/ServerQueryInfo.java#L172-L184
 <br><a id="6">[6]</a> 
 “Hope-boot/jquery.nouislider.min.js at master Â· hope-for/hope-boot.” https://
