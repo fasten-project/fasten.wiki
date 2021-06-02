@@ -304,12 +304,17 @@ As a next step, we need to consider how to integrate the LCV within the Fasten a
 Regarding the license detection phase, we should consider a functional approach applicable to the Fasten architecture. The one adopted for this demonstrator, namely using QMSTR, cannot be integrated.
 
 # References
-<a id="1">[1]</a> 
-<a id="1">[1]</a> 
-<a id="1">[1]</a> 
-<a id="1">[1]</a> 
-<a id="1">[1]</a> 
-<a id="1">[1]</a> 
-<a id="1">[1]</a> 
-
-
+<a id="1">[1]</a>
+Ombredanne, Philippe. "Free and open source software license compliance: tools for software composition analysis." IEEE Annals of the History of Computing 53.10 (2020): 105-109. 
+<a id="2">[2]</a> 
+<a id="3">[3]</a> 
+<a id="4">[4]</a> 
+<a id="5">[5]</a> 
+<a id="6">[6]</a> 
+<a id="7">[7]</a> 
+<a id="7">[8]</a> 
+<a id="7">[9]</a> 
+<a id="7">[10]</a>
+<a id="7">[11]</a> 
+<a id="7">[12]</a> 
+<a id="7">[13]</a> 
