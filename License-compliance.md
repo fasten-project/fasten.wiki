@@ -1,6 +1,6 @@
 # Introduction
 <details>
-  <summary>This page shows the License Compliance Verifier (LCV) logic and the Compatibility Matrix (CM), currently based on its demonstrator.
+  <summary>This wiki page shows the License Compliance Verifier (LCV) logic and the Compatibility Matrix (CM), currently based on its demonstrator.
  </summary>
 
 The current state of this demonstrator represents a snapshot of rules that focuses on the compatibility of licenses. This page will provide a brief overview of the current state of license documentation and compliance reporting.
@@ -23,7 +23,9 @@ To perform the license assessment, the LCV uses a Compatibility Matrix that stor
 </details>
 
 # Technical details and implementation
-LCV is written in Python and can be executed in two modes: a Command Line Interface (CLI) tool or a `flask` web server providing REST APIs.
+<details>
+  <summary>LCV is written in Python and can be executed in two modes: a Command Line Interface (CLI) tool or a `flask` web server providing REST APIs.
+ </summary>
 The **[LCV source code](https://github.com/fasten-project/LCV-CM)** is available on GitHub.
 
 The whole process is composed of three main phases:
