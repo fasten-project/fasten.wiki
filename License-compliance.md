@@ -58,8 +58,9 @@ The whole process is composed of three main phases:
 </details>
 
 ## Compatibility matrix
-
-To develop our Compatibility Matrix (CM), we choose to take a subset of the compatibility rules expressed within the Open Source Automation Development Lab (OSADL) matrix [[4]](#4).
+<details>
+  <summary>To develop our Compatibility Matrix (CM), we choose to take a subset of the compatibility rules expressed within the Open Source Automation Development Lab (OSADL) matrix [[4]](#4).
+ </summary>
 The CM comprises inbound licenses in the rows and outbound licenses in the columns. We expressed the associations between inbound and outbound licenses using `1s` and `0s`: `1` if the inbound is compatible with declared outbound and `0` otherwise.
 As employed by OSADL, we added the notation `II` for Insufficient Information cases and `DEP` for depending on the case. Our LCV algorithm provides a single output while interpreting these two particular notations, the `DUC` Depending on the Use Case output.
 We chose 1s and 0s to express compatibility rules because of the usage of Postgres within the Fasten Knowledge Base. Initially, we did not plan for having a `CSV` storing the CM, but it made it easier to create this demonstrator.
@@ -67,12 +68,14 @@ We also wrote the SQL query to create a CM as a table and populate it with the `
 Postgres has the so-called bit data field, which stores boolean values in `1` for `True` and `0` for `False`.
 
 LCV, reading from the CSV, interprets `1` as True and `0` as False, making it still suitable to deploy the Compatibility Matrix on a Postgres table, but it should be further considered how to care the `II` and `DEP`.
-
+</details>
 
 ## Endpoints
-
-Most of the endpoints provided by the LCV flask server are usable through GET and POST requests or via HTML forms.
+<details>
+  <summary>Most of the endpoints provided by the LCV flask server are usable through GET and POST requests or via HTML forms.
 GET and POST requests can be performed, e.g., with Postman, cURL, or can be called within other source code.
+ </summary>
+
 We are performing these requests within the `License Compliance` Java plugin for integration with Fasten.
 
 From now on, the suffix **http://0.0.0.0:3251** to add before each endpoint is omitted.
@@ -148,7 +151,7 @@ All these endpoints accept a single outbound license in SPDX format.
 \end{figure}
 
 The image above shows a Postman call to the `/LicensesInput` endpoint, passing `Apache 2.0` and `MIT License` as inbound licenses in Scancode names and `Apache-2.0` as the outbound license. The LCV provides a verbose output showing each inbound license compared with the outbound one.
-
+</details>
 
 ## Automated tests
 
