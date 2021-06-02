@@ -316,8 +316,7 @@ D. Spinellis, “How to select open source components,” Computer, vol. 52, no.
 <br><a id="5">[5]</a> 
 “TeamSpeak-3-java-api/serverqueryinfo.java at 68807a93de23cd3fde1efdf36c29823992fd72ce
 Â· theholywaffle/teamspeak-3-java-api.” https://github.com/TheHolyWaffle/TeamSpeak-3-Java-API/blob/68807a93de23cd3fde1efdf36c29823992fd72ce/src/main/java/com/github/theholywaffle/
-teamspeak3/api/wrapper/ServerQueryInfo.java#L172-L184
-<br><a id="6">[6]</a> 
+teamspeak3/api/wrapper/ServerQueryInfo.java#L172-L184<br><a id="6">[6]</a> 
 “Hope-boot/jquery.nouislider.min.js at master Â· hope-for/hope-boot.” https://
 github.com/hope-for/hope-boot/blob/master/hope-admin/src/main/resources/static/
 js/plugins/nouslider/jquery.nouislider.min.js .
