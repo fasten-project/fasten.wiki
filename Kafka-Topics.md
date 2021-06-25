@@ -10,7 +10,7 @@
     - [`fasten.GraphDBExtension.*`](#fastengraphdbextension)
     - [`fasten.pypi_filter.*`](#fastenpypi_filter)
     - [`fasten.pycg.*`](#fastenpycg)
-    - [`fasten.qmstr.*`](#fastenqmstr)
+    - [`fasten.LicenseDetector.*`](#fastenlicensedetector)
 
 This page contains information about the organisation of the FASTEN Kafka cluster and the formats of the messages that we write to it.
 
@@ -699,83 +699,132 @@ Example error message (truncated)
 }
 ```
 
-#### `fasten.qmstr.*`
+#### `fasten.LicenseDetector.*`
+<!-- TODO For Java only, or maybe not -->
 
 **Input:** `fasten.RepoCloner.out`
 
-**Description:**
-The License and Compliance plugin (QMSTR)
-consumes a repository URL from the
-[Repo Cloner plugin](https://github.com/fasten-project/fasten/tree/master/analyzer/repo-cloner-plugin),
-clones the project,
-and starts QMSTR, that will:
+**Description:** Detects outbound licenses and scans source code files for license text.
 
-1. build the project and create a build graph;
-1. analyze the build graph to find license and compliance metadata;
-1. report all findings back to Kafka via [`fasten.qmstr.*`](#fastenqmstr)
-that will finally be inserted into the
-[Metadata database](https://github.com/fasten-project/fasten/wiki/Metadata-Database-Schema).
+Example output message (truncated)
 
-Example output message:
-
-<!-- TODO Shall the plugin be called `QMSTR` or `ComplianceAnalyzer` (like in the codebase)? -->
 ```json
 {
-    "plugin_name": "QMSTR", 
-    "plugin_version": "0.0.1",
-      "input": {
-          "product": "org.project.compilers",
-          "forge": "mvn",
-          "version": "4.12"
-      },
-    "created_at": 1594820036478, 
+    "input": {
+        ...,
+        "payload": {
+            "repoUrl": "https://github.com/bytedeco/javacv",
+            "groupId": "org.bytedeco:javacv",
+            "artifactId": "javacv",
+            "repoPath": "/mnt/fasten/o/org.bytedeco:javacv/javacv",
+            "version": "1.5.5",
+            "commitTag": ""
+        },
+        ...,
+        "plugin_name": "RepoCloner"
+    },
     "payload": {
-        "file_metadata": [
+        "outbound": [
             {
-                "filename": "path/to/file.java",
-                "SHA-1": "70e133a8ab344227e2f7b218de1b9a0d2e1cc2a1 ",
-                "licenses": ["Apache 2.0"]
+                "name": "Apache License, Version 2.0",
+                "source": "LOCAL_POM"
             },
             {
-                "filename": "path/to/file.class",
-                "SHA-1": "8adaac85a044dfc4c7e3ce457020003427daac81 ",
-                "licenses": ["Apache 2.0"]
+                "name": "GPLv2 with Classpath exception",
+                "source": "LOCAL_POM"
             },
             {
-                ...
+                "name": "GNU General Public License (GPL) version 2, or any later version",
+                "source": "LOCAL_POM"
             }
+        ],
+        "files": [
+            {
+                "path": "/mnt/fasten/o/org.bytedeco:javacv/javacv/platform/src/test/java/org/bytedeco/javacv/FrameConverterTest.java",
+                "licenses": [
+                    {
+                        "owner": "Apache Software Foundation",
+                        "homepage_url": "http://www.apache.org/licenses/",
+                        "start_line": 4,
+                        "reference_url": "https://scancode-licensedb.aboutcode.org/apache-2.0",
+                        "spdx_url": "https://spdx.org/licenses/Apache-2.0",
+                        "end_line": 20,
+                        "text_url": "http://www.apache.org/licenses/LICENSE-2.0",
+                        "score": 100,
+                        "is_exception": false,
+                        "scancode_text_url": "https://github.com/nexB/scancode-toolkit/tree/develop/src/licensedcode/data/licenses/apache-2.0.LICENSE",
+                        "name": "Apache License 2.0",
+                        "scancode_data_url": "https://github.com/nexB/scancode-toolkit/tree/develop/src/licensedcode/data/licenses/apache-2.0.yml",
+                        "short_name": "Apache 2.0",
+                        "matched_rule": {
+                            "identifier": "apache-2.0_or_gpl-2.0-plus_with_classpath-exception-2.0_1.RULE",
+                            "is_license_intro": false,
+                            "match_coverage": 100,
+                            "is_license_tag": false,
+                            "matcher": "2-aho",
+                            "matched_length": 144,
+                            "is_license_reference": false,
+                            "licenses": [
+                                "apache-2.0",
+                                "gpl-2.0-plus",
+                                "classpath-exception-2.0"
+                            ],
+                            "rule_length": 144,
+                            "rule_relevance": 100,
+                            "is_license_text": false,
+                            "is_license_notice": true,
+                            "license_expression": "apache-2.0 OR gpl-2.0-plus WITH classpath-exception-2.0"
+                        },
+                        "category": "Permissive",
+                        "spdx_license_key": "Apache-2.0",
+                        "key": "apache-2.0"
+                    },
+                    {...}
+                ],
+                "percentage_of_license_text": 9.05,
+                "scan_errors": [],
+                "type": "file",
+                "license_expressions": [
+                    "apache-2.0 OR gpl-2.0-plus WITH classpath-exception-2.0"
+                ]
+            },
+            {...}
         ]
     },
+    ...,
+    "plugin_name": "LicenseDetector"
 }
 ```
 
-<!-- This error message example should be updated with some real error message from QMSTR plugin -->
-Example error message
-(under development)
+Example error message (truncated)
+
 ```json
 {
-    "plugin_name": "QMSTR", 
-    "plugin_version": "0.0.1",
-      "input": {
-          "product": "org.project.compilers",
-          "forge": "mvn",
-          "version": "4.12"
-      },
-    "created_at": 1594820036478, 
-    "error": {
-        "message": "git@github.com:knowm/XChart.git: remote hung up unexpectedly",
-        "stacktrace": [
-         "org.eclipse.jgit.api.FetchCommand.call(FetchCommand.java:222)",
-         "org.eclipse.jgit.api.CloneCommand.fetch(CloneCommand.java:292)",
-         "org.eclipse.jgit.api.CloneCommand.call(CloneCommand.java:176)",
-         "eu.fasten.analyzer.repoclonerplugin.utils.GitCloner.cloneRepo(GitCloner.java:58)",
-         "eu.fasten.analyzer.repoclonerplugin.RepoClonerPlugin$RepoCloner.cloneRepo(RepoClonerPlugin.java:146)",
-         "eu.fasten.analyzer.repoclonerplugin.RepoClonerPlugin$RepoCloner.consume(RepoClonerPlugin.java:126)",
-         "eu.fasten.server.plugins.kafka.FastenKafkaPlugin.handleConsuming(FastenKafkaPlugin.java:153)",
-         "eu.fasten.server.plugins.kafka.FastenKafkaPlugin.run(FastenKafkaPlugin.java:105)",
-         "java.base/java.lang.Thread.run(Thread.java:834)"
+   "plugin_name": "LicenseDetector",
+   "plugin_version": "0.1.0",
+   "input": {...},
+   "created_at": 1624629138,
+   "err": {
+      "msg": "Path  does not denote a directory.",
+      "stacktrace": [
+         "eu.fasten.analyzer.licensedetector.LicenseDetectorPlugin$LicenseDetector.retrievePomFile(LicenseDetectorPlugin.java:258)",
+         "eu.fasten.analyzer.licensedetector.LicenseDetectorPlugin$LicenseDetector.consume(LicenseDetectorPlugin.java:80)",
+         "eu.fasten.server.plugins.kafka.FastenKafkaPlugin.processRecord(FastenKafkaPlugin.java:256)",
+         "eu.fasten.server.plugins.kafka.FastenKafkaPlugin.handleConsuming(FastenKafkaPlugin.java:186)",
+         "eu.fasten.server.plugins.kafka.FastenKafkaPlugin.run(FastenKafkaPlugin.java:145)",
+         "eu.fasten.server.plugins.kafka.FastenKafkaPlugin.start(FastenKafkaPlugin.java:163)",
+         "java.base/java.util.ArrayList.forEach(ArrayList.java:1541)",
+         "eu.fasten.server.FastenServer.run(FastenServer.java:206)",
+         "picocli.CommandLine.executeUserObject(CommandLine.java:1919)",
+         "picocli.CommandLine.access$1100(CommandLine.java:145)",
+         "picocli.CommandLine$RunLast.executeUserObjectOfLastSubcommandWithSameParent(CommandLine.java:2332)",
+         "picocli.CommandLine$RunLast.handle(CommandLine.java:2326)",
+         "picocli.CommandLine$RunLast.handle(CommandLine.java:2291)",
+         "picocli.CommandLine$AbstractParseResultHandler.execute(CommandLine.java:2159)",
+         "picocli.CommandLine.execute(CommandLine.java:2058)",
+         "eu.fasten.server.FastenServer.main(FastenServer.java:352)"
       ],
-      "name": "TransportException"
-    }
+      "error": "RuntimeException"
+   },
 }
 ```
