@@ -405,6 +405,88 @@ In this version, we add a `node` field that shows the total number of nodes in t
     - `type` type of JVM call used in the bytecode instruction e.g. `invokespecial`;
     - `receiver` the receiver type of the call, i.e the type that is used to call a method.
 
+### Version `3`
+Version 3 is quite similar to Version 2. The main difference is that now there is no difference between internal and external calls. They are unified under `call-sites`. Additionally, for each callsite there can be multiple `receiver` types. They are represented as `"[receiverType1,receiverType2,...]"`.
+```json
+{
+    "product": "SingleSourceToTarget",
+    "nodes": 4,
+    "forge": "",
+    "generator": "",
+    "version": "",
+    "cha": {
+        "externalTypes": {"/java.lang/Object": {
+            "access": "",
+            "methods": {"3": {
+                "metadata": {},
+                "uri": "/java.lang/Object.Object()VoidType"
+            }},
+            "final": false,
+            "superInterfaces": [],
+            "sourceFile": "",
+            "superClasses": []
+        }},
+        "internalTypes": {"/name.space/SingleSourceToTarget": {
+            "access": "public",
+            "methods": {
+                "0": {
+                    "metadata": {
+                        "access": "public",
+                        "last": 3,
+                        "first": 3,
+                        "defined": true
+                    },
+                    "uri": "/name.space/SingleSourceToTarget.SingleSourceToTarget()%2Fjava.lang%2FVoidType"
+                },
+                "1": {
+                    "metadata": {
+                        "access": "public",
+                        "last": 7,
+                        "first": 6,
+                        "defined": true
+                    },
+                    "uri": "/name.space/SingleSourceToTarget.sourceMethod()%2Fjava.lang%2FVoidType"
+                },
+                "2": {
+                    "metadata": {
+                        "access": "public",
+                        "last": 10,
+                        "first": 10,
+                        "defined": true
+                    },
+                    "uri": "/name.space/SingleSourceToTarget.targetMethod()%2Fjava.lang%2FVoidType"
+                }
+            },
+            "final": false,
+            "superInterfaces": [],
+            "sourceFile": "SingleSourceToTarget.java",
+            "superClasses": ["/java.lang/Object"]
+        }},
+        "resolvedTypes": {}
+    },
+    "call-sites": [
+            "1",
+            "2",
+            {"0": {
+                "receiver": "[/name.space/SingleSourceToTarget]",
+                "line": 6,
+                "type": "invokestatic"
+            }}
+        ],
+        [
+            "0",
+            "3",
+            {"1": {
+                "receiver": "[/java.lang/Object]",
+                "line": 3,
+                "type": "invokespecial"
+            }}
+        ]
+    ],
+    "timestamp": 0
+}
+```
+
 ## Python
 
 ### Version 1
