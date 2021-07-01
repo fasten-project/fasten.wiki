@@ -702,7 +702,7 @@ Example error message (truncated)
 #### `fasten.LicenseDetector.*`
 <!-- TODO For Java only, or maybe not -->
 
-**Input:** `fasten.RepoCloner.out`
+**Input:** `fasten.SyncJava.out`
 
 **Description:** Detects outbound licenses and scans source code files for license text.
 
