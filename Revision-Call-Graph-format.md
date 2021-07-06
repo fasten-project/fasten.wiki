@@ -406,7 +406,7 @@ In this version, we add a `node` field that shows the total number of nodes in t
     - `receiver` the receiver type of the call, i.e the type that is used to call a method.
 
 ### Version `3`
-Version 3 is quite similar to Version 2. The main difference is that now there is no difference between internal and external calls. They are unified under `call-sites`. Additionally, for each callsite there can be multiple `receiver` types. They are represented as `"[receiverType1,receiverType2,...]"`.
+Version 3 is quite similar to Version 2. The main difference is that now there is no difference between internal and external calls. They are unified under `call-sites`. Additionally, for each callsite there can be multiple `receiver` types. They are represented as `"[receiverType1,receiverType2,...]"`. Another new feature are type-level annotation in the `cha`. Each type has `annotations` object where key is the annotation itself and value is a list of annotation values in the form of `[[<valueType1>, <value1>], [valueType2, value2]]`.
 ```json
 {
     "product": "SingleSourceToTarget",
@@ -424,7 +424,8 @@ Version 3 is quite similar to Version 2. The main difference is that now there i
             "final": false,
             "superInterfaces": [],
             "sourceFile": "",
-            "superClasses": []
+            "superClasses": [],
+            "annotations: {}
         }},
         "internalTypes": {"/name.space/SingleSourceToTarget": {
             "access": "public",
@@ -460,7 +461,16 @@ Version 3 is quite similar to Version 2. The main difference is that now there i
             "final": false,
             "superInterfaces": [],
             "sourceFile": "SingleSourceToTarget.java",
-            "superClasses": ["/java.lang/Object"]
+            "superClasses": ["/java.lang/Object"],
+            "annotations": {
+                "javax.xml.bind.annotation/XmlType": [
+                    [
+                        "java.lang/String",
+                        "\"QualifierType\""
+                    ]
+               ],
+               "javax.xml.bind.annotation/XmlEnum": []
+            }
         }},
         "resolvedTypes": {}
     },
