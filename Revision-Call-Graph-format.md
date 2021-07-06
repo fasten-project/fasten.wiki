@@ -425,7 +425,7 @@ Version 3 is quite similar to Version 2. The main difference is that now there i
             "superInterfaces": [],
             "sourceFile": "",
             "superClasses": [],
-            "annotations: {}
+            "annotations": {}
         }},
         "internalTypes": {"/name.space/SingleSourceToTarget": {
             "access": "public",
