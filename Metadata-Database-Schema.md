@@ -5,15 +5,15 @@ We decided to use [PostgreSQL](https://www.postgresql.org/docs/12/release-12.htm
 
 # Schema
 Depicted below is the E/R diagram of the metadata database schema we have devised:
-![LazyIngestion  FASTEN Metadata Database Schema](https://user-images.githubusercontent.com/8766163/107768692-8401a680-6d3f-11eb-8731-5f618058286d.png)
+![FASTEN Metadata Database Schema](https://user-images.githubusercontent.com/8766163/126134155-be6d903a-0f3b-474b-87b1-fcf214de258b.png)
 
 ### Explanation
 * The `packages` table contains basic information about the packages/products like the name of the package, forge, repository URL and etc.
 * Each package can have multiple versions, thus the table `package_versions` references `packages` and stores information like version of the package.
 * Each package version can have multiple dependencies to other packages. Therefore table `dependencies` references `package_versions.id` as source package and `packages.id` as a dependent package and has a `version_range` which specifies acceptable versions of dependency.
-* Each `package_version` can have multiple modules in them. For some languages, these modules can be viewed as classes. Thus the table `modules` references `package_versions` and stores such attributes as the namespace of the module, SHA256 hash of the module, timestamp, and metadata about the module in form of JSON. Currently, in a module's metadata, the following attributes are stored: `superClasses` and `superInterfaces`.
+* Each `package_version` can have multiple modules in them. For some languages, these modules can be viewed as classes. Thus the table `modules` references `package_versions` and stores such attributes as the ID of the name of the module that has been previously added to the `module_names` table,`superClasses` and `superInterfaces`, whether or not module has been declared final, access type of the module, annotations, and metadata about the module in form of JSON.
 * Each module can consist of multiple methods - callables. Therefore, table `callables` stores reference to `modules`, FASTEN URI of the method, boolean value if this callable is internal or external, line numbers of the start and the end of the method, timestamp and metadata. However, for external callable, a reference to `modules` is -1 which is a default module for all external callables. Thus, when saving the graph, all external callables are inserted in the `callables` table with -1 as a reference to `modules` and `is_internal_call` set to _false_.
-* The table `edges` stores the graph's edges. Each edge has a source and target which both reference `callables` table allowing to store both internal and external calls. Each edge also stores receiver information (line number, type, and receiver URI) for each call-site in array and metadata.
+* The table `call-sites` stores the graph's edges. Each call site has a source and target which both reference `callables` table allowing to store both internal and external calls. Each call site also stores call type, call line number and ID of receiver type that has been previously saved to the `module_names` table, and metadata.
 * Each module can also contain multiple `files` and one file can contain multiple modules. Therefore this many-to-many relationship is realized by means of `module_contents` table.
 * Each package version also has binary modules for some of the languages. `binary_modules` are very similar to `module`, but they are supposed to store data for binary modules and link to binary files.
 * Similarly to modules, `binary_modules` has many-to-many relationship realized by the `binary_module_contents` table.
