@@ -16,7 +16,7 @@ List<ExtendedRevisionJavaCallGraph> depSet = new ArrayList<>(Arrays.asList(aa0RC
 # 2- Stitching
 Once we have all RCGs we Stitch them as follows:
 ```java
-var merger = new LocalMerger(depSet);
+var merger = new CGMerger(depSet);
 var mergedDirectedGraph = merger.mergeAllDeps();
 var allUris = merger.getAllUris();
 ```
