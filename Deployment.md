@@ -1,1 +1,1 @@
-![Deployment architecture](https://imgur.com/F26c1yZ)
+![Deployment architecture](https://i.imgur.com/F26c1yZ.png)
