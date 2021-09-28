@@ -81,7 +81,7 @@ Once we have a dependency set the context is available for resolving such calls.
 The Stitching Algorithm finds the valid targets for calls within RCGs with respect to a provided dependency set.
 For example, once the Dependency set D and RCGs of A, B, and C are available, Stitching can find out where the target of each call belongs with respect to D.
 
-**Important:** Note that each RCG needs to be Stitched separately.
+**Important:** Note that each RCG needs to be Stitched separately. Also, note that the dependency set must include all revisions including the artifact. Users need to add the revision to the result of the dependency resolver separately if the dependency resolver does not include it in the dependency set.
 For example, if someone wants to figure out all the possible edges in every package existing in D,
 he/she needs to first create a context (merger instantiation using D:`var merger = new CGMerger(D)`) and then Stitch A, B, and C.
 There is a merger.mergeWithCHA(ERCG artifact) method provided for doing that.
@@ -110,7 +110,7 @@ Similar to the previous example one needs to use a merger instance in order to p
 var dbContext = PostgresConnector.getDSLContext("DBUrl","DBUser");
 var rocksDao = RocksDBConnector.createReadOnlyRocksDBAccessObject("GaphDBDir”);
 ```
-Similar to LocalMerger one needs to provide dependency set for merger and artifact to merge for merge method as follows:
+Similar to local merger one needs to provide dependency set for merger and artifact to merge for merge method as follows:
 
 ```java
 var merger = new CGMerger(depSet, dbContext, rocksDao);
