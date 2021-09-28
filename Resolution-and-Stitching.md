@@ -101,7 +101,7 @@ var merger = new CGMerger(D);
 var mergedA = merger.mergeWithCHA(A);
 ```
 
-`mergedA` is a `DirectedGraph` object with the correct edges that can happen between A and its libraries in the context of D. 
+`mergedA` is a `DirectedGraph` object with the correct edges that can happen between A and its libraries in the context of D. There is also a method provided for merger object called `getAllUris()` which can be used to retrieve the full Uris of the ids in the merged graph.
 
 ## Database Stitching
 Similar to the previous example one needs to use a merger instance in order to perform Stitching. This merger constructor also needs `dbContext`, and `rocksDao` to work:
