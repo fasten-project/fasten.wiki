@@ -115,7 +115,7 @@ Similar to LocalMerger one needs to provide dependency set for merger and artifa
 ```java
 var merger = new CGMerger(depSet, dbContext, rocksDao);
 var mergedDirectedGraph = merger.mergeWithCHA(artifact);
-//or by calling databaseMerger.mergeAllDeps() the whole dependency set will be stitched.
+//or by calling merger.mergeAllDeps() the whole dependency set will be stitched.
 ```
 Note that database merger works with Maven coordinates or GIDs instead of ERCG objects. So the `depSet` is a `List` in which each String is a `groupId:artifactId:version` (e.g. `org.digidoc4j:digidoc4j:1.0.7.beta.2`). `artifact` is also a String specifying the maven coordinate of the artifact to resolve. Also, the output of the merge is a `DirectedGraph` including the GlobalIDs of nodes stored in the GraphDB.
 
