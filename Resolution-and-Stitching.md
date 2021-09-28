@@ -75,18 +75,15 @@ var depedendencySet = mavenResolver.resolveFullDependencySetOnline(groupId, arti
 ## Definition
 Let's assume that we have dependency set D = {A,B,C}. 
 If we have the isolated call graphs for A, B, and C then we can Stitch them with respect to D.
-Precomputed FASTEN call graphs (RCGs, ERCGs, etc..) all have a section that indicates the calls going outside of the package.
-This part of these graphs is called externalCalls.
-These calls are the ones that we cannot fully resolve in isolation due to not having sufficient information about their libraries.
+Precomputed FASTEN call graphs (RCGs, ERCGs, etc..) all have a section that indicates the callsites.
+We cannot fully resolve these callsites in isolation due to not having sufficient information about their libraries.
 Once we have a dependency set the context is available for resolving such calls.
-There is another section in the FASTEN precomputed graphs, called resolved calls.
-This part is empty after CGs generated in isolation and it will be filled after the Stitching is done.
-The Stitching Algorithm finds the valid targets for externalCalls within RCGs with respect to a provided dependency set.
-For example, once the Dependency set D and RCGs of A, B, and C are available, Stitching can find out where the target of each externalCall belongs with respect to D.
+The Stitching Algorithm finds the valid targets for calls within RCGs with respect to a provided dependency set.
+For example, once the Dependency set D and RCGs of A, B, and C are available, Stitching can find out where the target of each call belongs with respect to D.
 
 **Important:** Note that each RCG needs to be Stitched separately.
 For example, if someone wants to figure out all the possible edges in every package existing in D,
-he/she needs to first create a context (merger instantiation using D:`var merger = new Merger(D)`) and then Stitch A, B, and C.
+he/she needs to first create a context (merger instantiation using D:`var merger = new CGMerger(D)`) and then Stitch A, B, and C.
 There is a merger.mergeWithCHA(ERCG artifact) method provided for doing that.
 This provides flexibility not to Stitch everything present in the dependency set and only Stitch the packages that are needed.
 
@@ -97,14 +94,14 @@ and the second option uses the information available in the Graph and Metadata d
 The Java implementation is available in the develop branch.
 
 ## RCG Object Stitching
-In order to do the Stitching for an `ExtendedRevisionJavaCallGraph` object `A` (example above) with respect to D (`List`) one need to first instantiate the merger (LocalMerger) object using D and then merge the desired CG object (in this case A) as follows:
+In order to do the Stitching for an `ExtendedRevisionJavaCallGraph` object `A` (example above) with respect to D (`List`) one need to first instantiate the CGMerger object using D and then merge the desired CG object (in this case A) as follows:
 
 ```java
 var merger = new CGMerger(D);
 var mergedA = merger.mergeWithCHA(A);
 ```
 
-`mergedA` is an `ExtendedRevisionJavaCallGraph` object similar to A but the resolved section of this object is filled with the correct edges that can happen between A and its libraries in the context of D.
+`mergedA` is a `DirectedGraph` object with the correct edges that can happen between A and its libraries in the context of D. 
 
 ## Database Stitching
 Similar to the previous example one needs to use a merger instance in order to perform Stitching. This merger constructor also needs `dbContext`, and `rocksDao` to work:
@@ -120,7 +117,7 @@ var merger = new CGMerger(depSet, dbContext, rocksDao);
 var mergedDirectedGraph = merger.mergeWithCHA(artifact);
 //or by calling databaseMerger.mergeAllDeps() the whole dependency set will be stitched.
 ```
-Note that DBMerger works with Maven coordinates instead of ERCG objects. So the `depSet` is a `List` in which each String is a `groupId:artifactId:version` (e.g. `org.digidoc4j:digidoc4j:1.0.7.beta.2`). `artifact` is also a String specifying the maven coordinate of the artifact to resolve. Also, the output of the DBMerge is a `DirectedGraph` including the GlobalIDs of nodes stored in the GraphDB.
+Note that database merger works with Maven coordinates or GIDs instead of ERCG objects. So the `depSet` is a `List` in which each String is a `groupId:artifactId:version` (e.g. `org.digidoc4j:digidoc4j:1.0.7.beta.2`). `artifact` is also a String specifying the maven coordinate of the artifact to resolve. Also, the output of the merge is a `DirectedGraph` including the GlobalIDs of nodes stored in the GraphDB.
 
 # Integration of Stitching and Resolution
 Currently, both resolution and stitching for Java are available in the `develop` branch.
