@@ -817,10 +817,10 @@ However, before ingesting the artifact, it is checked for existence in the given
 
 ## Different artifact repositories
 
-Lazy ingestion also supports retrieving artifacts from other repositories than Maven Central. Each lazy ingestion endpoint has optional `artifactRepository` request parameter. Your artifact repository base URL must be passed there.
+Lazy ingestion also supports retrieving artifacts from repositories other than Maven Central. Each lazy ingestion endpoint has optional `artifactRepository` request parameter. Your artifact repository base URL must be passed there.
 
 Example: `GET /mvn/packages/android.arch.code:common/1.1.1?artifactRepository=https://dl.google.com/android/maven2/`
 
 If `artifactRepository` is not specified then it is assumed to have the default value of Maven Central Repository (`https://repo.maven.apache.org/maven2/`).
 
-Also, if you the release date of the artifact is known, it can be passed to the same request as another optional parameter `releaseDate: long`. If `releaseDate` is not specified then POMAnalyzer will try to automatically retrieve it from the artifact repository by looking at the `Last-Modified` header of the POM file.
+Also, if the release date of the artifact is known, it can be passed to the same request as another optional parameter `releaseDate: long`. If `releaseDate` is not specified then POMAnalyzer will try to automatically retrieve it from the artifact repository by looking at the `Last-Modified` header of the POM file.
