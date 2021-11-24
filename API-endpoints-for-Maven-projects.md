@@ -10,6 +10,7 @@
     - [Edges](#edges)
     - [Files](#files)
     - [Resolution](#resolution)
+    - [Vulnerabilities](#vulnerabilities)
     - [Stitching/Integration](#stitchingintegration)
 - [Lazy ingestion](#lazy-ingestion)
 
@@ -669,6 +670,42 @@ Callable ID = module ID (package version) + FASTEN URI
 </tr>
 </tbody>
 </table>
+
+### Vulnerabilities
+
+<table>
+<thead>
+<tr>
+<th align="center">Done</th>
+<th>Resource</th>
+<th>Method</th>
+<th>Req. body</th>
+<th>Query params</th>
+<th>Response codes</th>
+<th>Response body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
+<td><code>/vulnerabilities</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code>, <code>attributes</code>:<code>list:text</code></td>
+<td><ul><li><code>200</code>: OK</li></ul></td>
+<td>
+<code>
+[ {
+   "id": BIGINT,
+   "external_id": TEXT,
+   "statement": JSON //if attributes provided, includes only listed fields
+} ]
+</code>
+</td>
+</tr>
+</tbody>
+</table>
+
 
 ### Stitching/Integration
 
