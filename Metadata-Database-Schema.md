@@ -354,6 +354,48 @@ ON CONFLICT DO NOTHING;
 INSERT INTO modules (id, package_version_id, module_name_id)
 VALUES (-1, -1, -1)
 ON CONFLICT DO NOTHING;
+-- Tables and indexes related to vulnerabilities ------------------------------
+CREATE TABLE vulnerabilities
+(
+    id          BIGSERIAL PRIMARY KEY,
+    external_id TEXT NOT NULL,
+    statement   JSONB NOT NULL
+);
+
+CREATE TABLE vulnerabilities_purls
+(
+    vulnerability_id BIGINT NOT NULL REFERENCES vulnerabilities (id),
+    purl             TEXT NOT NULL,
+    forge            TEXT NOT NULL,
+    package_name     TEXT NOT NULL,
+    package_version  TEXT NOT NULL
+);
+
+CREATE TABLE vulnerabilities_x_package_versions
+(
+    vulnerability_id   BIGINT NOT NULL REFERENCES vulnerabilities (id),
+    package_version_id BIGINT NOT NULL REFERENCES package_versions (id)
+);
+
+CREATE TABLE vulnerabilities_x_callables
+(
+    vulnerability_id BIGINT NOT NULL REFERENCES vulnerabilities (id),
+    callable_id      BIGINT NOT NULL REFERENCES callables (id)
+);
+
+CREATE UNIQUE INDEX CONCURRENTLY unique_vulnerabilities ON vulnerabilities USING btree (external_id);
+ALTER TABLE vulnerabilities ADD CONSTRAINT unique_vulnerabilities UNIQUE USING INDEX unique_vulnerabilities;
+
+CREATE INDEX CONCURRENTLY vulnerabilities_purls_vulnerability_id ON vulnerabilities_purls USING btree (vulnerability_id);
+CREATE INDEX CONCURRENTLY vulnerability_purls_purl ON vulnerabilities_purls USING btree (purl);
+CREATE INDEX CONCURRENTLY vulnerabilities_purls_multi ON vulnerabilities_purls USING btree (forge, package_name, package_version);
+
+CREATE INDEX CONCURRENTLY vulnerabilities_x_package_versions_vulnerability_id ON vulnerabilities_x_package_versions USING btree (vulnerability_id);
+CREATE INDEX CONCURRENTLY vulnerabilities_x_package_versions_package_version_id ON vulnerabilities_x_package_versions USING btree (package_version_id);
+CREATE INDEX CONCURRENTLY vulnerabilities_x_callables_vulnerability_id ON vulnerabilities_x_callables USING btree (vulnerability_id);
+CREATE INDEX CONCURRENTLY vulnerabilities_x_callables_callable_id ON vulnerabilities_x_callables USING btree (callable_id);
+
+-- End tables and indexes related to vulnerabilities ------------------------------
 ```
 
 # Query optimization indices 
