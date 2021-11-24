@@ -703,6 +703,99 @@ Callable ID = module ID (package version) + FASTEN URI
 </code>
 </td>
 </tr>
+
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
+<td><code>/vulnerabilities/{external_id}</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td><code>attributes</code>:<code>list:text</code></td>
+<td><ul><li><code>200</code>: OK</li></ul></td>
+<td>
+<code>
+{
+   "id": BIGINT,
+   "external_id": TEXT,
+   "statement": JSON //if attributes provided, includes only listed fields
+}
+</code>
+</td>
+</tr>
+
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
+<td><code>/vulnerabilities/{external_id}/purls</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><ul><li><code>200</code>: OK</li></ul></td>
+<td>
+<code>
+[{
+   "vulnerability_id": BIGINT
+   "purl": TEXT,
+   "package_name": TEXT,
+   "package_version": TEXT,
+   "forge": TEXT
+}]
+</code>
+</td>
+</tr>
+
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
+<td><code>/vulnerabilities/{external_id}/callables</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code></td>
+<td><ul><li><code>200</code>: OK</li></ul></td>
+<td>
+<code>
+[{
+   "fasten_uri": TEXT,
+   "callable_id": BIGINT
+}]
+</code>
+</td>
+</tr>
+
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
+<td><code>/vulnerabilities/coordinates</code></td>
+<td><code>POST</code></td>
+<td>List of Maven coordinates</td>
+<td><code>attributes</code>:<code>list:text</code></td>
+<td><ul><li><code>200</code>: OK</li></ul></td>
+<td>
+<code>
+[{
+   "$coordinate":"[{
+                      "id": BIGINT,
+                      "external_id": TEXT,
+                      "statement": JSON //if attributes provided, includes only listed fields
+                   }]"
+}]
+</code>
+</td>
+</tr>
+
+<tr>
+<td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
+<td><code>/packages/{pkg}/{pkg_version}/vulnerabilities</code></td>
+<td><code>GET</code></td>
+<td>—</td>
+<td><code>limit</code>: <code>integer</code>, <code>offset</code>: <code>integer</code>, <code>attributes</code>:<code>list:text</code></td>
+<td><ul><li><code>200</code>: OK</li></ul></td>
+<td>
+<code>
+[ {
+   "id": BIGINT,
+   "external_id": TEXT,
+   "statement": JSON //if attributes provided, includes only listed fields
+} ]
+</code>
+</td>
+</tr>
 </tbody>
 </table>
 
