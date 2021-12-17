@@ -41,6 +41,7 @@ This page describes essential and useful commands for Kafka, Docker and Kubernet
   - [Viewing logs of a pod](#viewing-logs-of-a-pod)
   - [Viewing detailed description of the resources of a pod](#viewing-detailed-description-of-the-resources-of-a-pod)
   - [Viewing resource usage of nodes](#viewing-resource-usage-of-nodes)
+  - [Using Bash inside a pod](#using-bash-inside-a-pod)
 
 # Kafka
 
@@ -337,6 +338,12 @@ Replace the `pod-name` with the name of your pod.
 ```
 kubectl top nodes
 ```
+
+## Using Bash inside a pod
+```
+kubectl exec --stdin --tty pod-name -- /bin/bash
+```
+Replace the `pod-name` with the name of your pod.
 
 
 
