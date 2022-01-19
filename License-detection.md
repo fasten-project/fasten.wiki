@@ -158,6 +158,7 @@ Its description lists the steps that have been necessary for the two plugins to 
 
 First, the license detector plugin consumes a Kafka record belonging to a joint topic
 that combines:
+
 • fasten.RepoCloner.out, meaning that the repository has been cloned, and
 
 • fasten.MetadataDBJavaExtension.out, issued as soon as the call graph has
