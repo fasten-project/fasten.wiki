@@ -123,20 +123,56 @@ message
 before starting its execution:
 this will make sure that reporting
 starts once the build and analysis phase are over.
+From Quartermaster to the license detector & feeder
+plugins
+
+# The role of Quartermaster in FASTEN
+
+FASTEN’s original plan was to detect licenses with Quartermaster, the open-source
+license compliance tool developed by Endocode AG.
+As a first step, Quartermaster builds the software project in order to extrapolate
+build information and store it in a so-called “build graph”. It then scans the entire
+project looking for license text in all files and augments the build graph accordingly. As
+the last step, Quartermaster queries the build graph so that only those licenses that
+actually end up in the final package can be considered for a compliance check.
+
+# Abandoning Quartermaster
+
+Apart from the technical difficulty of readapting a distributed batch job like Quartermaster into a self-contained plugin to be run in a streaming application (problem arisen
+
+by an intrinsic architecture, incompatibility), letting Quartermaster build the software
+project violates the separation of concerns principle. That is to say, FASTEN’s OPAL plugin already generates call graphs. A license detector plugin should only detect licenses and augment the call graph with such findings. OPAL should be the only plugin responsible for the creation of call graphs, not the one intended to detect licenses.
+
+# The new license detector & feeder plugins
+Accordingly, a new, streamlined plugin simply called “license detector plugin” only
+takes care of running a license scanner, and report back these findings to Kafka; no
+need to build projects anymore. The “license feeder” plugin will subsequently consume
+that message and augment the call graph.
+
+# Technical details
+Pull Request #301 contains the source code of the two previously-mentioned plugins.
+
+Its description lists the steps that have been necessary for the two plugins to accomplish a successful license detection, as well as their progress.
+
+## Overview
+
+First, the license detector plugin consumes a Kafka record belonging to a joint topic
+that combines:
+• fasten.RepoCloner.out, meaning that the repository has been cloned, and
+
+• fasten.MetadataDBJavaExtension.out, issued as soon as the call graph has
+been stored into the database.
+The detector then proceeds to scan the entire project, looking for license text inside
+files. Those findings are properly formatted into a new Kafka record,
+
+fasten.LicenseDetector.out. Licenses are detected both at the file and at the pack-
+age level. For the latter category, the detector scans the main pom.xml file. In case the
+developer hasn’t specified any license in the pom.xml file and the repository is hosted
+on GitHub, the detector contacts their API to retrieve the so-called “outbound license”.
+The license feeder will then consume the fasten.LicenseDetector.out record and
+insert license findings into the call graph, only for those files that are present in the
+database.
 
 # Next steps
 
-### MVP: remaining phases
 
-The analysis and reporting phases are currently being moved to the cloud so that QMSTR can run to completion.
-
-- [x] The analysis phase utilizes a range of tools to augment the knowledge graph with metadata about the software for example by executing static analysis tools or retrieving information from other data sources. By combining the build graph with the results of the analysis phase, QMSTR can determine accurately what license and authorship metadata is relevant for the package that is finally distributed. It is also able to identify which elements of the source code are tests, examples, or other fragments that do not get distributed and do not affect the license and authorship of the distributed package.
-
-    - [ ] Integrate License and Compliance information into FASTEN's Knowledge Base.
-
-- [x] The reporting phase formats the results in the knowledge graph for a specific need. Creating a package SPDX manifest is done by using a reporter, as is triggering notification or producing CI test results. During the reporting phase, no additional data may be added to the knowledge graph anymore. It is considered frozen.
-
-### C and Python build graphs
-
-The current code and documentation represents a first version of the build graphs and showcases one of the three programming languages that will be presented in the final version.
-In February 2021, build graphs from two other programming languages, namely C and python, will be added.
