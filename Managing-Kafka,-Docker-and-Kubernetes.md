@@ -94,7 +94,16 @@ Replace `topic-name` with the name of the Kafka topic you want to know about its
 ```
 kafka-topics --alter --zookeeper delft:2181 --topic fasten.test --partitions 20
 ```
-This increases the number of partitions of the topic `fasten.test` to 20. Change the example topic to your desired Kafka topic as well as the number of partitions.
+This increases the number of partitions of the topic `fasten.test` to 20. Change the example topic to your desired Kafka topic as well as the number of partitions. This creates empty partitions. To move Kafka records to another topic with even partitions, perform the following steps:
+1- Write Kafka records to a temporary file:
+```
+kafkacat -b delft:9092/kafka -C -t topic-name -o beginning -e -q | jq '(.groupId + ":" + .artifactId + ":" + .version + "|") + (. | tostring)' | sed 's/\\//g' | sed -e 's/^"//' -e 's/"$//' > file-name.txt
+```
+2- Delete the previous topic and create a new one with arbitrary partitions.
+3- Read the file from step 1 and produce records to the newly created topic:
+```
+kafka-console-producer --broker-list delft:9092 --topic topic-name --property 'parse.key=true' --property 'key.separator=|' < file-name.txt
+```
 
 ## Listing Kafka consumer groups
 ```
