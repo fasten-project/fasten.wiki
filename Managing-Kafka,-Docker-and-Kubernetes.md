@@ -53,12 +53,12 @@ In the default FASTEN installation, Kafka is being served by a dedicated cluster
 
 ## Listing all the Kafka topics
 ```
-kafka-topics --list --zookeeper delft:2181
+kafka-topics --list --zookeeper samos:2181
 ```
 
 ## Creating a Kafka topic
 ```
-kafka-topics --create --zookeeper delft:2181 --replication-factor 2 --partitions 9 --topic fasten.test
+kafka-topics --create --zookeeper samos:2181 --replication-factor 2 --partitions 9 --topic fasten.test
 ```
 This creates a Kafka topic the name of `fasten.test` and 9 partitions. Note that the name of a Kafka topic should start with the prefix `fasten.` if you're a FASTEN developer.
 
@@ -80,39 +80,39 @@ Also, choose the number of partitions wisely.
 
 ## Deleting a Kafka topic
 ```
-kafka-topics --zookeeper delft:2181 --delete --topic topic-name
+kafka-topics --zookeeper samos:2181 --delete --topic topic-name
 ```
 Replace `topic-name` with the name of the Kafka topic you want to delete.
 
 ## Info of a Kafka topic
 ```
-kafka-topics --describe --zookeeper delft:2181 --topic topic-name
+kafka-topics --describe --zookeeper samos:2181 --topic topic-name
 ```
 Replace `topic-name` with the name of the Kafka topic you want to know about its number of partitions, leaders and etc.
 
 ## Altering the number of partitions of a Kafka topic
 ```
-kafka-topics --alter --zookeeper delft:2181 --topic fasten.test --partitions 20
+kafka-topics --alter --zookeeper samos:2181 --topic fasten.test --partitions 20
 ```
 This increases the number of partitions of the topic `fasten.test` to 20. Change the example topic to your desired Kafka topic as well as the number of partitions. This creates empty partitions. To move Kafka records to another topic with even partitions, perform the following steps:
 1- Write Kafka records to a temporary file:
 ```
-kafkacat -b delft:9092/kafka -C -t topic-name -o beginning -e -q | jq '(.groupId + ":" + .artifactId + ":" + .version + "|") + (. | tostring)' | sed 's/\\//g' | sed -e 's/^"//' -e 's/"$//' > file-name.txt
+kafkacat -b samos:9092/kafka -C -t topic-name -o beginning -e -q | jq '(.groupId + ":" + .artifactId + ":" + .version + "|") + (. | tostring)' | sed 's/\\//g' | sed -e 's/^"//' -e 's/"$//' > file-name.txt
 ```
 2- Delete the previous topic and create a new one with arbitrary partitions.
 3- Read the file from step 1 and produce records to the newly created topic:
 ```
-kafka-console-producer --broker-list delft:9092 --topic topic-name --property 'parse.key=true' --property 'key.separator=|' < file-name.txt
+kafka-console-producer --broker-list samos:9092 --topic topic-name --property 'parse.key=true' --property 'key.separator=|' < file-name.txt
 ```
 
 ## Listing Kafka consumer groups
 ```
-kafka-consumer-groups --list --bootstrap-server delft:9092
+kafka-consumer-groups --list --bootstrap-server samos:9092
 ```
 
 ## Checking the status of a consumer group
 ```
-kafka-consumer-groups --bootstrap-server delft:9092 --describe --group my-consumer-group 
+kafka-consumer-groups --bootstrap-server samos:9092 --describe --group my-consumer-group 
 ```
 Replace the `my-consumer-group` with the name of your consumer group.
 
@@ -123,12 +123,12 @@ First, we need to find latest message that was successfully processed. We do so 
 messages in all partitions of the output topic. As per FASTEN requirements, this will contain portions
 of the input message.
 
-`kafkacat -C -q -b delft:9092 -t <output_topic> -o -1 -e -f '%p %o %T %s\n'|sort -r -k3|tail -n 1`
+`kafkacat -C -q -b samos:9092 -t <output_topic> -o -1 -e -f '%p %o %T %s\n'|sort -r -k3|tail -n 1`
 
 We can then serially scan the topic we want to reset the index for for a unique
 characteristic of the latest output message. 
 
-`kafkacat -C -q -b delft:9092 -t input_topic  -f '%p %o %T %s\n' |grep ...`
+`kafkacat -C -q -b samos:9092 -t input_topic  -f '%p %o %T %s\n' |grep ...`
 
 This will give us the partition, offset and timestamp of the message we want to reset out offsets to.
 
@@ -141,32 +141,32 @@ converted to the following format: `yyyy-MM-ddTHH:mm:ss.xxx`
 
 Then we can run the following on our consumer group
 
-`kafka-consumer-groups --bootstrap-server delft:9092 --group <consumer_group> --reset-offsets --all-topics --to-datetime <ts>`
+`kafka-consumer-groups --bootstrap-server samos:9092 --group <consumer_group> --reset-offsets --all-topics --to-datetime <ts>`
 
 For extra confidence, we can look up the partition-offset number to be exactly
 the same as the ones identified by grepping above.
 
 #### Resetting offsets to the beginning
 ```
-kafka-consumer-groups --bootstrap-server delft:9092  --reset-offsets --to-earliest --group my-consumer-group --topic my-topic --execute
+kafka-consumer-groups --bootstrap-server samos:9092  --reset-offsets --to-earliest --group my-consumer-group --topic my-topic --execute
 ```
 Replace the `my-consumer-group` and `my-topic` with the name of your consumer group and your topic, respectively.
 
 ## Viewing the records of a Kafka topic
 ```
-kafka-console-consumer --bootstrap-server delft:9092 --from-beginning --topic topic-name
+kafka-console-consumer --bootstrap-server samos:9092 --from-beginning --topic topic-name
 ```
 Replace the `topic-name` with the name of the topic that you want to view its records.
 
 ## Getting the number of records in a Kafka topic
 ```
-kafka-run-class kafka.tools.GetOffsetShell --broker-list delft:9092 --time -1 --offsets 1 --topic topic-name  | awk -F ':' '{sum += $3} END {print sum}'
+kafka-run-class kafka.tools.GetOffsetShell --broker-list samos:9092 --time -1 --offsets 1 --topic topic-name  | awk -F ':' '{sum += $3} END {print sum}'
 ```
 Replace the `topic-name` with the name of the topic that you want to get the number of records in.
 
 ## Getting the date of the last message in a Kafka topic
 ```
-date +'%Y-%m-%d %H:%M:%S' -d "@$(expr $(kafkacat -C -q -b delft:9092 -t $topic -p 0 -o -1 -e -f '%T') / 1000)"
+date +'%Y-%m-%d %H:%M:%S' -d "@$(expr $(kafkacat -C -q -b samos:9092 -t $topic -p 0 -o -1 -e -f '%T') / 1000)"
 ```
 Replace the `topic-name` with the name of the topic that you want to get the info about. By default the following command gets a date of the last message in partition 0, you can change this behavior by changing `-p` flag. 
 _The command works in most of the cases, but can throw an error if the topic is empty and in a couple of other cases_
@@ -179,13 +179,13 @@ You can obtain a high-level overview of FASTEN-related Kafka topics by running t
 #!/usr/bin/env bash
 
 echo topic,partitions,records,latest
-for topic in $(kafka-topics --list --zookeeper delft:2181|grep fasten); do
+for topic in $(kafka-topics --list --zookeeper samos:2181|grep fasten); do
 
-  partitions=$(kafka-topics --describe --zookeeper delft:2181 --topic $topic| grep Replicas|wc -l)
+  partitions=$(kafka-topics --describe --zookeeper samos:2181 --topic $topic| grep Replicas|wc -l)
 
-  records=$(kafka-run-class kafka.tools.GetOffsetShell --broker-list delft:9092 --time -1 --offsets 1 --topic $topic  | awk -F ':' '{sum += $3} END {print sum}')
+  records=$(kafka-run-class kafka.tools.GetOffsetShell --broker-list samos:9092 --time -1 --offsets 1 --topic $topic  | awk -F ':' '{sum += $3} END {print sum}')
   
-  latest=$(date +'%Y-%m-%d %H:%M:%S' -d "@$(expr $(kafkacat -C -q -b delft:9092 -t $topic -p 0 -o -1 -e -f '%T') / 1000)")
+  latest=$(date +'%Y-%m-%d %H:%M:%S' -d "@$(expr $(kafkacat -C -q -b samos:9092 -t $topic -p 0 -o -1 -e -f '%T') / 1000)")
 
   echo $topic,$partitions,$records,$latest
 done 2>/dev/null
