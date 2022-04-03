@@ -502,7 +502,7 @@ Version 3 is quite similar to Version 2. The main difference is that now there i
 
 ### Version 1
 
-```
+```json
 
     "product": "foo",
     "forge": "PyPI",
@@ -634,7 +634,7 @@ in UNIX time (seconds from the Unix epoch).
 
 ### Version 2
 
-```
+```json
 {
   "product": "foo",
   "forge": "PyPI",
