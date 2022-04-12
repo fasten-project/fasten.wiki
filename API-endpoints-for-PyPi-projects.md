@@ -46,6 +46,23 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/tree
 </code>
 </td>
 </tr>
+</tbody>
+</table>
+
+### Packages and package versions
+
+<table>
+<thead>
+<tr>
+<th align="center">Done</th>
+<th>Resource</th>
+<th>Method</th>
+<th>Req. body</th>
+<th>Query params</th>
+<th>Response codes</th>
+<th>Response body</th>
+</tr>
+</thead>
 <td align="center">&#x2705;<br/><sub>Missing:<br/> <a href="https://github.com/fasten-project/fasten/issues/89">tests</a></sub></td>
 <td><code>/pypi/packages/{pkg}/{pkg_ver}</code></td>
 <td><code>GET</code></td>
@@ -67,4 +84,3 @@ Take a look at the [documentation](https://github.com/fasten-project/fasten/tree
 </tr>
 </tbody>
 </table>
-
