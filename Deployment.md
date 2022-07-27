@@ -1,6 +1,6 @@
 ## Pipeline deployment
 
-![Deployment architecture](https://i.imgur.com/JM5bWp2.png)
+![Deployment architecture](https://i.imgur.com/XcgbHyS.png)
 
 ## Standalone (i.e. outside pipeline) deployment
 
